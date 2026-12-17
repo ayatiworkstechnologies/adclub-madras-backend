@@ -1,7 +1,7 @@
 """Loads every registered page. Import PAGES from here, so that it is complete."""
 
 from app.core.config import settings
-from app.modules.content import about, events, gallery, homepage, pgda, programmes  # noqa: F401
+from app.modules.content import about, careers, events, gallery, homepage, membership, news, pgda, programmes  # noqa: F401
 from app.modules.content.registry import PAGES
 
 

@@ -344,7 +344,7 @@ def test_the_secret_must_be_long():
 
 # --- Production ------------------------------------------------------------
 
-PUBLIC_PAGES = {"homepage", "about", "events", "gallery", "pgda", "adtalks", "sparks", "workshops"}
+PUBLIC_PAGES = {"homepage", "about", "events", "gallery", "membership", "pgda", "adtalks", "sparks", "workshops", "careers", "press", "headline"}
 
 
 def test_sample_page_exists_in_development_only():

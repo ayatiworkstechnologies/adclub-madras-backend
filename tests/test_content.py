@@ -343,7 +343,10 @@ def test_content_survives_a_change_of_fields(client, as_role, asset, db):
     revision = db.scalar(select(ContentRevision))
     revision.data = {"heading": "Kept", "removed_field": "x", "background": "no-longer-offered"}
     db.commit()
-    assert client.get(HERO).json()["data"] == hero(heading="Kept")
+    shown = client.get(HERO).json()
+    # A value that breaks the current rules is kept and marked; a removed field is dropped.
+    assert shown["data"] == hero(heading="Kept", background="no-longer-offered")
+    assert [p["path"] for p in shown["problems"]] == [["background"]]
     assert client.get(PUBLIC).status_code == 503  # the site keeps its last copy
 
 

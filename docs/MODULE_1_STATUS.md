@@ -1,12 +1,13 @@
 # Module 1 Status
 
-Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 9 (Gallery CMS). Target 28 Dec 2026.
+Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 11 (Careers, News and Enquiries). Target 28 Dec 2026.
 
-**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, PGDA and the three programme pages are in the CMS, and PGDA enquiries reach an admin inbox. They show CMS content once `CMS_ENABLED=true`, which is **not yet set** in the development environment.
+**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA and the three programme pages are in the CMS, and Contact and PGDA enquiries reach one admin inbox. They show CMS content once `CMS_ENABLED=true`, which is **not yet set** in the development environment.
 
 **Confirmed scope**
-- Module 1: public website, admin CMS, media, publishing, public enquiries, admin-managed job listings.
-- Module 2: member accounts, payments, event registration. Module 3: MADDYS award management.
+- Current release: Module 1 only (public website, admin CMS, media, publishing, public enquiries, admin-managed job listings), due 28 Dec 2026.
+- Not in this release: MADDYS (route, navigation and admin menu item removed; assets and data kept for later), Member Login and the Member Portal (not developed until Module 1 is complete), and Module 2 (member accounts, registration, approvals, renewals, payments, event registration).
+- Secure admin authentication stays as it is.
 - Media is stored on persistent server disk behind an interface that can later use S3.
 - Editors save drafts; authorised publishers publish directly. There is no separate review step.
 
@@ -17,25 +18,28 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 9 (Gallery CMS). Target 28 
 | Area | Status | Evidence |
 |---|---|---|
 | FastAPI app, CORS, settings | Done | `app/main.py`, `app/core/config.py` |
-| Routes | Partial | Health, `/auth/*`, `/admin/roles`, `/admin/dashboard/summary`, `/admin/media/*`, `/admin/content/*`, `/admin/enquiries`, public `/media/*`, `/content/{slug}` and `POST /enquiries/pgda` |
+| Routes | Partial | Health, `/auth/*`, `/admin/roles`, `/admin/dashboard/summary`, `/admin/media/*`, `/admin/content/*`, `/admin/enquiries`, public `/media/*`, `/content/{slug}`, `POST /enquiries/pgda` and `POST /enquiries/contact` |
 | MySQL connection | Done | MySQL 8.0.46, connects successfully |
-| Alembic | Done | At head `0a91d4d9a553` (enquiries); `alembic check` finds no drift |
+| Alembic | Done | At head `b7e1c4a2d9f0` (contact enquiries: `company`, `message`, index on source and date); `alembic check` finds no drift |
 | User, role, permission models | Done | 4 admin roles and 14 permissions seeded |
 | Password hashing | Done | Argon2, `app/core/security.py` |
 | Login, sessions, permission checks | Done | `app/modules/auth/` |
 | CSRF protection | Done | Origin check, `app/core/csrf.py` |
 | Login throttling | Done | Per email and per IP, stored in MySQL |
 | Role seed, super admin command | Done | `scripts/seed_roles.py`, `scripts/create_super_admin.py` |
-| CMS core and publishing | Done | `app/modules/content/`: page registry, drafts, publishing, history, SEO, and collections of records, by hand or in date order. Press, newsletters and jobs are pending |
+| CMS core and publishing | Done | `app/modules/content/`: page registry, drafts, publishing, history, SEO, and collections of records, by hand or in date order. Saved content that no longer fits tightened rules is kept whole and shown with its problems; it cannot be saved until fixed |
 | Homepage CMS | Done | `content/homepage.py` (9 sections and SEO), `scripts/import_homepage.py`, website refresh in `content/site.py` |
 | About Us CMS | Done | `content/about.py`: 6 sections, SEO, and collections for milestones, presidents and committee years; `scripts/import_about.py` |
 | Events CMS | Done | `content/events.py`: introduction, pillars, list, SEO, and the `events` collection in date order with posters, fees, notes and SEO for each event; upcoming, on now and past in Chennai time; `scripts/import_events.py` |
 | Gallery CMS | Done | `content/gallery.py`: grid heading and SEO, and the `albums` collection in date order with cover, ordered photographs (up to 500), optional event, homepage choice and SEO; `scripts/import_gallery.py` (audit, dry run, checksum reuse, `--albums`, `--max-photos`, JSONL log) |
+| Membership CMS | Done | `content/membership.py`: banner (copy and artwork), introduction, the four benefits with their icons, the fees of each membership (yellow word, fee, GST, optional eligibility), button, SEO; `scripts/import_membership.py`. Information only: no registration, approval, renewal or payment |
+| Careers CMS | Done | `content/careers.py`: introduction, job board copy, SEO, and the `listings` collection, newest first (role, company, location, type, date, description, application email, website, optional logo). The public Post a Job form is switched off |
+| Press and Headline CMS | Done | `content/news.py`: Press list copy, SEO and the `articles` collection (publisher, link, date, year; each link once); Headline copy, SEO and the `issues` collection with optional PDF. `scripts/import_news.py` imports careers, press and headline |
 | PGDA CMS | Done | `content/pgda.py`: 10 sections, SEO, and collections for highlights, modules and mentors; `scripts/import_pgda.py` |
 | Programme pages CMS | Partial | `content/programmes.py`: AdTalks, SPARKS, Workshops have a title and text only. There are no designs yet |
-| PGDA enquiries | Done | `app/modules/enquiries/`: validation, honeypot and timing check, per-IP and per-person limits, duplicates stored once, IP addresses erased after an hour; admin list, status, notes, delete |
+| Enquiries | Done | `app/modules/enquiries/`: PGDA and Contact forms. Validation, honeypot and timing check, per-IP and per-person limits (across both forms), duplicates stored once, IP addresses erased after an hour; admin list filtered by form, status, notes, delete. Optional email alert to staff without personal details (`notify.py`), off until SMTP is set |
 | Media library | Done | `app/modules/media/`: upload, checks, optimised copies, thumbnails, usage protection |
-| Tests | Partial | 308 auth, permission, dashboard, media, content, homepage, About, events, gallery, PGDA and enquiry tests |
+| Tests | Partial | 373 auth, permission, dashboard, media, content, homepage, About, events, gallery, membership, careers, press, headline, PGDA, enquiry and contact tests |
 | Audit log | Partial | `audit_logs` table and `record()` exist; media and content activity is recorded. No viewer yet |
 
 ### Frontend (`adclub-madras-frontend`)
@@ -46,13 +50,15 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 9 (Gallery CMS). Target 28 
 | Home | Done | Reads the CMS when it is on; `src/services/homepage.service.ts`, `src/lib/cms/`. The tickets show published events that are on now or still to come; none are, so it shows its empty message |
 | Gallery and album pages | Done | Read the CMS when it is on; `src/services/gallery.service.ts`, `src/lib/cms/gallery.ts`. Grids and strips load thumbnails; only one page of photos loads at a time |
 | Events and event pages | Done | Read the CMS when it is on; `src/services/events.service.ts`, `src/lib/cms/events.ts`, `src/lib/events/timing.ts` |
+| Membership | Done | Reads the CMS when it is on; `src/services/membership.service.ts`, `src/lib/cms/membership.ts`. Identical to the design with the imported content |
 | About | Done | Reads the CMS when it is on; `src/services/about.service.ts`, `src/lib/cms/about.ts` |
-| Press, Headline, Careers, Contact, Membership, Legal ×3 | UI done | Typed, but pages import `src/data/*` directly |
+| Careers, Press, Headline | Done | Read the CMS when it is on; `src/services/{careers,press,headline}.service.ts`, `src/lib/cms/careers.ts`, `src/lib/cms/news.ts`. Identical to the design with the imported content. Post a Job form hidden, code kept (`PostJobForm`) |
+| Contact, Legal ×3 | UI done | Pages import `src/data/*` directly. The contact form posts to the backend |
 | PGDA 2026–2027 | Done | Reads the CMS when it is on; `src/services/pgda.service.ts`, `src/lib/cms/pgda.ts`. The enquiry form posts to the backend |
-| `/maddys`, `/programmes`, `/events/register` | **Placeholder** | Render `PagePlaceholder` |
+| `/programmes`, `/events/register` | **Placeholder** | Render `PagePlaceholder`. `/maddys` is removed and redirects to `/events` |
 | `/programmes/{adtalks,sparks,workshops}` | Partial | Placeholder until the CMS is on; then the published title and text in a plain layout |
-| Contact and Post a Job forms | Partial | UI and validation done; backend endpoints do not exist |
-| Enquiries inbox | Done | `/admin/enquiries`: search, status filter, details, status and note, delete |
+| Post a Job form | Hidden | Nothing receives its submissions; listings are entered in the CMS |
+| Enquiries inbox | Done | `/admin/enquiries`: search, form and status filters, details (company and message for Contact), status and note, delete |
 | Login, logout, route protection | Done | Sessions verified by the backend in `proxy.ts` and in each page |
 | Admin shell and dashboard | Done | Sidebar, mobile drawer, breadcrumbs, profile, summary; `src/components/admin/` |
 | Media Library and MediaPicker | Done | `/admin/media`, `src/components/admin/media/` |
@@ -67,12 +73,12 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 9 (Gallery CMS). Target 28 
 |---|---|---|
 | Events | 103 | Imported with 102 posters. 2017-05-03 to 2026-01-23; none upcoming. See the import notes below |
 | Gallery | 50 albums, 1,834 photos | Imported and published. 1,868 files stored once (53 identical copies reused, 42 repeats inside albums left out), about 980 MB with web copies and thumbnails. 5 albums have no cover, 5 no photos; 4 addresses with “(1)” became “-1” |
-| Press | 58 | External links |
-| Newsletters | 2 | 1 without a PDF |
+| Press | 58 | Imported. 13 articles of 2026 have no date; “27th October, 2025” style dates now show as “Oct 27, 2025” |
+| Newsletters | 2 | Imported; Maddy’s 2025 has no PDF (404 on the live site) |
 | Past presidents | 45 | Imported, with photos |
 | Historical milestones | 7 | Imported |
 | Executive committee | 18 terms | Imported; five groups per term |
-| Jobs | 0 | |
+| Jobs | 0 | None on the live site; entered by staff |
 
 ### Editable sections by page
 
@@ -82,8 +88,10 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 9 (Gallery CMS). Target 28 
 | About | legacy, journey, past-presidents, executive-committee, facilities, legendary-journey. The banner stays in code |
 | Events (done) | intro, pillars, list, and each event. The banner and detail-page artwork stay in code |
 | Gallery | grid heading, text and empty message; albums (banner and detail-page labels stay in code) |
-| Press / Headline / Careers / Contact | banner, main section copy, form labels, office details |
-| Membership | banner, intro, benefits, fees |
+| Careers | intro, job board copy, listings, SEO. The banner stays in code |
+| Press / Headline | list copy, articles / issues, SEO. Banners stay in code; year filters follow the records |
+| Contact | banner, form labels, office details (still in code) |
+| Membership | banner (copy and artwork), intro, benefits (copy and icons), fees with eligibility, SEO |
 | Legal ×3 | banner, title, sections, effective date |
 | PGDA (done) | hero, stats, about, industry, batch, execution, curriculum, faculty, audience, admissions. Navigation follows the sections |
 | Global | header, footer, contact details, social links (footer is hardcoded in `lib/constants/nav.ts`) |
@@ -92,19 +100,11 @@ Keep artwork geometry, animation settings and decorative assets in code. Editors
 
 ## 2. Required database tables
 
-**Existing, keep:** `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_sessions`, `login_attempts`, `media_assets`, `audit_logs`, `content_sections`, `content_revisions`, `content_media`, `enquiries` (PGDA; the contact form can add a `source`).
+**Existing, keep:** `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_sessions`, `login_attempts`, `media_assets`, `audit_logs`, `content_sections`, `content_revisions`, `content_media`, `enquiries` (`source` pgda or contact).
 
 `content_sections` holds one row per page section, and one per record of a collection (key `collection~id`), with pointers to its draft and published revision. Revisions never change. `content_media` links the files that the draft or published content uses. Pages and sections themselves are defined in code, so there is no `pages` table.
 
-| New table | Key columns |
-|---|---|
-| `press_items` | title, publisher, date_text, year, url |
-| `newsletter_issues` | title, issue_month, year, pdf_media_id |
-| `job_postings` | Fields from `lib/validators/careers.ts`, logo_media_id, moderation status |
-
-Presidents, committee years with their members, milestones, events and gallery albums are collections in `content_sections`, so they need no tables. Event registration (Module 2) can refer to an event's `content_sections.id`.
-
-Record tables also need `status` (draft, published), `published_at`, `created_by`, `updated_by` and timestamps. Index status with the date or sort column.
+Presidents, committee years with their members, milestones, events, gallery albums, job listings, press articles and newsletter issues are collections in `content_sections`, so they need no tables. Event registration (Module 2) can refer to an event's `content_sections.id`.
 
 Section JSON should match the shapes in `src/types/*`. Site-wide content (header, footer, contact details) can be a registered page, so it needs no table.
 
@@ -121,19 +121,18 @@ All under `/api/v1`. Paths marked † are already called by the frontend.
 - `GET /content/{slug}` (done): published sections, their records, and SEO only. Records are left out while the section that shows them is unpublished. An unpublished section is left out. A published one that no longer fits its model gives 503, so the website keeps its last good copy
 - Events (done) are part of `GET /content/events`; the website works out upcoming, on now and past
 - Gallery albums (done) are part of `GET /content/gallery`; each picture has `url` and `thumb`
-- `GET /press`, `GET /newsletters`, `GET /careers/jobs`
-- `POST /enquiries/pgda` (done): 201, or 422 or 429
-- `POST /contact` †, `POST /careers/jobs` † (multipart)
+- Job listings, press articles and newsletter issues (done) are part of `GET /content/careers`, `/content/press` and `/content/headline`
+- `POST /enquiries/pgda` and `POST /enquiries/contact` (done): 201, or 422 or 429
+- `POST /careers/jobs` † (multipart): not built; the form that calls it is hidden
 
 **Admin (`/admin/...`, permission-checked)**
 - Content (done), under `/content/pages`: list; `/{slug}`, `/{slug}/preview`, `POST /{slug}/publish`, `POST /{slug}/refresh`; `GET` and `PUT /{slug}/sections/{key}`, then `/publish`, `/unpublish`, `/revisions`, `/revisions/{n}`, `/revisions/{n}/restore`
 - Collections (done), under `/content/pages/{slug}`: `GET /collections/{name}`, `POST /collections/{name}/records`, `PUT /collections/{name}/order`, `POST /collections/{name}/order/publish`, `DELETE /sections/{key}`. A record uses the section endpoints with its key
 - Events (done) use the collection endpoints. The list gives `orderable: false`, `filters` and each record's `facts` (`when`, `pillar`, `date`); reordering answers 409
 - Gallery (done) uses the collection endpoints; album photos are a field of the record
-- CRUD: `press`, `newsletters`
 - Workflow for each record type: `POST .../publish`, `/unpublish`
 - Media (done): `GET` and `POST /media`, `GET /media/limits`, `GET`, `PATCH` and `DELETE /media/{id}`, `PUT /media/{id}/visibility`, `GET /media/{id}/files/{original|web|thumb}`
-- Enquiries (done): `GET /enquiries`, `PATCH` and `DELETE /enquiries/{id}`. Pending: jobs
+- Enquiries (done): `GET /enquiries` (`search`, `status`, `source`), `PATCH` and `DELETE /enquiries/{id}`
 - Users: list, create, update, deactivate, reset password, assign roles
 - `GET /dashboard/summary` (done): sections the role may not see are null
 - `GET /roles` (done), `GET /audit-logs`
@@ -154,8 +153,8 @@ Config and package fixes
                  ├─ Events ─────────┐
                  ├─ Gallery ────────┴─ Homepage (featured events, photos)
                  ├─ Presidents + committee ─ About
-                 └─ Press, newsletters
-Contact + jobs: public POST is independent; admin inbox needs auth
+                 └─ Careers, press, newsletters (done)
+Contact enquiries (done): public POST is independent; admin inbox needs auth
 ```
 
 ## 5. Recommended implementation order
@@ -166,9 +165,9 @@ Contact + jobs: public POST is independent; admin inbox needs auth
 4. ~~Media library~~ Done.
 5. ~~Publishing core~~ Done, with website refresh.
 6. ~~Events, Gallery~~ done.
-7. **Page sections and settings:** ~~Home, About, PGDA~~ done; header and footer next; then the remaining pages.
-8. **Press, newsletters.** ~~Presidents, committee~~ done.
-9. **Contact and job submissions** with admin inboxes. ~~PGDA enquiries~~ done.
+7. **Page sections and settings:** ~~Home, About, PGDA, Membership~~ done; header and footer next; then the remaining pages.
+8. ~~Press, newsletters, careers, presidents, committee~~ done.
+9. ~~Contact and PGDA enquiries~~ done. Public job submissions are out of this release.
 10. **Hardening:** permission tests, rate limits, backups, production build, responsive regression check.
 
 **Cut line for 28 Dec:** Steps 1–7 and the contact form are the core. If time runs short, defer newsletters and job moderation. Their pages keep working from local data.
@@ -201,7 +200,7 @@ Contact + jobs: public POST is independent; admin inbox needs auth
 - A committee term can be published once. The website opens with the first committee in the list. Without presidents, or without committee years, their section and its button are left out.
 - Pass `unoptimized={isDraftFile(src)}` to `next/image` for CMS pictures, or drafts do not load in the preview.
 - Copy, links and photographs are in the CMS. Artwork, lettering and motion stay in `src/data/homepage.ts`, `src/data/about.ts` and the components. Upcoming Events and Gallery hold only their heading, text and button. The tickets come from the events collection, the collage from the published albums (CMS on only; without the CMS it keeps the design's prints).
-- Member Portal: reuse `users` and `user_sessions`, and grant a new `member.access` permission through member roles. The frontend guard already checks for it.
+- Member Portal (after Module 1): reuse `users` and `user_sessions`, and grant a new `member.access` permission through member roles. The frontend guard already checks for it.
 - Write idempotent import scripts that read the existing `src/data` archives.
 - A collection with `sort` keeps its records in the order of their content, such as a date, and has no Publish order. `facts` and `filters` give the admin list its filters, `prepare` fills in a new record (an event's address from its title), and `unique_field` must differ between published records. The list pages long collections 25 at a time.
 - `Text(input="date" | "time")` stores `YYYY-MM-DD` or 24-hour `HH:MM` and shows the browser's picker.
@@ -212,6 +211,10 @@ Contact + jobs: public POST is independent; admin inbox needs auth
 - Published pictures carry `thumb` as well as `url`; use it for grids and strips.
 - The homepage collage shows 11 album covers: albums marked "Show on the homepage" first, then the newest others. It is cached under the gallery tag, so publishing an album refreshes the homepage too.
 - The gallery import writes its log to `import-logs/gallery.jsonl` (ignored by git). It never touches an album saved in the CMS and never changes the original files.
+- `python -m scripts.check_content` validates every saved version of every section against the current fields and exits 1 if a draft or published one fails. Run it after tightening a limit. Such content is kept whole: the editor shows its problems, history and restore keep it, and a save is refused until it fits.
+- Changes to published content found by a script (`update_maddys_links`, `repair_import_text`) are shown first and applied only with `--apply`. `update_maddys_links` saves drafts for a publisher to review; `repair_import_text` repairs and republishes only sections nobody has touched since the import, and lists the rest.
+- Contact and PGDA enquiries share the per-person limit. Email alerts need `SMTP_HOST`, `SMTP_FROM` and `ENQUIRY_NOTIFY_EMAILS` (optionally `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_STARTTLS`); without them nothing is sent. Alerts never carry personal details, and spam never triggers one.
+- Membership benefits are exactly four: their bubble artwork and colours follow their place. Limits (title 22, text 124 characters) keep text inside the smallest bubble at 1024px. Fees are whole rupees; the website adds the GST total. Eligibility is optional and shown under the ticket only when filled.
 
 ### Setup
 
@@ -225,12 +228,15 @@ python -m scripts.import_homepage --images ../adclub-madras-frontend/public/imag
 python -m scripts.import_about --images ../adclub-madras-frontend/public/images/about     # never overwrites
 python -m scripts.import_pgda --images ../adclub-madras-frontend/public/images/pgda       # never overwrites
 python -m scripts.import_events --images ../adclub-madras-frontend/public/images/events/posters  # never overwrites
+python -m scripts.import_membership --images ../adclub-madras-frontend/public/images/membership  # never overwrites
+python -m scripts.import_news --images ../adclub-madras-frontend/public/pdfs   # careers, press, headline; never overwrites
+python -m scripts.import_gallery --images ../adclub-madras-frontend/public/images/gallery/albums  # never overwrites
 pytest                      # uses a separate local <DB_NAME>_test database
 
 # Frontend: copy .env.example to .env.local if the defaults do not fit
 ```
 
-**Switch the website to the CMS:** run the four imports. Put the same `REVALIDATE_SECRET` (32 or more random characters) in both environments. Set `FRONTEND_INTERNAL_URL` in the backend if it cannot reach the site at its public address. Set `CMS_ENABLED=true` in the frontend. Then restart both; in production, build the frontend while the backend is running.
+**Switch the website to the CMS:** run the imports. Put the same `REVALIDATE_SECRET` (32 or more random characters) in both environments. Set `FRONTEND_INTERNAL_URL` in the backend if it cannot reach the site at its public address. Set `CMS_ENABLED=true` in the frontend. Then restart both; in production, build the frontend while the backend is running.
 
 ## 6. Existing issues and blockers
 
@@ -251,8 +257,8 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 
 ### Content and launch issues
 
-- Three public routes are placeholders. `/maddys` is linked from Home and Events. `/events/register` is Module 2. AdTalks, SPARKS and Workshops have no designs; their CMS pages hold a title and text only.
-- New PGDA enquiries send no email alert; staff must check `/admin/enquiries`.
+- Two public routes are placeholders. `/events/register` is Module 2. `/maddys` redirects to `/events`. In the development database, `update_maddys_links --apply` saved two drafts (homepage MADDYS button → `/events`, events pillars programme link removed); **a publisher must review and publish them**. Run it in any other database that holds older content. AdTalks, SPARKS and Workshops have no designs; their CMS pages hold a title and text only.
+- Enquiry email alerts are built but off: SMTP settings are not set in any environment, and no credentials were invented. Until they are, staff must check `/admin/enquiries`.
 - The PGDA copy in `src/data/pgdam.ts` (now imported) is a draft and needs the Club's approval.
 - The About heading reads "THE ACTUALLY MEETS" on screen; screen readers now hear the same words. Confirm the intended wording.
 - No event is upcoming, so the homepage shows its empty message until one is published.
@@ -274,7 +280,7 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 - [x] Permission check on every admin endpoint, with tests for denied access
 - [x] Uploads: type verified by content, size and dimension limits, generated filenames, SVG refused, metadata stripped from website copies, PDFs with scripts or attachments refused
 - [x] Rate limit and spam protection on the PGDA enquiry form
-- [ ] Rate limit and spam protection on contact and job forms
+- [x] Rate limit and spam protection on the contact form (the job form is hidden)
 - [x] Allow only `http(s)`, `mailto`, `tel` and relative URLs in CMS links
 - [x] Store structured text, not raw HTML
 - [x] Production refuses `DEBUG=true` and insecure cookies; API docs are off
@@ -284,6 +290,7 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 
 1. Placeholder pages: supply designs or remove their links for launch.
 2. Production domains for the site and API.
-3. The careers page has a public "Post a Job" form, but job listings are now admin-managed. Keep it as a submission for approval, or remove it.
+3. Post a Job is hidden and its code kept. Decide whether it returns later as a submission for approval.
+4. Who receives enquiry alerts, and which mail server sends them.
 
 Resolved: the media library accepts JPEG photographs as well as PNG and PDF. The existing gallery is imported into the development database.

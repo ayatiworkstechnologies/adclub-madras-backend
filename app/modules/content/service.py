@@ -14,6 +14,7 @@ from app.modules.content.pages import PAGES
 from app.modules.content.registry import RECORD_SEPARATOR, SEO_KEY, Collection, ContentInvalid, Page, Section
 from app.modules.content.schemas import (
     CollectionDetail,
+    ContentError,
     CollectionLink,
     CollectionSummary,
     PageContent,
@@ -222,7 +223,7 @@ def _media_in(db: Session, section: Section, data: dict[str, Any]):
 def read_section(db: Session, page: Page, section: Section, missing_media: int = 0) -> SectionDetail:
     row = _rows(db, [page.slug]).get((page.slug, section.key))
     draft = db.get(ContentRevision, row.draft_revision_id) if row and row.draft_revision_id else None
-    data = section.load(draft.data) if draft else section.blank()
+    data, problems = section.recover(draft.data) if draft else (section.blank(), [])
     summary = _summary(section, row, _names(db, _people([row]) if row else set()))
     collection = section.collection
     if collection:
@@ -237,6 +238,7 @@ def read_section(db: Session, page: Page, section: Section, missing_media: int =
         revision=draft and draft.number,
         media=_media_in(db, section, data),
         missing_media=missing_media,
+        problems=[ContentError(path=list(path), message=message) for path, message in problems],
     )
 
 
@@ -285,11 +287,12 @@ def read_revision(db: Session, page: Page, section: Section, number: int) -> Rev
     revision = _find_revision(db, row, number)
     if revision is None:
         return None
-    data = section.load(revision.data)
+    data, problems = section.recover(revision.data)
     return RevisionDetail(
         **_present_revision(revision, row, _names(db, {revision.created_by})),
         data=data,
         media=_media_in(db, section, data),
+        problems=[ContentError(path=list(path), message=message) for path, message in problems],
     )
 
 
@@ -503,7 +506,8 @@ def restore(
     if _find_revision(db, _rows(db, [page.slug]).get((page.slug, section.key)), number) is None:
         return None
     row = _lock(db, page, {section.key: version})[section.key]
-    data = section.load(_find_revision(db, row, number).data)
+    # Kept whole, also where it breaks rules made since: the editor sees and fixes those.
+    data, _ = section.recover(_find_revision(db, row, number).data)
 
     # Old revisions do not protect their files, so some may be gone.
     existing = items_by_id(db, {media_id for _, media_id, _ in _media_ids(section, data)})

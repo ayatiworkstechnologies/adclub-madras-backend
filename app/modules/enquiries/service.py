@@ -8,7 +8,7 @@ from app.core.config import settings
 from app.modules.audit.service import record
 from app.modules.auth.service import AuthenticatedUser, utc_now
 from app.modules.enquiries.model import Enquiry, EnquirySource, EnquiryStatus
-from app.modules.enquiries.schemas import EnquiryItem, EnquiryPage, EnquiryUpdate, PgdaEnquiry
+from app.modules.enquiries.schemas import ContactEnquiry, EnquiryItem, EnquiryPage, EnquiryUpdate, PgdaEnquiry
 from app.modules.users.model import User
 
 
@@ -24,9 +24,19 @@ class TooManyEnquiries(Exception):
     pass
 
 
-def submit_pgda(db: Session, enquiry: PgdaEnquiry, ip: str | None) -> None:
-    """Stores an enquiry. What looks like a robot's is kept too, marked as spam, so that a
-    person who was taken for one is not lost."""
+def submit_pgda(db: Session, enquiry: PgdaEnquiry, ip: str | None) -> Enquiry | None:
+    details = enquiry.model_dump(include={"name", "mobile", "email", "profile"})
+    return _submit(db, EnquirySource.PGDA, {**details, "company": "", "message": ""}, enquiry, ip)
+
+
+def submit_contact(db: Session, enquiry: ContactEnquiry, ip: str | None) -> Enquiry | None:
+    details = enquiry.model_dump(include={"name", "company", "email", "message"})
+    return _submit(db, EnquirySource.CONTACT, {**details, "mobile": enquiry.phone, "profile": ""}, enquiry, ip)
+
+
+def _submit(db: Session, source: EnquirySource, details: dict, enquiry, ip: str | None) -> Enquiry | None:
+    """Stores an enquiry and returns it, or None when it was a repeat. What looks like a robot's
+    is kept too, marked as spam, so that a person who was taken for one is not lost."""
 
     now = utc_now()
     _forget_addresses(db, now)
@@ -34,22 +44,21 @@ def submit_pgda(db: Session, enquiry: PgdaEnquiry, ip: str | None) -> None:
     def count(since: timedelta, *conditions) -> int:
         return db.scalar(select(func.count()).select_from(Enquiry).where(Enquiry.created_at > now - since, *conditions))
 
-    details = enquiry.model_dump(include={"name", "mobile", "email", "profile"})
-    if count(PERSON_WINDOW, *(getattr(Enquiry, key) == value for key, value in details.items())):
+    if count(PERSON_WINDOW, Enquiry.source == source, *(getattr(Enquiry, key) == value for key, value in details.items())):
         db.commit()
-        return  # sent twice, for example after a slow answer
+        return None  # sent twice, for example after a slow answer
 
     if ip and count(IP_WINDOW, Enquiry.ip_address == ip) >= settings.ENQUIRY_MAX_PER_IP_PER_HOUR:
         db.commit()
         raise TooManyEnquiries
-    same_person = or_(Enquiry.email == enquiry.email, Enquiry.mobile == enquiry.mobile)
+    same_person = or_(Enquiry.email == details["email"], Enquiry.mobile == details["mobile"])
     if count(PERSON_WINDOW, same_person) >= settings.ENQUIRY_MAX_PER_PERSON_PER_DAY:
         db.commit()
         raise TooManyEnquiries
 
     robot = bool(enquiry.website.strip()) or enquiry.seconds < MIN_SECONDS
     row = Enquiry(
-        source=EnquirySource.PGDA,
+        source=source,
         status=EnquiryStatus.SPAM if robot else EnquiryStatus.NEW,
         note="",
         ip_address=ip,
@@ -60,6 +69,7 @@ def submit_pgda(db: Session, enquiry: PgdaEnquiry, ip: str | None) -> None:
     db.commit()
     # No personal details in the log
     logger.info("Enquiry %s received (%s, %s)", row.id, row.source, row.status)
+    return row
 
 
 def _forget_addresses(db: Session, now) -> None:
@@ -76,13 +86,21 @@ def _present(enquiry: Enquiry, handler: str | None) -> EnquiryItem:
 
 
 def list_enquiries(
-    db: Session, page: int, page_size: int, search: str = "", status: EnquiryStatus | None = None
+    db: Session,
+    page: int,
+    page_size: int,
+    search: str = "",
+    status: EnquiryStatus | None = None,
+    source: EnquirySource | None = None,
 ) -> EnquiryPage:
     """Newest first. Spam is listed only when asked for."""
 
     conditions = [Enquiry.status == status if status else Enquiry.status != EnquiryStatus.SPAM]
+    if source:
+        conditions.append(Enquiry.source == source)
     if search := search.strip():
-        found = [c.contains(search, autoescape=True) for c in (Enquiry.name, Enquiry.email, Enquiry.profile, Enquiry.note)]
+        searched = (Enquiry.name, Enquiry.email, Enquiry.profile, Enquiry.company, Enquiry.message, Enquiry.note)
+        found = [c.contains(search, autoescape=True) for c in searched]
         if digits := "".join(c for c in search if c.isdecimal() and c.isascii()):
             found.append(Enquiry.mobile.contains(digits))
         conditions.append(or_(*found))

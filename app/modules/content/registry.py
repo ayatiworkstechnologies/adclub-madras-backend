@@ -11,13 +11,17 @@ from pydantic import ValidationError
 
 from app.modules.content.fields import (
     PUBLISHING,
+    Items,
     Media,
     MediaId,
+    MediaList,
     Path,
     SectionContent,
     Text,
     Toggle,
     describe_fields,
+    item_model,
+    spec_of,
 )
 
 
@@ -63,9 +67,26 @@ class Section:
             raise ContentInvalid(found)
         return content.model_dump(mode="json")
 
+    def recover(self, data: dict[str, Any]) -> tuple[dict[str, Any], list[tuple[Path, str]]]:
+        """Stored content for editing, with what no longer fits the fields. Nothing is
+        dropped: a value that breaks a rule made since it was saved, such as a shorter limit,
+        is kept as it was and reported, so that the editor fixes it rather than loses it.
+        Only values of another kind (a field that changed type) fall back to empty."""
+        try:
+            return self.validate(data), []
+        except ContentInvalid as error:
+            problems = error.errors
+        kept = _keep(self.model, data)
+        try:
+            self.validate(kept)
+        except ContentInvalid as error:
+            problems = error.errors
+        return kept, problems
+
     def load(self, data: dict[str, Any]) -> dict[str, Any]:
-        """Reads stored content. If the fields have changed since it was saved, the parts
-        that still fit are kept."""
+        """Reads stored content for display only (lists, previews). If the fields have
+        changed since it was saved, the parts that still fit are kept. Never save the result:
+        use `recover` for anything an editor can save."""
         try:
             return self.validate(data)
         except ContentInvalid:
@@ -77,6 +98,30 @@ class Section:
             except ContentInvalid:
                 continue
         return content
+
+
+def _keep(model: type[SectionContent], data: dict[str, Any]) -> dict[str, Any]:
+    """`data` on the model's blank: every stored value of the right kind is kept as it is."""
+    result = model().model_dump(mode="json")
+    for name, info in model.model_fields.items():
+        if name not in data:
+            continue
+        spec, value = spec_of(name, info), data[name]
+        if isinstance(spec, Items):
+            if isinstance(value, list):
+                result[name] = [_keep(item_model(info), row) for row in value if isinstance(row, dict)]
+        elif isinstance(spec, MediaList):
+            if isinstance(value, list):
+                result[name] = [i for i in value if isinstance(i, int) and not isinstance(i, bool)]
+        elif isinstance(spec, Media):
+            if value is None or (isinstance(value, int) and not isinstance(value, bool)):
+                result[name] = value
+        elif isinstance(spec, Toggle):
+            if isinstance(value, bool):
+                result[name] = value
+        elif isinstance(value, str):
+            result[name] = value
+    return result
 
 
 RECORD_SEPARATOR = "~"

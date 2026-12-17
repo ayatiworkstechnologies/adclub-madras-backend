@@ -20,6 +20,12 @@ class SectionStatus(StrEnum):
 SiteRefreshed = bool | None
 
 
+class ContentError(BaseModel):
+
+    path: list[str | int]
+    message: str
+
+
 class SectionSummary(BaseModel):
 
     key: str
@@ -106,6 +112,9 @@ class SectionDetail(SectionSummary):
     media: dict[int, MediaItem]
     # After a restore: files the old revision used that have since been deleted
     missing_media: int = 0
+    # Stored values that break rules made since they were saved. They are kept, and must be
+    # fixed before the next save or publish.
+    problems: list[ContentError] = []
     site_refreshed: SiteRefreshed = None
 
 
@@ -131,6 +140,7 @@ class RevisionDetail(RevisionSummary):
 
     data: dict[str, Any]
     media: dict[int, MediaItem]
+    problems: list[ContentError] = []
 
 
 Version = Annotated[int, Field(ge=0)]
@@ -190,12 +200,6 @@ class PagePublish(BaseModel):
 
     versions: Annotated[dict[str, Version], Field(min_length=1)]
     make_public: ConfirmedMedia = set()
-
-
-class ContentError(BaseModel):
-
-    path: list[str | int]
-    message: str
 
 
 class InvalidResponse(BaseModel):

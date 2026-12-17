@@ -47,6 +47,15 @@ class Settings(BaseSettings):
     # Enquiry forms on the website. A college often shares one address.
     ENQUIRY_MAX_PER_IP_PER_HOUR: int = Field(default=20, gt=0)
     ENQUIRY_MAX_PER_PERSON_PER_DAY: int = Field(default=3, gt=0)
+    # Who is told of a new enquiry, comma-separated. Empty: nobody; staff check the admin.
+    # The email says only that one arrived, never who sent it or what it says.
+    ENQUIRY_NOTIFY_EMAILS: str = ""
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = Field(default=587, gt=0)
+    SMTP_USERNAME: str = ""
+    SMTP_PASSWORD: SecretStr = SecretStr("")
+    SMTP_FROM: str = ""
+    SMTP_STARTTLS: bool = True
 
     # Media storage. A relative MEDIA_ROOT is taken from the project folder.
     MEDIA_STORAGE: Literal["local"] = "local"

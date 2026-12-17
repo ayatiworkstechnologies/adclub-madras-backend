@@ -62,7 +62,7 @@ HOMEPAGE: dict[str, dict[str, Any]] = {
             "The awards continue to bring together advertising professionals and creative agencies, encouraging innovation and recognising exceptional work."
         ),
         "button_label": "Explore MADDYS",
-        "button_link": "/maddys",
+        "button_link": "/events",
         "pencil": Picture(
             "maddys/pencil.webp",
             "MADDYS golden pencil",

@@ -1,0 +1,36 @@
+{
+ "sections": {
+  "list": {
+   "heading": "*Headline*",
+   "search_placeholder": "Search newsletters…",
+   "preview_label": "Preview",
+   "download_label": "Download",
+   "unavailable_label": "PDF not available",
+   "empty_message": "No newsletters found."
+  },
+  "seo": {
+   "title": "Headline",
+   "description": "Headline, the newsletter of the Advertising Club Madras: preview or download every issue.",
+   "share_image": null,
+   "hide_from_search": false
+  }
+ },
+ "records": {
+  "issues": {
+   "1": {
+    "title": "Maddy’s 2025",
+    "issue_date": "2025-12-01",
+    "pdf": null
+   },
+   "2": {
+    "title": "The Feature of Advertising",
+    "issue_date": "2026-01-01",
+    "pdf": {
+     "picture": "advertising-2026.pdf",
+     "title": "Headline, January 2026",
+     "alt": ""
+    }
+   }
+  }
+ }
+}

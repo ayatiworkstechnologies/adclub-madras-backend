@@ -1,0 +1,24 @@
+{
+ "sections": {
+  "intro": {
+   "heading": "Connect *talent*\nwith Chennai’s\nadvertising\ncommunity",
+   "text": "Share openings for creative, media, marketing, strategy, and brand communication roles with The Advertising Club Madras network."
+  },
+  "jobs": {
+   "title": "Latest Jobs",
+   "subtitle": "Fresh opportunities from member companies",
+   "empty_title": "No job postings yet.",
+   "empty_text": "New career opportunities will appear here once they are published.",
+   "apply_label": "Apply"
+  },
+  "seo": {
+   "title": "Careers & Job Opportunities",
+   "description": "Share openings for creative, media, marketing, strategy, and brand communication roles with The Advertising Club Madras network.",
+   "share_image": null,
+   "hide_from_search": false
+  }
+ },
+ "records": {
+  "listings": {}
+ }
+}

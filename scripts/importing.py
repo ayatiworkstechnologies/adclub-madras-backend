@@ -88,11 +88,13 @@ def _read(path: Path) -> bytes:
 
 
 def _store(db: Session, picture: Picture, data: bytes) -> int:
-    # JPEG photographs stay JPEG; everything else was read as PNG.
-    jpeg = Path(picture.file).suffix.lower() in (".jpg", ".jpeg")
-    name = Path(picture.file).with_suffix(".jpg" if jpeg else ".png").name
+    # JPEG photographs stay JPEG and PDFs stay PDF; every other picture was read as PNG.
+    suffix = Path(picture.file).suffix.lower()
+    kind = {".jpg": ".jpg", ".jpeg": ".jpg", ".pdf": ".pdf"}.get(suffix, ".png")
+    name = Path(picture.file).with_suffix(kind).name
+    mime = {".jpg": "image/jpeg", ".pdf": "application/pdf"}[kind] if kind != ".png" else "image/png"
     try:
-        item = media.upload(db, IMPORTER, name, "image/jpeg" if jpeg else "image/png", data, is_public=True)
+        item = media.upload(db, IMPORTER, name, mime, data, is_public=True)
         asset = db.get(MediaAsset, item.id)
     except media.DuplicateFile as duplicate:
         asset = db.get(MediaAsset, duplicate.existing_id)

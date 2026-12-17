@@ -1,0 +1,101 @@
+{
+ "sections": {
+  "banner": {
+   "eyebrow": "Become A Member",
+   "heading": "Disrupt With\nDistinction",
+   "tagline": "",
+   "image": {
+    "picture": "member-banner.png",
+    "title": "Membership banner",
+    "alt": ""
+   },
+   "mobile_image": {
+    "picture": "mob-banner.png",
+    "title": "Membership banner, phones",
+    "alt": ""
+   }
+  },
+  "united-by-creativity": {
+   "heading": "United by *Creativity.*",
+   "text": "With over 1,000+ dynamic voices and counting, Ad Club Madras unites every pulse of the advertising ecosystem. Be it clients and marketers to agencies, production houses, and media, we remain one of India's oldest and most influential creative institutions.\n\nFor nearly seven decades, we've been the epicenter of innovative disruption, the hub where advertising, media, and marketing professionals, students, and visionaries converge to shape the future of the craft."
+  },
+  "why-become-a-member": {
+   "heading": "Why *Become*\nA Member?",
+   "quote": "“Membership isn't just about access, it's about belonging. It's about securing your place in Chennai's advertising story, joining a dynamic community of creative professionals, and positioning yourself at the heart of innovation, collaboration, and recognition.”",
+   "benefits": [
+    {
+     "title": "Connect & Collaborate.",
+     "description": "Meet, mingle, and exchange ideas with advertising, media, and creative professionals who drive the industry forward.",
+     "icon": {
+      "picture": "hand.png",
+      "title": "Membership icon: handshake",
+      "alt": ""
+     }
+    },
+    {
+     "title": "Learn & Lead.",
+     "description": "Level up your skills through workshops, seminars, and masterclasses led by industry leaders who've been there, done that.",
+     "icon": {
+      "picture": "educ.png",
+      "title": "Membership icon: learning",
+      "alt": ""
+     }
+    },
+    {
+     "title": "Gain Exposure.",
+     "description": "Access to top speakers and thought leaders from advertising, media, communications, PR, and beyond.",
+     "icon": {
+      "picture": "acco.png",
+      "title": "Membership icon: exposure",
+      "alt": ""
+     }
+    },
+    {
+     "title": "Exclusive Access.",
+     "description": "Enjoy free or discounted entry to Ad Club events, seminars, and signature programs that keep you plugged into what's next.",
+     "icon": {
+      "picture": "vip.png",
+      "title": "Membership icon: VIP pass",
+      "alt": ""
+     }
+    }
+   ]
+  },
+  "membership-fees": {
+   "heading": "Annual Membership *Fees.*",
+   "period": "(April – March).",
+   "tiers": [
+    {
+     "highlight": "Corporate",
+     "label": "Membership",
+     "fee": "6000",
+     "gst_rate": "18",
+     "eligibility": ""
+    },
+    {
+     "highlight": "Individual",
+     "label": "Membership",
+     "fee": "2500",
+     "gst_rate": "18",
+     "eligibility": ""
+    },
+    {
+     "highlight": "Student",
+     "label": "Membership",
+     "fee": "1000",
+     "gst_rate": "18",
+     "eligibility": ""
+    }
+   ],
+   "button_label": "Join Now",
+   "button_link": "/contact"
+  },
+  "seo": {
+   "title": "Membership",
+   "description": "Become a member of the Advertising Club Madras: connect with Chennai's advertising, media and marketing community, learn from industry leaders and get exclusive access to Ad Club events.",
+   "share_image": null,
+   "hide_from_search": false
+  }
+ },
+ "records": {}
+}
