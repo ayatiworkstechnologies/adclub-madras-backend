@@ -1,0 +1,3580 @@
+{
+  "sections": {
+    "intro": {
+      "heading": "Your *billboard*\nto what’s next.",
+      "text": "Welcome to the calendar that keeps Chennai’s advertising story alive. At Ad Club Madras, our experiences aren’t just events — they’re campaigns for creativity, workshops for wisdom, and festivals for fun. Think of this page as your billboard to what’s next."
+    },
+    "pillars": {
+      "pillars": [
+        {
+          "title": "01 - Inspire",
+          "subtitle": "Where creativity meets recognition.",
+          "programmes": [
+            {
+              "title": "MADDYs",
+              "link": "/maddys",
+              "description": "One full night (and sometimes day) of celebrating advertising every year between May and July. The MADDYs are the Oscars of Chennai’s ad world, where agencies proudly showcase craft, creativity, and campaigns that made the year unforgettable."
+            },
+            {
+              "title": "AdTalks",
+              "link": "/programmes/adtalks",
+              "description": "Offline meet-ups typically on the last Friday of the month. A leading voice from the industry ecosystem (creative, marketing, digital, media, innovation) shares insights over an evening that feels more like a conversation than a lecture."
+            },
+            {
+              "title": "Deadline",
+              "link": "",
+              "description": "Our annual action-packed challenge. Teams crack a live client brief in just 72 hours, pushing creativity, strategy, and teamwork to the limit. Present ideas to industry judges and walk away with mentorship, internships, and bragging rights."
+            },
+            {
+              "title": "Sparks",
+              "link": "/programmes/sparks",
+              "description": "Fortnightly online sessions with speakers from across India and the globe. Twenty sessions a year, typically on the 2nd and 4th Thursday, designed to ignite fresh thinking and keep you plugged into the pulse of the industry."
+            }
+          ]
+        },
+        {
+          "title": "02 - Educate",
+          "subtitle": "Where knowledge sharpens careers",
+          "programmes": [
+            {
+              "title": "PGDAM",
+              "link": "/pgda/2026-2027",
+              "description": "One flagship program per year. An offline course with 300+ hours of expert weekend sessions, designed and delivered by seasoned advertising professionals. It blends real-world insights with academic rigor, backed by internships, mentorship, and networking."
+            },
+            {
+              "title": "Elevate",
+              "link": "",
+              "description": "Six sessions a year, with offline workshops every alternate month. From AI and copywriting to planning, social, and media, this is hands-on training from professionals who know how to make knowledge stick."
+            },
+            {
+              "title": "Admates",
+              "link": "",
+              "description": "Our ongoing student connect program across colleges in Tamil Nadu, nurturing young talent by introducing advertising and marketing early with practical skills and industry exposure."
+            }
+          ]
+        },
+        {
+          "title": "03 - Engage",
+          "subtitle": "Where Community and creativity collide",
+          "programmes": [
+            {
+              "title": "Headline",
+              "link": "",
+              "description": "Twelve issues a year. Our monthly newsletter captures the pulse of the club—student achievements, workshops, industry insights, and the most impactful campaigns shaping Chennai’s creative landscape."
+            },
+            {
+              "title": "Brand & Brew",
+              "link": "",
+              "description": "Six events a year. Test your advertising and marketing savvy with our engaging quiz, held every two months. Sharpen your knowledge, win prizes, and stay connected with the club’s vibe."
+            },
+            {
+              "title": "Adrenaline",
+              "link": "",
+              "description": "The most awaited annual sports event of ACM. Four sports—badminton, snow bowling, pickleball, and cricket—where adrenaline rushes, friendships are forged, and legends are born."
+            }
+          ]
+        }
+      ]
+    },
+    "seo": {
+      "title": "Ad ‘Clubbin’ Calendar",
+      "description": "What’s on at the Advertising Club Madras: the MADDYs, AdTalks, Sparks, workshops and community events that keep Chennai’s advertising story alive.",
+      "share_image": null,
+      "hide_from_search": false
+    },
+    "list": {
+      "empty_message": "Nothing on the calendar here yet. Check back soon, new sessions are added every month."
+    }
+  },
+  "records": {
+    "events": {
+      "124": {
+        "title": "#ADTALKS 17 - 'Fear, Handled’ The Mechanics of Courage by Ashish Khazanchi",
+        "slug": "adtalks-17-fear-handled-the-mechanics-of-courage-by-ashish-khazanchi",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2026-01-23",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "Unwind Pub, Grand Continent Premiere, T. Nagar",
+        "fee_type": "paid",
+        "member_fee": "350",
+        "non_member_fee": "550",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/8Mt2hf7Q9yE",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-17-fear-handled-the-mechanics-of-courage-by-ashish-khazanchi.png",
+          "title": "Poster: #ADTALKS 17 - 'Fear, Handled’ The Mechanics of Courage by Ashish Khazanchi",
+          "alt": "Poster for #ADTALKS 17 - 'Fear, Handled’ The Mechanics of Courage by Ashish Khazanchi"
+        }
+      },
+      "125": {
+        "title": "Special Talk 1 - “War of Visibility in the Digital Landscape” with Viswanathan Ganesan",
+        "slug": "special-talk-1-war-of-visibility-in-the-digital-landscape-with-viswanathan-ganesan",
+        "kind": "Special Talk",
+        "pillar": "inspire",
+        "start_date": "2026-01-09",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "Advertising Club Madras Secretariat, T. Nagar",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "special-talk-1-war-of-visibility-in-the-digital-landscape-with-viswanathan-ganesan.png",
+          "title": "Poster: Special Talk 1 - “War of Visibility in the Digital Landscape” with Viswanathan Ganesan",
+          "alt": "Poster for Special Talk 1 - “War of Visibility in the Digital Landscape” with Viswanathan Ganesan"
+        }
+      },
+      "123": {
+        "title": "#ADTALKS 16 - Cinevertising: Blurring the Lines Between Cinema and Advertising by Titus Upputuru",
+        "slug": "adtalks-16-cinevertising-blurring-the-lines-between-cinema-and-advertising-by-titus-upputuru",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-08-08",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "The Madras Taproom, Egmore, Chennai 600008",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/Tv7c_aKZYO8",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-16-cinevertising-blurring-the-lines-between-cinema-and-advertising-by-titus-upputu.jpg",
+          "title": "Poster: #ADTALKS 16 - Cinevertising: Blurring the Lines Between Cinema and Advertising by Titus Upputuru",
+          "alt": "Poster for #ADTALKS 16 - Cinevertising: Blurring the Lines Between Cinema and Advertising by Titus Upputuru"
+        }
+      },
+      "122": {
+        "title": "Session 30 - \"Real Talk: Leveraging AI for Authentic Communication\" by Ms. Bhuvana Subramanyan",
+        "slug": "session-30-real-talk-leveraging-ai-for-authentic-communication-by-ms-bhuvana-subramanyan",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-07-18",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "15:55",
+        "venue": "Zoom meet",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://forms.gle/DBc9ULsqJXg8fyz8A",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-30-real-talk-leveraging-ai-for-authentic-communication-by-ms-bhuvana-subramanyan.jpg",
+          "title": "Poster: Session 30 - \"Real Talk: Leveraging AI for Authentic Communication\" by Ms. Bhuvana Subramanyan",
+          "alt": "Poster for Session 30 - \"Real Talk: Leveraging AI for Authentic Communication\" by Ms. Bhuvana Subramanyan"
+        }
+      },
+      "120": {
+        "title": "#ADTALKS 15 - “Positive Provocations – To Win In The New World” by Mr. Ajay Gupte, CEO – South Asia, Wavemaker",
+        "slug": "adtalks-15-positive-provocations-to-win-in-the-new-world-by-mr-ajay-gupte-ceo-south-asia-wavemaker",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-06-27",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "The Madras Taproom, No. 37, Red Cross Road, Opposite Indian Red Cross Society, Next to Ceebros Manjulaa Complex, Egmore, Chennai – 600008",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://forms.gle/jXJnz1wMEmE5s3vb7",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-15-positive-provocations-to-win-in-the-new-world-by-mr-ajay-gupte-ceo-south-asia-w.jpg",
+          "title": "Poster: #ADTALKS 15 - “Positive Provocations – To Win In The New World” by Mr. Ajay Gupte, CEO – South Asia, Wavemaker",
+          "alt": "Poster for #ADTALKS 15 - “Positive Provocations – To Win In The New World” by Mr. Ajay Gupte, CEO – South Asia, Wavemaker"
+        }
+      },
+      "119": {
+        "title": "#ADTALKS 14 - “Writing for the Screen” by Mr. Rajesh Ramaswamy, Founder, The Script Room",
+        "slug": "adtalks-14-writing-for-the-screen-by-mr-rajesh-ramaswamy-founder-the-script-room",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-05-28",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "Venue to be announced soon. Stay tuned!",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/sQI86cQuVOI",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-14-writing-for-the-screen-by-mr-rajesh-ramaswamy-founder-the-script-room.jpg",
+          "title": "Poster: #ADTALKS 14 - “Writing for the Screen” by Mr. Rajesh Ramaswamy, Founder, The Script Room",
+          "alt": "Poster for #ADTALKS 14 - “Writing for the Screen” by Mr. Rajesh Ramaswamy, Founder, The Script Room"
+        }
+      },
+      "118": {
+        "title": "Session 29 - \"The Role of Empathy in Marketing in different Cultures & Societies\" by Meraj Hasan",
+        "slug": "session-29-the-role-of-empathy-in-marketing-in-different-cultures-societies-by-meraj-hasan",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-05-23",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "15:55",
+        "venue": "zoom meet",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/cFLBeSqoMlU",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-29-the-role-of-empathy-in-marketing-in-different-cultures-societies-by-meraj-hasan.jpg",
+          "title": "Poster: Session 29 - \"The Role of Empathy in Marketing in different Cultures & Societies\" by Meraj Hasan",
+          "alt": "Poster for Session 29 - \"The Role of Empathy in Marketing in different Cultures & Societies\" by Meraj Hasan"
+        }
+      },
+      "115": {
+        "title": "#ADTALKS 13 - \"The Magic in the Brief\" with Mr. Prem Narayan, CSO, Ogilvy, India",
+        "slug": "adtalks-13-the-magic-in-the-brief-with-mr-prem-narayan-cso-ogilvy-india",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-04-25",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "The Kings Park Grand, 11 Kodambakkam High Road, Near Palmgrove",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-13-the-magic-in-the-brief-with-mr-prem-narayan-cso-ogilvy-india.jpg",
+          "title": "Poster: #ADTALKS 13 - \"The Magic in the Brief\" with Mr. Prem Narayan, CSO, Ogilvy, India",
+          "alt": "Poster for #ADTALKS 13 - \"The Magic in the Brief\" with Mr. Prem Narayan, CSO, Ogilvy, India"
+        }
+      },
+      "113": {
+        "title": "Session 28 - \"Beyond Disruption: Building Resilient Brands in an Era of Constant Change\" by Mr.Pravin Menon",
+        "slug": "insightview-series-session-28-on-04042025",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-04-04",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "zoom meet",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/JrNSNWPwSCk",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "insightview-series-session-28-on-04042025.jpg",
+          "title": "Poster: Session 28 - \"Beyond Disruption: Building Resilient Brands in an Era of Constant Change\" by Mr.Pravin Menon",
+          "alt": "Poster for Session 28 - \"Beyond Disruption: Building Resilient Brands in an Era of Constant Change\" by Mr.Pravin Menon"
+        }
+      },
+      "117": {
+        "title": "AdClub T5 Box Cricket Tournament 2025",
+        "slug": "adclub-t5-box-cricket-tournament-2025",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2025-03-29",
+        "end_date": "",
+        "start_time": "20:00",
+        "end_time": "",
+        "reporting_time": "19:30",
+        "venue": "Pitch N Play, 4th Floor, Express Estate, Hamid Building, Royapettah, Chennai - 600006",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Members: Rs.4000 (inclusive of tax)"
+          },
+          {
+            "text": "Non members: Rs.5000 (inclusive of tax)"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adclub-t5-box-cricket-tournament-2025.jpg",
+          "title": "Poster: AdClub T5 Box Cricket Tournament 2025",
+          "alt": "Poster for AdClub T5 Box Cricket Tournament 2025"
+        }
+      },
+      "114": {
+        "title": "#ADTALKS 12 - \"Split Second Storytelling\" by Mr. Senthil Kumar",
+        "slug": "adtalks-12-split-second-storytelling-by-mr-senthil-kumar",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-03-28",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:50",
+        "reporting_time": "17:30",
+        "venue": "The Kings Park Grand, 11 Kodambakkam High Road, Near Palmgrove",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/kcekasN2uUo",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-12-split-second-storytelling-by-mr-senthil-kumar.jpg",
+          "title": "Poster: #ADTALKS 12 - \"Split Second Storytelling\" by Mr. Senthil Kumar",
+          "alt": "Poster for #ADTALKS 12 - \"Split Second Storytelling\" by Mr. Senthil Kumar"
+        }
+      },
+      "112": {
+        "title": "Session 27 - “Importance of Client & Agency Relationship” by Mr. Charles Joseph",
+        "slug": "session-26-importance-of-client-agency-relationship-by-mr-charles-joseph",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-03-14",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/84231ylixyw",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "SESSION 27"
+          },
+          {
+            "text": "About the Speaker: Mr. Charles is a distinguished real estate professional with 27 years of experience in residential and commercial real estate, specializing in P&L management, project execution, sales, marketing, leasing, and customer relationship management. He has a proven track record in establishing and scaling real estate startups, overseeing large-scale developments, and managing key business functions, including legal, liaison, and land acquisition. Currently serving as Senior Vice President at Subasri Realty Pvt Ltd, he leads strategic initiatives in sales, marketing, and property management. Charles holds an MBA from Loyola Institute of Business Administration and an LLB from Venkateshwara University, bringing a strong combination of business acumen and legal expertise to the industry."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-26-importance-of-client-agency-relationship-by-mr-charles-joseph.jpg",
+          "title": "Poster: Session 27 - “Importance of Client & Agency Relationship” by Mr. Charles Joseph",
+          "alt": "Poster for Session 27 - “Importance of Client & Agency Relationship” by Mr. Charles Joseph"
+        }
+      },
+      "110": {
+        "title": "Session 26 - \"Learning to Be 'Still' Amidst the Noise\" a session on Wellness & Stress Management by Mr. Vikram Badhwar",
+        "slug": "session-26-learning-to-be-still-amidst-the-noise-a-session-on-wellness-stress-management-by-mr-vikram-badhwar",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-02-28",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/NNVgNnsm5nA",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "SESSION 26"
+          },
+          {
+            "text": "About the Speaker: Mr. Vikram Badhwar has 24 years of experience as an experiential educator, communication and voice coach, keynote speaker and actor. He has been using experiential methods of education since the nascent stages of experiential methodology in India. He started Syngrity in 2002 and has ever since, built space in the industry as a Creative Solutions Provider. He has worked across disciplines and industries for the last two decades, using positive psychology experiential and holistic methodologies in the space of organizational learning and development. His goal is to build sustainable models that enable transformation at a personal, team, and organizational level."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-26-learning-to-be-still-amidst-the-noise-a-session-on-wellness-stress-management-b.jpg",
+          "title": "Poster: Session 26 - \"Learning to Be 'Still' Amidst the Noise\" a session on Wellness & Stress Management by Mr. Vikram B",
+          "alt": "Poster for Session 26 - \"Learning to Be 'Still' Amidst the Noise\" a session on Wellness & Stress Management by Mr. Vikram Badhwar"
+        }
+      },
+      "111": {
+        "title": "#ADTALKS 11 - “Marketing in the Age of AI” by Mr. Rajendran Dandapani, Zoho Corporation & President, Zoho Schools of Learning",
+        "slug": "adtalks-11-marketing-in-the-age-of-ai-by-mr-rajendran-dandapani-zoho-corporation-president-zoho-schools-of-learning",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-02-25",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:50",
+        "reporting_time": "17:30",
+        "venue": "The Kings Park Grand, 11 Kodambakkam High Road, Near Palmgrove (Offline & Online programme)",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-11-marketing-in-the-age-of-ai-by-mr-rajendran-dandapani-zoho-corporation-president.jpg",
+          "title": "Poster: #ADTALKS 11 - “Marketing in the Age of AI” by Mr. Rajendran Dandapani, Zoho Corporation & President, Zoho School",
+          "alt": "Poster for #ADTALKS 11 - “Marketing in the Age of AI” by Mr. Rajendran Dandapani, Zoho Corporation & President, Zoho Schools of Learning"
+        }
+      },
+      "109": {
+        "title": "“Hey, I have an idea”: A workshop on copywriting by Mr. Ravindran Solomon, CEO, Soloverse",
+        "slug": "hey-i-have-an-idea-a-workshop-on-copywriting-by-mr-ravindran-solomon-ceo-soloverse",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2025-02-15",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "17:00",
+        "reporting_time": "09:45",
+        "venue": "ADVERTISING CLUB MADRAS, 57, BAZULLAH ROAD, T NAGAR, CHENNAI 600017",
+        "fee_type": "paid",
+        "member_fee": "3000",
+        "non_member_fee": "4000",
+        "fee_note": "Rupees Three Thousand Five Hundred and Forty only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Kindly note that participation in the workshop is subject to review and approval by the Workshop sub-committee"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "hey-i-have-an-idea-a-workshop-on-copywriting-by-mr-ravindran-solomon-ceo-soloverse.jpg",
+          "title": "Poster: “Hey, I have an idea”: A workshop on copywriting by Mr. Ravindran Solomon, CEO, Soloverse",
+          "alt": "Poster for “Hey, I have an idea”: A workshop on copywriting by Mr. Ravindran Solomon, CEO, Soloverse"
+        }
+      },
+      "108": {
+        "title": "Session 25 - \"Capturing Minds in a Distracted World\" by Mr. Venga Subramaniam, Audience & Growth Editor, Tamil Murasu, Singapore",
+        "slug": "session-25-capturing-minds-in-a-distracted-world-by-mrvenga-subramaniam",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-01-31",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/cifxz8V25Z0",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "SESSION 25"
+          },
+          {
+            "text": "About the Speaker: Mr. Venga Subramaniam joined Tamil Murasu in 2018 and has won multiple awards during his time as a journalist. Most notably, his story titled 'Three S’porean sisters married to Three Indian brothers' was a runner-up story of the year at English/Malay/Tamil Media Annual Awards 2019, while his story - 'Repatriating 51 illegally-smuggled Indian Star Tortoises' won excellence in journalism at the 2018 Awards. In 2021, he transferred to the financial daily The Business Times, where he covered SME and macroeconomic beats for more than a year. He rejoined Tamil Murasu at the start of 2023 to become their Digital Editor and is now their Audience and Growth Editor who oversees the publication's multimedia content and online strategy. As a communications undergraduate from the National University of Singapore, Venga also holds an MBA from Singapore Management University."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-25-capturing-minds-in-a-distracted-world-by-mrvenga-subramaniam.jpg",
+          "title": "Poster: Session 25 - \"Capturing Minds in a Distracted World\" by Mr. Venga Subramaniam, Audience & Growth Editor, Tamil M",
+          "alt": "Poster for Session 25 - \"Capturing Minds in a Distracted World\" by Mr. Venga Subramaniam, Audience & Growth Editor, Tamil Murasu, Singapore"
+        }
+      },
+      "84": {
+        "title": "#ADTALKS 10 - \"CANNES LIONS: A STATE OF MIND\" By Mr.Joji Jacob, Regional Chief Creative Officer, Havas APAC",
+        "slug": "cannes-lions-a-state-of-mind",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2025-01-23",
+        "end_date": "",
+        "start_time": "17:45",
+        "end_time": "19:00",
+        "reporting_time": "17:30",
+        "venue": "The Kings Park Grand, 11 Kodambakkam High Road, Near Palmgrove (Offline & Online programme)",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "cannes-lions-a-state-of-mind.jpg",
+          "title": "Poster: #ADTALKS 10 - \"CANNES LIONS: A STATE OF MIND\" By Mr.Joji Jacob, Regional Chief Creative Officer, Havas APAC",
+          "alt": "Poster for #ADTALKS 10 - \"CANNES LIONS: A STATE OF MIND\" By Mr.Joji Jacob, Regional Chief Creative Officer, Havas APAC"
+        }
+      },
+      "106": {
+        "title": "Advertising Club Madras presents FUN QUIZ",
+        "slug": "advertising-club-madras-presents-fun-quiz",
+        "kind": "Quiz",
+        "pillar": "engage",
+        "start_date": "2025-01-22",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "20:00",
+        "reporting_time": "17:30",
+        "venue": "The Kings Park Grand, Nungambakkam , Near Palmgrove",
+        "fee_type": "paid",
+        "member_fee": "400",
+        "non_member_fee": "800",
+        "fee_note": "Four Hundred for Members and Eight Hundred for Non Members only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "advertising-club-madras-presents-fun-quiz.jpg",
+          "title": "Poster: Advertising Club Madras presents FUN QUIZ",
+          "alt": "Poster for Advertising Club Madras presents FUN QUIZ"
+        }
+      },
+      "85": {
+        "title": "SESSION 24 - \"Changing Measurement Approaches in Marketing\" by Ms.Vijayalakshmi Ramesh, VP Strategy (South), Lodestar UM.",
+        "slug": "changing-measurement-approaches-in-marketing-by-msvijayalakshmi-ramesh",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2025-01-09",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:00",
+        "reporting_time": "18:00",
+        "venue": "ONLINE SESSION - ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/WlVa1bd29oc",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "SESSION 24"
+          },
+          {
+            "text": "About the Speaker: Ms. Vijayalakshmi Ramesh Vijayalakshmi Ramesh (known as Viji), has about 20+ years of experience Currently serve as VP Strategy (South), Lodestar UM. She believes as a Strategist, her role is to think on behalf of her clients, to ensure that they grow their business using the power of data, insights and measurement. Started the journey as an Account planner and spent the next 20+ years in Media/communications, including a short stint abroad. Having worked with both B2C & B2B clients extensively, has the unique advantage of knowing the rules of consumer engagement and driving marketing ROI for both the playfields. In a career, spanning across FMCG, Retail, Fashion/Apparel, Technology (B2B & B2C), new age eCom clients/start-ups and countless new business pitches, three things that she is passionate about are – Numbers, Consumer & Brand. She believes there is a story behind the numbers and there is story behind consumers. And connecting the dots between the two is her expertise."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "changing-measurement-approaches-in-marketing-by-msvijayalakshmi-ramesh.jpg",
+          "title": "Poster: SESSION 24 - \"Changing Measurement Approaches in Marketing\" by Ms.Vijayalakshmi Ramesh, VP Strategy (South), Lod",
+          "alt": "Poster for SESSION 24 - \"Changing Measurement Approaches in Marketing\" by Ms.Vijayalakshmi Ramesh, VP Strategy (South), Lodestar UM."
+        }
+      },
+      "82": {
+        "title": "#ADTALKS 9 - \"The Whistlepodu Story\" by Mr. Chocka, Co-founder & Director of OPN Advertising Private Limited",
+        "slug": "the-whistlepodu-story-by-mr-chocka-co-founder-director-of-opn-advertising-private-limited",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2024-12-18",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "Advertising Club Madras, 57, Bazullah Road, T Nagar, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-whistlepodu-story-by-mr-chocka-co-founder-director-of-opn-advertising-private-limited.jpg",
+          "title": "Poster: #ADTALKS 9 - \"The Whistlepodu Story\" by Mr. Chocka, Co-founder & Director of OPN Advertising Private Limited",
+          "alt": "Poster for #ADTALKS 9 - \"The Whistlepodu Story\" by Mr. Chocka, Co-founder & Director of OPN Advertising Private Limited"
+        }
+      },
+      "104": {
+        "title": "THE TALE OF A CAMPAIGN - ROLE OF STOEYTELLING TECHNIQUES IN ADVERTISING\" by Dr.Anuradha Prashant",
+        "slug": "the-tale-of-a-campaign-role-of-stoeytelling-techniques-in-advertising-by-dranuradha-prashant",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2024-12-14",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "13:00",
+        "reporting_time": "09:45",
+        "venue": "Advertising Club Madras, 57, Bazullah Road, T Nagar, Chennai 600017",
+        "fee_type": "paid",
+        "member_fee": "1500",
+        "non_member_fee": "1500",
+        "fee_note": "One Thousand Five Hundred only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-tale-of-a-campaign-role-of-stoeytelling-techniques-in-advertising-by-dranuradha-prasha.jpg",
+          "title": "Poster: THE TALE OF A CAMPAIGN - ROLE OF STOEYTELLING TECHNIQUES IN ADVERTISING\" by Dr.Anuradha Prashant",
+          "alt": "Poster for THE TALE OF A CAMPAIGN - ROLE OF STOEYTELLING TECHNIQUES IN ADVERTISING\" by Dr.Anuradha Prashant"
+        }
+      },
+      "86": {
+        "title": "SESSION 23 - \"WINNING THROUGH DISTRIBUTION\" by Mr. Ranju K Mohan, CEO, Founder, IKIGROW",
+        "slug": "winning-through-distribution-by-mr-ranju-k-mohan-ceo-founder-ikigrow",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-12-06",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/ZOj7_rrzloE",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "SESSION 23"
+          },
+          {
+            "text": "About the Speaker: Mr.Ranju K Mohan Currently building All India FMCG Company IKIGROW which is crafting joyful experiences with its Brands in Personal Care and Air care. Established a successful Boutique Hotel in Tinsukia. Also Mentoring Startups and coaching people to build their Company brand and Personal brand. Prior to this was President, CEO of multinational & Indian companies- Ansell, McNROE, Henkel. Always built high growth, sustainable and profitable businesses. Established Consumer and Healthcare brands in 27 categories in Laundry , Homecare, Air care, Sexual wellness, Cosmetics ,Toiletries and Medical in India , Middle East, Africa and South East Asia. Built several No 1 brand in their niches . Built Rs.1.0 B+ Deodorant brand, Soap, Dishwashing brand. Built Rs.2.5 B+ Detergent brand and B2B business. Honoured with several Business, Marketing and leadership awards, and also been Jury / Chairman of several awards and events. A post graduate from IIM Ahmedabad."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "winning-through-distribution-by-mr-ranju-k-mohan-ceo-founder-ikigrow.jpg",
+          "title": "Poster: SESSION 23 - \"WINNING THROUGH DISTRIBUTION\" by Mr. Ranju K Mohan, CEO, Founder, IKIGROW",
+          "alt": "Poster for SESSION 23 - \"WINNING THROUGH DISTRIBUTION\" by Mr. Ranju K Mohan, CEO, Founder, IKIGROW"
+        }
+      },
+      "103": {
+        "title": "SESSION 22 - \"Importance of UNDERSTANDING GLOBAL CULTURES as a communications professional\" by Ms. Anu Gupta",
+        "slug": "session-22-importance-of-understanding-global-cultures-as-a-communications-professional-by-ms-anu-gupta",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-11-22",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/-oOARJOIna8",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker: Ms.Anu Gupta, Director, APRW Anu started her career in public relations over 25 years ago in India before moving to Dubai in 2003 and Singapore in 2009, bringing a wealth of hands-on regional experience to the company. No stranger to the startup world, Anu founded Watermelon PR in 2003, growing it into one of the strongest local independent public communication agencies in Dubai. Her foray into Singapore’s burgeoning startup ecosystem began in 2015 where she worked closely as a PR advisor to budding startups and venture capital firms. She joined APRW in 2017, one of Singapore’s largest and oldest locally-owned integrated communication agencies as an owner-director to set up a practice that would work with the then emerging startup sector across industries like e-commerce, FinTech, Food & Beverage, SaaS, Travel & Hospitality and more – many of which are regional industry leaders today. She also leads the agency’s operations in Indonesia and focuses on cross border work across both offices. In 2019, she spearheaded the agency’s decision to set up its first overseas office in Indonesia with the support of Enterprise Singapore, and currently oversees the agency’s global network initiatives via IPREX. Anu spends ample time mentoring Founders and early-stage startups on the importance of brand building and public relations. She serves as a Council Member of Singapore Chamber of Commerce Indonesia (SCCI) and is a Global Board Member of IPREX."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-22-importance-of-understanding-global-cultures-as-a-communications-professional-by.jpg",
+          "title": "Poster: SESSION 22 - \"Importance of UNDERSTANDING GLOBAL CULTURES as a communications professional\" by Ms. Anu Gupta",
+          "alt": "Poster for SESSION 22 - \"Importance of UNDERSTANDING GLOBAL CULTURES as a communications professional\" by Ms. Anu Gupta"
+        }
+      },
+      "102": {
+        "title": "SESSION 21 -\"BUILDING OMNICHANNEL CAMPAIGNS\" by Mr.Shripad Kulkarni,",
+        "slug": "session-21-building-omnichannel-campaigns-by-mrshripad-kulkarni",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-11-15",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/La7FNfR7tU8",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker: Mr.Shripad Kulkarni has over 30 years’ experience in marcom and media. He has served as the CEO for Vizeum, a Dentsu Media Company, and Percept Media, which he set up from scratch. As he oft repeats, he has seen the media and marcom journey from the days when he was armed with the JWT T Plan and a Scientific Calculator to using AI to build a good starting draft of a full-fledged marcom plan! He has worked across categories in various life stages. From legacy brands like Fevicol, Asian Paints, HUL and BMW to launching challenger brands like Fortune foods, Yes Bank, and Digital First brands Airbnb, Shopclues. Capressi,He is an independent marcom and media advisor. He also runs a very ambitious Start - up in the Women’s Health sector: ’readytobemom’"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-21-building-omnichannel-campaigns-by-mrshripad-kulkarni.jpg",
+          "title": "Poster: SESSION 21 -\"BUILDING OMNICHANNEL CAMPAIGNS\" by Mr.Shripad Kulkarni,",
+          "alt": "Poster for SESSION 21 -\"BUILDING OMNICHANNEL CAMPAIGNS\" by Mr.Shripad Kulkarni,"
+        }
+      },
+      "101": {
+        "title": "SESSION 20 - \"Moving Targets: Why insights still matter\" by Mr.Naresh Gupta , Co Founder & CSO, Bang in the Middle",
+        "slug": "session-20-moving-targets-why-insights-still-matter-by-mrnaresh-gupta-co-founder-cso-bang-in-the-middle",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-10-18",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/7jF5vjRTmXI",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker: Mr. Naresh Gupta:"
+          },
+          {
+            "text": "With over three decades of experience in Market Research, Marketing, and Strategy Planning, Naresh Gupta has had an illustrious career working with leading agencies such as Mudra, Jagatjit Industries, Contract, Grey, and Publicis. In 2012, he co-founded Bang in the Middle (BITM) with Mr.Prathap Suthan, and since then, BITM has become a top independent agency serving a wide range of clients across industries and media platforms. Beyond his professional life, he is a regular columnist, an avid stamp collector, and a passionate wildlife photographer."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-20-moving-targets-why-insights-still-matter-by-mrnaresh-gupta-co-founder-cso-bang-.jpg",
+          "title": "Poster: SESSION 20 - \"Moving Targets: Why insights still matter\" by Mr.Naresh Gupta , Co Founder & CSO, Bang in the Midd",
+          "alt": "Poster for SESSION 20 - \"Moving Targets: Why insights still matter\" by Mr.Naresh Gupta , Co Founder & CSO, Bang in the Middle"
+        }
+      },
+      "116": {
+        "title": "15th Adclub Madras Bowling Tournament 2024",
+        "slug": "15th-adclub-madras-bowling-tournament-2024",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2024-10-04",
+        "end_date": "",
+        "start_time": "18:30",
+        "end_time": "20:30",
+        "reporting_time": "18:00",
+        "venue": "Du Bowl - Down Under, Dugar Towers, 123, Rukmani Lakshmipathi Rd, Egmore, Chennai 600008",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Singles Rs.1000 (inclusive of GST) Team Doubles Rs.1500 (inclusive of GST)"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "15th-adclub-madras-bowling-tournament-2024.jpg",
+          "title": "Poster: 15th Adclub Madras Bowling Tournament 2024",
+          "alt": "Poster for 15th Adclub Madras Bowling Tournament 2024"
+        }
+      },
+      "81": {
+        "title": "#ADTALKS 8 - By Mr.L V Navaneeth, CEO",
+        "slug": "mrl-v-navaneeth-ceo",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2024-09-27",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:30",
+        "reporting_time": "17:30",
+        "venue": "The Kings Park Grand, Kodambakkam High Road, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "mrl-v-navaneeth-ceo.jpg",
+          "title": "Poster: #ADTALKS 8 - By Mr.L V Navaneeth, CEO",
+          "alt": "Poster for #ADTALKS 8 - By Mr.L V Navaneeth, CEO"
+        }
+      },
+      "100": {
+        "title": "SESSION 19 - \"Craft. Chisel. Cook. The Art of serving original Copy\" by Mr.P K Anil Kumar, Creative Consultant",
+        "slug": "session-19-craft-chisel-cook-the-art-of-serving-original-copy-by-mrp-k-anil-kumar-creative-consultant",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-09-20",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/MdZ3pR7nB1c",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker: P K Anil Kumar, Creative Consultant Mr.P K Anil Kumar has been an advertising professional with over 29 years in the industry and have worked with agencies like — McCann Erickson Delhi and Mumbai, RK Swamy BBDO Delhi, Bates Chi & Partners, BBDO Lanka among others. He has won awards like Cannes Lions, One Show, Spikes, AdFest, Goafest . He has worked on feature films as screenplay writer, dialogue writer, and lyricist. And also made couple of short films which I’ve have written, directed and acted in. Recently published his first book of poetry “Tempest In a conch Shell” His paintings featured in a 2024 Rotary Club’s fund raising Calendar."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-19-craft-chisel-cook-the-art-of-serving-original-copy-by-mrp-k-anil-kumar-creative.jpg",
+          "title": "Poster: SESSION 19 - \"Craft. Chisel. Cook. The Art of serving original Copy\" by Mr.P K Anil Kumar, Creative Consultant",
+          "alt": "Poster for SESSION 19 - \"Craft. Chisel. Cook. The Art of serving original Copy\" by Mr.P K Anil Kumar, Creative Consultant"
+        }
+      },
+      "99": {
+        "title": "SESSION 18 - “The importance of Brand Protection and Registration of Intellectual Property” by Mr.Karthik Jayakumar,",
+        "slug": "session-18-the-importance-of-brand-protection-and-registration-of-intellectual-property-by-mrkarthik-jayakumar",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-09-06",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/0GNQ73f5Xzg",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About Speakers: Mr.Karthik Jayakumar has over 10 years of experience and has worked at HSB Partners, Amarchand Mangaldas & Suresh A Shroff, earlier. Karthik has extensive experience in corporate transactional matters including M&A, legal advisory for start-ups, private equity, joint ventures, and other advisory services. He also advises clients on various foreign exchange and securities law related matters. Karthik was earlier empanelled on the legal sub-committee of BCCI's Cricket Association of Pondicherry in 2019 and 2020. Ms.Ashwathy Nair Ashwathy is enrolled as an Advocate with the Bar Council of India in 2017. She graduated from University College London specialising in International Commercial Law. She has practiced before the Madras High Court specialising in niche commercial taxation matters. Post her graduation, Ashwathy worked in OP Jindal University, Delhi as an Assistant Professor and Assistant Dean teaching Commercial Law to undergraduate and post graduate students. Ashwathy is currently working as an Associate at Peritum Partners gaining experience in transactional matters including M&A, PE & VC and advisory services."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-18-the-importance-of-brand-protection-and-registration-of-intellectual-property-by.jpg",
+          "title": "Poster: SESSION 18 - “The importance of Brand Protection and Registration of Intellectual Property” by Mr.Karthik Jayaku",
+          "alt": "Poster for SESSION 18 - “The importance of Brand Protection and Registration of Intellectual Property” by Mr.Karthik Jayakumar,"
+        }
+      },
+      "98": {
+        "title": "SESSION 17 - “HOW CONSUMERS DECIDE WHAT TO BUY IN THE REAL WORLD TODAY! by Ms,Vani Gupta Dandia",
+        "slug": "session-17-how-consumers-decide-what-to-buy-in-the-real-world-today-by-msvani-gupta-dandia",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-08-23",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/2uVm-PUrlkg",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker: Ms.Vani comes with over 25 years of experience with companies like Leo Burnett, Unilever, Reckitt and Pepsico. She has several launches to her credit including Veet in South Asia, hair care launches in South East Asia and Asia, and later several with Pepsico - for which she was recognised by Indra Nooyi on the global stage. She runs her own marketing led business consulting firm called CherryPeachPlum Growth Partners - has delivered assignments for Mars Foods, Dabur, Glanbia, several VC funded projects, and has worked as a mentor for over a 100 start ups. She is a guest faculty at Ashoka University, takes two courses in Marketing, besides other universities where she takes ad hoc lectures (IIM Cal, MDI, Symbiosis, Masters Union). She's also a senior advisor with KPMG, a public speaker, moderator and on the jury for several prominent advertising and marketing forums. Her podcast called Marketing with Vani is now in the 3rd season, and covers a vast range of marketing subjects with the top leaders across the world - Byron Sharp, Sanjeev Bikhchandani, Chris Maffeo amongst others."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-17-how-consumers-decide-what-to-buy-in-the-real-world-today-by-msvani-gupta-dandia.jpg",
+          "title": "Poster: SESSION 17 - “HOW CONSUMERS DECIDE WHAT TO BUY IN THE REAL WORLD TODAY! by Ms,Vani Gupta Dandia",
+          "alt": "Poster for SESSION 17 - “HOW CONSUMERS DECIDE WHAT TO BUY IN THE REAL WORLD TODAY! by Ms,Vani Gupta Dandia"
+        }
+      },
+      "97": {
+        "title": "SESSION 16 - “Brands & Box Office: Redefining In-Film Branding in the Digital Era.” by Mr.Vinay Rao",
+        "slug": "session-16-brands-box-office-redefining-in-film-branding-in-the-digital-era-by-mrvinay-rao",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-07-26",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/Ogecfa-AuFU",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Topic: Brands & Box Office: Redefining In-Film Branding in the Digital Era. Speaker: Mr.Vinay Rao - Sales Lead for South, with 15+ years of experience in sales across Print, Radio, Digital and Branded content. Leading the brands for active content creation and distribution."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-16-brands-box-office-redefining-in-film-branding-in-the-digital-era-by-mrvinay-rao.jpg",
+          "title": "Poster: SESSION 16 - “Brands & Box Office: Redefining In-Film Branding in the Digital Era.” by Mr.Vinay Rao",
+          "alt": "Poster for SESSION 16 - “Brands & Box Office: Redefining In-Film Branding in the Digital Era.” by Mr.Vinay Rao"
+        }
+      },
+      "95": {
+        "title": "SESSION 14 -\"PR in a fast-changing Media and Communication landscape\" by Ms.Sumathi Chari",
+        "slug": "session-14-pr-in-a-fast-changing-media-and-communication-landscape-by-mssumathi-chari",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-05-24",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/me9EZAFNJJk",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker: Ms.Sumathi Chari, Director & Partner at PRHUB A Brand consultant & integrated communication specialist with close to two decades of experience, Sumathi works with senior leadership at organisations across diverse domains, to help them devise their brand building strategy and execution roadmap. She has led award winning campaigns across areas of communication including PR, marcomm, internal communication and influencer outreach. Sumathi was recognised as among the top 50 women leaders in Sales & Marketing by the Vedica Women's Alliance- V (WA) 50 in 2022 and more recently by Ad Gully for 'Excellence in PR'. Sumathi has also been part of the Emerging Leaders' Commitee at IPREX (third largest global body of independent PR firms across countries) as part of which, she collaborated with agency leaders across regions to put together a holistic and unique curriculum for IPREX Academy, designed to enable agencies groom future business leaders for the industry. In her role as Director and Senior Partner at PRHUB, among India's leading PR and integrated communication firms, she steers the growth of the firm in a fast-evolving communication landscape."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-14-pr-in-a-fast-changing-media-and-communication-landscape-by-mssumathi-chari.jpg",
+          "title": "Poster: SESSION 14 -\"PR in a fast-changing Media and Communication landscape\" by Ms.Sumathi Chari",
+          "alt": "Poster for SESSION 14 -\"PR in a fast-changing Media and Communication landscape\" by Ms.Sumathi Chari"
+        }
+      },
+      "96": {
+        "title": "SESSION 15 - \"AI in and for Advertising; a perspective from the news Industry\" by Mr.Nagaraj Nagabushanam",
+        "slug": "session-15-ai-in-and-for-advertising-a-perspective-from-the-news-industry-by-mrnagaraj-nagabushanam",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-05-24",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/h7yCGbJQo50",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "About the Speaker:"
+          },
+          {
+            "text": "Mr.Nagaraj comes with nearly 30 years of experience, half of it in the media space and the rest in technology and data. His current work is in Data and Analytics as well as leading AI initiatives at The Hindu. He has previously been a reporter, analyst, editor, and leader in the news and journalism space. His technology work includes mobile backend as a service;software robots (financial advisory and news editor); proximity and geo-location for path-finding and navigation; edge telemetrics for automotive etc. His work for using AI for SEO optimization won a WAN-IFRA award for best use of AI in the newsroom in March 2024. He also writes on science and technology including AI in the Hindu Business Line."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-15-ai-in-and-for-advertising-a-perspective-from-the-news-industry-by-mrnagaraj-nag.jpg",
+          "title": "Poster: SESSION 15 - \"AI in and for Advertising; a perspective from the news Industry\" by Mr.Nagaraj Nagabushanam",
+          "alt": "Poster for SESSION 15 - \"AI in and for Advertising; a perspective from the news Industry\" by Mr.Nagaraj Nagabushanam"
+        }
+      },
+      "94": {
+        "title": "SESSION 13 -\"Unlocking the Power of Programmatic Advertising\" by Mr. Pankil Mehta,",
+        "slug": "session-13-unlocking-the-power-of-programmatic-advertising-by-mr-pankil-mehta",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-05-10",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/DwQQouX2O_w",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Mr.Pankil Mehta serves as the Chief Business Officer at Alchemy Group, bringing over 20 years of experience in the digital media and adtech industry. At Alchemy, he leads AndBeyond.Media, a global SSP dedicated to helping publishers unlock the true value of their content. As a dedicated industry advocate, he is committed to introducing forward-thinking solutions that address the dynamic nature of the adtech ecosystem. Pankil's has played a pivotal role in launching various product initiatives and driving incremental growth for publishers in the emerging market."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-13-unlocking-the-power-of-programmatic-advertising-by-mr-pankil-mehta.jpg",
+          "title": "Poster: SESSION 13 -\"Unlocking the Power of Programmatic Advertising\" by Mr. Pankil Mehta,",
+          "alt": "Poster for SESSION 13 -\"Unlocking the Power of Programmatic Advertising\" by Mr. Pankil Mehta,"
+        }
+      },
+      "93": {
+        "title": "SESSION 12 - \"'Why strategic planning is MORE relevant in the digital era?'” by Mr.Subramaniam",
+        "slug": "session-12-why-strategic-planning-is-more-relevant-in-the-digital-era-by-mrsubramaniam",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-04-19",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/6LwJBBrKLLY",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Speaker: Mr.Subramaniam, Partner at Learn@Spring LLP A very perceptive person who has a unique outlook to most situations be it business or Life- Subramaniam stepped into the world of Advertising, more specifically Media Planning in the year 1987. As a disciplinarian, Subbu has his days planned out before him like clockwork. He is a keen reader and optimist, with a love for numbers and never shies away from an opportunity to learn something new. His initial media planning stint was at Mumbai where he worked with reputable agencies like Clarion Advertising Services, Contract Advertising and Everest Advertising. He then moved to Bengaluru where he worked at Mudra Communications. The two decades of agency life gave him the opportunity to work on several popular brands from renowned organizations such as- TTK Prestige, Ujala, Exo, Parle Biscuits and Confectionery, Complan, Paragon Footwear, Van Heusen, Peter England, Allen Solly, Louis Philippe, RmKV Silks and several others. He was a part of Arbinger India’s Leadership transformation initiatives for Corporates Currently he is a partner at Learn@Spring LLP, a training unit that conducts sessions and workshops for aspiring planners and marketers."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-12-why-strategic-planning-is-more-relevant-in-the-digital-era-by-mrsubramaniam.jpg",
+          "title": "Poster: SESSION 12 - \"'Why strategic planning is MORE relevant in the digital era?'” by Mr.Subramaniam",
+          "alt": "Poster for SESSION 12 - \"'Why strategic planning is MORE relevant in the digital era?'” by Mr.Subramaniam"
+        }
+      },
+      "92": {
+        "title": "Session 11 - “Unveiling the synergy of content and cutting edge technologies in streaming” by Ms.Kavitha Jaubin, Aha",
+        "slug": "session-11-unveiling-the-synergy-of-content-and-cutting-edge-technologies-in-streaming-by-mskavitha-jaubin-aha",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-04-05",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/Pigu3mHvhiA",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Speaker : Ms.Kavitha Jaubin, VP-Content & Strategy, Aha, Ms.Kavitha Jaubin epitomizes excellence in the Indian media and entertainment realm, boasting an illustrious career spanning over two decades. With profound expertise encompassing OTT, Television, Radio, and advertising. she consistently pushes the boundaries of creativity and innovation, setting new standards in the industry."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-11-unveiling-the-synergy-of-content-and-cutting-edge-technologies-in-streaming-by-.jpg",
+          "title": "Poster: Session 11 - “Unveiling the synergy of content and cutting edge technologies in streaming” by Ms.Kavitha Jaubin,",
+          "alt": "Poster for Session 11 - “Unveiling the synergy of content and cutting edge technologies in streaming” by Ms.Kavitha Jaubin, Aha"
+        }
+      },
+      "80": {
+        "title": "#ADTALKS 7 - \"Is Advertising Dead?\" by Mr.Anantha Narayan, Founder, Blue Noodles",
+        "slug": "is-advertising-dead",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2024-03-29",
+        "end_date": "",
+        "start_time": "17:45",
+        "end_time": "19:00",
+        "reporting_time": "17:30",
+        "venue": "Advertising Club Madras, 57,Bazullah Road, T Nagar, Chennai 600017",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://www.youtube.com/watch?v=hc96JarLfm0&list=PLPfcQoKyleo14EpS4Vx6ZnqGPZNygGGED&index=6",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "is-advertising-dead.jpg",
+          "title": "Poster: #ADTALKS 7 - \"Is Advertising Dead?\" by Mr.Anantha Narayan, Founder, Blue Noodles",
+          "alt": "Poster for #ADTALKS 7 - \"Is Advertising Dead?\" by Mr.Anantha Narayan, Founder, Blue Noodles"
+        }
+      },
+      "91": {
+        "title": "SESSION 10 - \"Wooing the Digital Reader (in the Age of AI)\" by Mr.Pundi S. Sriram, CPO, The Hindu Group & Business Head, STEP",
+        "slug": "session-10-wooing-the-digital-reader-in-the-age-of-ai-by-mrpundi-s-sriram-cpo-the-hindu-group-business-head-step",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-03-15",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/7I6rnF33dTs",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-10-wooing-the-digital-reader-in-the-age-of-ai-by-mrpundi-s-sriram-cpo-the-hindu-gr.jpg",
+          "title": "Poster: SESSION 10 - \"Wooing the Digital Reader (in the Age of AI)\" by Mr.Pundi S. Sriram, CPO, The Hindu Group & Busine",
+          "alt": "Poster for SESSION 10 - \"Wooing the Digital Reader (in the Age of AI)\" by Mr.Pundi S. Sriram, CPO, The Hindu Group & Business Head, STEP"
+        }
+      },
+      "90": {
+        "title": "SESSION 9 - \"Is B2B Marketing really different from B2C?\" by Prakash Dharmarajan",
+        "slug": "session-9-is-b2b-marketing-really-different-from-b2c-by-prakash-dharmarajan",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-03-01",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ZOOM ONLINE MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/gDOAKpqyArs",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-9-is-b2b-marketing-really-different-from-b2c-by-prakash-dharmarajan.jpg",
+          "title": "Poster: SESSION 9 - \"Is B2B Marketing really different from B2C?\" by Prakash Dharmarajan",
+          "alt": "Poster for SESSION 9 - \"Is B2B Marketing really different from B2C?\" by Prakash Dharmarajan"
+        }
+      },
+      "79": {
+        "title": "#ADTALKS 6 - \"The Future belongs to the Creative\" by Mr.Ali Shabaz, Founder, OUTTHINK and Former CCO, M&C Saatchi, Singapore",
+        "slug": "the-future-belongs-to-the-creative",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2024-02-23",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "19:00",
+        "reporting_time": "17:30",
+        "venue": "Advertising Club Madras, 57,Bazullah Road, T Nagar, Chennai 600017",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://www.youtube.com/watch?v=UGxoXokBii4&list=PLPfcQoKyleo14EpS4Vx6ZnqGPZNygGGED&index=5",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-future-belongs-to-the-creative.jpg",
+          "title": "Poster: #ADTALKS 6 - \"The Future belongs to the Creative\" by Mr.Ali Shabaz, Founder, OUTTHINK and Former CCO, M&C Saatch",
+          "alt": "Poster for #ADTALKS 6 - \"The Future belongs to the Creative\" by Mr.Ali Shabaz, Founder, OUTTHINK and Former CCO, M&C Saatchi, Singapore"
+        }
+      },
+      "89": {
+        "title": "SESSION 8 - \"\"Telling the Story behind Storytelling\" by Mr.Shantesh S Row, Chief Creative Officer, Slant Agency Dubai",
+        "slug": "session-8-telling-the-story-behind-storytelling-by-mrshantesh-s-row-chief-creative-officer-slant-agency-dubai",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-02-16",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/nw7pYIw0FOY",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-8-telling-the-story-behind-storytelling-by-mrshantesh-s-row-chief-creative-officer.jpg",
+          "title": "Poster: SESSION 8 - \"\"Telling the Story behind Storytelling\" by Mr.Shantesh S Row, Chief Creative Officer, Slant Agency ",
+          "alt": "Poster for SESSION 8 - \"\"Telling the Story behind Storytelling\" by Mr.Shantesh S Row, Chief Creative Officer, Slant Agency Dubai"
+        }
+      },
+      "105": {
+        "title": "Adclub Madras Brand Quiz - Above the Line",
+        "slug": "adclub-madras-brand-quiz-above-the-line",
+        "kind": "Quiz",
+        "pillar": "engage",
+        "start_date": "2024-02-07",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "The Kings Park Grand, 11, Kodambakkam High Road, Near Palmgrove",
+        "fee_type": "paid",
+        "member_fee": "400",
+        "non_member_fee": "800",
+        "fee_note": "Rupees Four Hundred only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adclub-madras-brand-quiz-above-the-line.jpg",
+          "title": "Poster: Adclub Madras Brand Quiz - Above the Line",
+          "alt": "Poster for Adclub Madras Brand Quiz - Above the Line"
+        }
+      },
+      "88": {
+        "title": "SESSION 7 - \"Radio in the Digital Age\" by Ms.Sanobar Sultana (Sano), Radio Jockey, Fever 91.9 FM Chennai",
+        "slug": "session-7-radio-in-the-digital-age-by-mssanobar-sultana-sano-radio-jockey-fever-919-fm-chennai",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-02-02",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-7-radio-in-the-digital-age-by-mssanobar-sultana-sano-radio-jockey-fever-919-fm-che.jpg",
+          "title": "Poster: SESSION 7 - \"Radio in the Digital Age\" by Ms.Sanobar Sultana (Sano), Radio Jockey, Fever 91.9 FM Chennai",
+          "alt": "Poster for SESSION 7 - \"Radio in the Digital Age\" by Ms.Sanobar Sultana (Sano), Radio Jockey, Fever 91.9 FM Chennai"
+        }
+      },
+      "83": {
+        "title": "#ADTALKS 5 - \"Data, Tech and Creativity - Why three is not a crowd\" by Mr.Karthik Nagarajan, CEO, Hogarth Worldwide",
+        "slug": "data-tech-and-creativity-why-three-is-not-a-crowd-by-mrkarthik-nagarajan-ceo-hogarth-worldwide",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2024-01-10",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "19:00",
+        "reporting_time": "17:30",
+        "venue": "Hotel Kings Park Grand, Old No.9, New No.11, Kodambakkam High Road, Nungambakkam, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://www.youtube.com/watch?v=rePYR32dW9c&list=PLPfcQoKyleo14EpS4Vx6ZnqGPZNygGGED&index=7",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "data-tech-and-creativity-why-three-is-not-a-crowd-by-mrkarthik-nagarajan-ceo-hogarth-world.jpg",
+          "title": "Poster: #ADTALKS 5 - \"Data, Tech and Creativity - Why three is not a crowd\" by Mr.Karthik Nagarajan, CEO, Hogarth Worldw",
+          "alt": "Poster for #ADTALKS 5 - \"Data, Tech and Creativity - Why three is not a crowd\" by Mr.Karthik Nagarajan, CEO, Hogarth Worldwide"
+        }
+      },
+      "87": {
+        "title": "SESSION 6 - Digital Demystified by Mr. David Appasamy, Director- Strategy & Brand, Social Beat LLP",
+        "slug": "session-6-digital-demystified-by-mr-david-appasamy-director-strategy-brand-social-beat-llp",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2024-01-05",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "16:00",
+        "venue": "ONLINE ZOOM MEET",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "session-6-digital-demystified-by-mr-david-appasamy-director-strategy-brand-social-beat-llp.jpg",
+          "title": "Poster: SESSION 6 - Digital Demystified by Mr. David Appasamy, Director- Strategy & Brand, Social Beat LLP",
+          "alt": "Poster for SESSION 6 - Digital Demystified by Mr. David Appasamy, Director- Strategy & Brand, Social Beat LLP"
+        }
+      },
+      "76": {
+        "title": "8th Adclub Badminton Tournament 2023",
+        "slug": "8th-adclub-badminton-tournament-2023",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2023-11-18",
+        "end_date": "",
+        "start_time": "20:30",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "Shuttle Up Badminton Academy, 24, Mambalam High Road, Parthasarathi Puram, T Nagar, Chennai.",
+        "fee_type": "paid",
+        "member_fee": "900",
+        "non_member_fee": "900",
+        "fee_note": "For Singles - Rs.600/- plus tax; for Doubles - Rs.900 plus tax",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "* Open to Members of Advertising Club Madras only"
+          },
+          {
+            "text": "Rules and Regulations:"
+          },
+          {
+            "text": "1. Only Non-marking shoes allowed."
+          },
+          {
+            "text": "2. Yonex Mavis 350 Nylon shuttle will be used."
+          },
+          {
+            "text": "3. All League matches will be played for 21 points only & Knockout matches will be played for 30 points"
+          },
+          {
+            "text": "4. Finals will be the best of three sets, 15 points per set."
+          },
+          {
+            "text": "5. All players should carry valid ID."
+          },
+          {
+            "text": "6. Players should report 20 minutes before the game, player failed to turn up for a match on time will be disqualified."
+          },
+          {
+            "text": "7. All players should follow the tournament rules and regulations."
+          },
+          {
+            "text": "8. Referee decisions will be final."
+          },
+          {
+            "text": "9. General academy terms and conditions apply."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "8th-adclub-badminton-tournament-2023.jpg",
+          "title": "Poster: 8th Adclub Badminton Tournament 2023",
+          "alt": "Poster for 8th Adclub Badminton Tournament 2023"
+        }
+      },
+      "74": {
+        "title": "SESSION 5 - Advertising, The iceberg of Branding. The hidden backstory of building brands by Mr.Venugopal Nair",
+        "slug": "advertising-the-iceberg-of-branding-the-hidden-backstory-of-building-brands",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2023-11-03",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "15:55",
+        "venue": "Zoom Meeting",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/YgrWgcmAcl0",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "advertising-the-iceberg-of-branding-the-hidden-backstory-of-building-brands.jpg",
+          "title": "Poster: SESSION 5 - Advertising, The iceberg of Branding. The hidden backstory of building brands by Mr.Venugopal Nair",
+          "alt": "Poster for SESSION 5 - Advertising, The iceberg of Branding. The hidden backstory of building brands by Mr.Venugopal Nair"
+        }
+      },
+      "75": {
+        "title": "SESSION 4 - \"Don't forget 2004 Don't forget 2024 - Two Decades of Communication Transformation in the political landscape\"",
+        "slug": "dont-forget-2004-dont-forget-2024-two-decades-of-communication-transformation-in-the-political-landscape",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2023-10-27",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:00",
+        "reporting_time": "15:55",
+        "venue": "Zoom Meeting",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://youtu.be/DR0M8mS6DnA",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "dont-forget-2004-dont-forget-2024-two-decades-of-communication-transformation-in-the-polit.jpg",
+          "title": "Poster: SESSION 4 - \"Don't forget 2004 Don't forget 2024 - Two Decades of Communication Transformation in the political ",
+          "alt": "Poster for SESSION 4 - \"Don't forget 2004 Don't forget 2024 - Two Decades of Communication Transformation in the political landscape\""
+        }
+      },
+      "72": {
+        "title": "The 6th Adclub Football Tournament",
+        "slug": "the-6th-adclub-football-tournament",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2023-10-14",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "14:00",
+        "reporting_time": "20:30",
+        "venue": "Nassaa Uth Hub, Besant Nagar, Chennai",
+        "fee_type": "paid",
+        "member_fee": "3000",
+        "non_member_fee": "3000",
+        "fee_note": "Three Thousand Only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "* Open to Members of Advertising Club Madras only"
+          },
+          {
+            "text": "* The Tournament is 5-a-side"
+          },
+          {
+            "text": "* Total Team Members - 5 (5 players & 3 substitutes)"
+          },
+          {
+            "text": "* The Tournament format will be Round-Robin"
+          },
+          {
+            "text": "* Other rules of the venue will be maintained"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-6th-adclub-football-tournament.jpg",
+          "title": "Poster: The 6th Adclub Football Tournament",
+          "alt": "Poster for The 6th Adclub Football Tournament"
+        }
+      },
+      "73": {
+        "title": "SESSION 3 - Curating big ticket content, customising it for linear TV & Digital audiences BY Ms.Abilasha Anish",
+        "slug": "curating-big-ticket-content-customising-it-for-linear-tv-and-digital-audiences-the-case-of-bigg-boss-tamil",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2023-10-13",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "16:45",
+        "reporting_time": "",
+        "venue": "Zoom Platform",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "curating-big-ticket-content-customising-it-for-linear-tv-and-digital-audiences-the-case-of.jpg",
+          "title": "Poster: SESSION 3 - Curating big ticket content, customising it for linear TV & Digital audiences BY Ms.Abilasha Anish",
+          "alt": "Poster for SESSION 3 - Curating big ticket content, customising it for linear TV & Digital audiences BY Ms.Abilasha Anish"
+        }
+      },
+      "70": {
+        "title": "SESSION 2 - Cross Border Influence in Nepal's Advertising by Mr.Ujaya Shakya, Founder MD, Outreach Nepal",
+        "slug": "cross-border-influence-in-nepals-advertising",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2023-09-22",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "16:30",
+        "reporting_time": "16:30",
+        "venue": "Virtual Meeting - Zoom,<br> Youtube Link: https://www.youtube.com/watch?v=LgvniC8oTRc&t=13s,<br>",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Mr. Ujaya Shakya"
+          },
+          {
+            "text": "Founder Managing Director of Outreach Nepal | Author of Brandsutra"
+          },
+          {
+            "text": "Ujaya has over two decades of experience in the field of strategic 360-degree communication, branding and social communication development. He has developed and implemented successful advertising campaigns, media & PR strategies and BCC programs in public health and social issues."
+          },
+          {
+            "text": "He spearheads one of the most awarded communication group based in Kathmandu, which reinvented brand marketing in Nepal by introducing dedicated verticals specialized in Media Planning & Buying, Contemporary Creative Solutions, Experiential Marketing & Activation, Rural Communication & Visual Merchandizing, Digital & Social Media Optimization, PR & Event Management."
+          },
+          {
+            "text": "Experience in leading marketing communications and brand management for diverse industries, which includes some of the largest FMCG brands, financial & insurance products, consumer durables, automobiles, telecommunication and development sector projects. Have assisted several global brands to successfully launch in Nepal."
+          },
+          {
+            "text": "Winner of the prestigious Flame Leadership Award 2018 from Rural Marketing Association of India (RMAI)."
+          },
+          {
+            "text": "His first book, ‘Brandsutra’ on branding & advertising was published in the year 2015. He is regularly invited as a jury member & speakers for advertising & brand awards across the region. He is also a regular columnist for global publications on topics related to Nepal advertising."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "cross-border-influence-in-nepals-advertising.png",
+          "title": "Poster: SESSION 2 - Cross Border Influence in Nepal's Advertising by Mr.Ujaya Shakya, Founder MD, Outreach Nepal",
+          "alt": "Poster for SESSION 2 - Cross Border Influence in Nepal's Advertising by Mr.Ujaya Shakya, Founder MD, Outreach Nepal"
+        }
+      },
+      "107": {
+        "title": "ADCLUB TABLE TENNIS TOURNAMENT 2023",
+        "slug": "adclub-table-tennis-tournament-2023",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2023-09-09",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "13:00",
+        "reporting_time": "09:30",
+        "venue": "Deepsense Digital Solutions, 10, 3rd Floor, Bank of Baroda Building, United India Colony, Kodambakkam",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules and Regulations:"
+          },
+          {
+            "text": "1. Best of 3 Games for 11 points"
+          },
+          {
+            "text": "2. Participants to bring in their own Racquet"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adclub-table-tennis-tournament-2023.jpg",
+          "title": "Poster: ADCLUB TABLE TENNIS TOURNAMENT 2023",
+          "alt": "Poster for ADCLUB TABLE TENNIS TOURNAMENT 2023"
+        }
+      },
+      "69": {
+        "title": "SESSION 1 - \"Decoding the Brand vs Performance Dilemma by Mr.Gaurang Thosan",
+        "slug": "decoding-the-brand-vs-performance-dilemma",
+        "kind": "InsightView Series",
+        "pillar": "inspire",
+        "start_date": "2023-09-08",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "16:30",
+        "reporting_time": "",
+        "venue": "Virtual Meeting - Zoom Platform,<br> Youtube Link: https://www.youtube.com/watch?v=qsqati33khg&t=884s,<br>",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "With a career spanning over 15 years, Gaurang Thosani has amassed significant experience in the fields of digital marketing and e-sales. Presently, he holds the role of Head of Digital Marketing and E-Sales at Royal Sundaram General Insurance, where his contributions have led to exceptional outcomes in customer acquisition and retention."
+          },
+          {
+            "text": "Throughout his professional journey, Gaurang has held successful positions in prominent organizations, contributing meaningfully to their successes. Notably, he has been associated with respected names such as HSBC, DBS, and ICICI Prudential before assuming his current position at Royal Sundaram."
+          },
+          {
+            "text": "Gaurang's expertise primarily revolves around digital marketing and e-sales. He has been successful in optimizing customer experiences, fostering brand engagement, and executing effective digital campaigns. Grounded in a comprehensive grasp of the digital landscape, he employs data-driven insights to fine-tune marketing strategies, yielding heightened business growth and a solid brand presence."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "decoding-the-brand-vs-performance-dilemma.png",
+          "title": "Poster: SESSION 1 - \"Decoding the Brand vs Performance Dilemma by Mr.Gaurang Thosan",
+          "alt": "Poster for SESSION 1 - \"Decoding the Brand vs Performance Dilemma by Mr.Gaurang Thosan"
+        }
+      },
+      "61": {
+        "title": "14th Adclub Madras Bowling Tournament 2023",
+        "slug": "14th-adclub-madras-bowling-tournament-2023",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2023-07-08",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "13:30",
+        "reporting_time": "09:30",
+        "venue": "Nassaa Uth Hub, 5th Avenue, Elliot's Promenade, Besant Nagar, Chennai",
+        "fee_type": "paid",
+        "member_fee": "4000",
+        "non_member_fee": "4000",
+        "fee_note": "Rupees Four Thousand only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "* You may register as a team of four players."
+          },
+          {
+            "text": "* The Championship is open to only members of the Ad Club."
+          },
+          {
+            "text": "* Corporate members are allowed to form teams only with bonafide employees"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "14th-adclub-madras-bowling-tournament-2023.jpg",
+          "title": "Poster: 14th Adclub Madras Bowling Tournament 2023",
+          "alt": "Poster for 14th Adclub Madras Bowling Tournament 2023"
+        }
+      },
+      "60": {
+        "title": "#ADTALKS 4 - \"Helping Brands Find Their Voice\" by Mr.Anirban Roy",
+        "slug": "adtalks-helping-brands-find-their-voice-by-mranirban-roy",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2023-05-26",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "19:30",
+        "reporting_time": "17:00",
+        "venue": "The Kings Park Grand, 11 , Kodambakkam High Road, near Hotel Palmgrove",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-helping-brands-find-their-voice-by-mranirban-roy.png",
+          "title": "Poster: #ADTALKS 4 - \"Helping Brands Find Their Voice\" by Mr.Anirban Roy",
+          "alt": "Poster for #ADTALKS 4 - \"Helping Brands Find Their Voice\" by Mr.Anirban Roy"
+        }
+      },
+      "58": {
+        "title": "8th AdClub T10 Tennis Ball Cricket Tournament 2023",
+        "slug": "8th-adclub-t10-tennis-ball-cricket-tournament-2023",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2023-02-11",
+        "end_date": "",
+        "start_time": "20:00",
+        "end_time": "",
+        "reporting_time": "20:00",
+        "venue": "Nandanam Arts College, Chennai",
+        "fee_type": "paid",
+        "member_fee": "5000",
+        "non_member_fee": "5000",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules"
+          },
+          {
+            "text": "* Matches will be on League Format"
+          },
+          {
+            "text": "* Entry on First Come First Serve Basis"
+          },
+          {
+            "text": "* No. of Players in each Team will be 7 members"
+          },
+          {
+            "text": "* Two Bowlers can Bowl a maximum of 3 overs"
+          },
+          {
+            "text": "* No LBW"
+          },
+          {
+            "text": "Note"
+          },
+          {
+            "text": "* Open to Members of Advertising Club Madras only"
+          },
+          {
+            "text": "* Covid protocol/regulations are mandatory"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "8th-adclub-t10-tennis-ball-cricket-tournament-2023.png",
+          "title": "Poster: 8th AdClub T10 Tennis Ball Cricket Tournament 2023",
+          "alt": "Poster for 8th AdClub T10 Tennis Ball Cricket Tournament 2023"
+        }
+      },
+      "64": {
+        "title": "AdClub Madras 65th Anniversary Celebrations",
+        "slug": "adclub-madras-65th-anniversary-celebrations",
+        "kind": "Awards",
+        "pillar": "inspire",
+        "start_date": "2022-10-29",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "ITC Grand Chola, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• Advertising Club Madras celebrated its successful completion of 65 years of active functioning."
+          },
+          {
+            "text": "• The event was held at ITC Grand Chola on 29th of October 2022."
+          },
+          {
+            "text": "• The event was a gathering of veterans and key stakeholders of the advertising fraternity. Mr. N.Murali, Director, Kasturi and Sons Limited presided over the event and felicitated some of the past presidents for their exemplary contribution to the growth of the club."
+          },
+          {
+            "text": "The following past presidents were felicitated at the event:"
+          },
+          {
+            "text": "Mr. Srinivasan K Swamy (1988 – 1989) R K Swamy"
+          },
+          {
+            "text": "Mr. K.A.Srinivasan (1992 – 1993) Excel Service"
+          },
+          {
+            "text": "Mr. R.V.Rajan (1993 – 1995) Anugrah Madison"
+          },
+          {
+            "text": "Mr. C.D. Harish (1995 – 1997) Ravi Publicity"
+          },
+          {
+            "text": "Mr. U.Jayraj Rau (1997 – 1998) Hindustan Thompson"
+          },
+          {
+            "text": "Mr. Jagannath Ramaswamy (1998 – 2000) Profad"
+          },
+          {
+            "text": "Mr.Vijay Xavier (2000 – 2001) Lintas"
+          },
+          {
+            "text": "Mr. E.R Sreevatsa (2001 – 2003) Srichakra"
+          },
+          {
+            "text": "Mr. V.Kalidas (Late) (2003 – 2005) The Hindu"
+          },
+          {
+            "text": "Ms. Minitha Saxena (2005 – 2006) Interface"
+          },
+          {
+            "text": "Mr. Ranju Kumar Mohan (2006 – 2008) Henkel"
+          },
+          {
+            "text": "Mr. R.Seshadri (2008 – 2010) Anugrah Madison"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adclub-madras-65th-anniversary-celebrations.jpg",
+          "title": "Poster: AdClub Madras 65th Anniversary Celebrations",
+          "alt": "Poster for AdClub Madras 65th Anniversary Celebrations"
+        }
+      },
+      "62": {
+        "title": "Adclub Madras Annual Table Tennis Tournament 2022",
+        "slug": "adclub-madras-annual-table-tennis-tournament-2022",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2022-09-24",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "",
+        "reporting_time": "09:30",
+        "venue": "Deepsense Digital Solutions Pvt Ltd., NO.10, 3rd Floor, Bank of Baroda Building, 1st Main Road, United India Colony, Kodambakkam, Chennai 600024",
+        "fee_type": "paid",
+        "member_fee": "500",
+        "non_member_fee": "500",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "1. Best of 3 Games for 11 points"
+          },
+          {
+            "text": "2. Participants to bring in their own Racquet"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adclub-madras-annual-table-tennis-tournament-2022.jpg",
+          "title": "Poster: Adclub Madras Annual Table Tennis Tournament 2022",
+          "alt": "Poster for Adclub Madras Annual Table Tennis Tournament 2022"
+        }
+      },
+      "59": {
+        "title": "13th Adclub Madras Bowling Tournament 2022",
+        "slug": "13th-adclub-madras-bowling-tournament-2022",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2022-08-27",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "15:00",
+        "reporting_time": "09:30",
+        "venue": "Nassaa Uth Hub, 5th Street Elliot's Beach, Chennai 600090",
+        "fee_type": "paid",
+        "member_fee": "4000",
+        "non_member_fee": "4000",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "* Dress Code - Smart Casuals"
+          },
+          {
+            "text": "* You may register as a team of four players."
+          },
+          {
+            "text": "* The Championship is open to only members of the Ad Club."
+          },
+          {
+            "text": "* Corporate members are allowed to form teams only with bonafide employees."
+          },
+          {
+            "text": "• The event will include preliminary rounds, semifinals and finals."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "13th-adclub-madras-bowling-tournament-2022.jpg",
+          "title": "Poster: 13th Adclub Madras Bowling Tournament 2022",
+          "alt": "Poster for 13th Adclub Madras Bowling Tournament 2022"
+        }
+      },
+      "57": {
+        "title": "TOI and Adclub Madras Presents An Exclusive Brand Quiz",
+        "slug": "toi-adclub-madras-brand-quiz",
+        "kind": "Quiz",
+        "pillar": "engage",
+        "start_date": "2022-07-27",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "21:00",
+        "reporting_time": "17:30",
+        "venue": "Dank, T Nagar, Chennai",
+        "fee_type": "paid",
+        "member_fee": "339",
+        "non_member_fee": "678",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "2 participants per Team"
+          },
+          {
+            "text": "Registration Fee per Team Rs.400/- for Members & Rs.800/- for Non Members (Including GST)."
+          },
+          {
+            "text": "* Open to Both Members and Non Members of Advertising Club Madras"
+          },
+          {
+            "text": "* Covid protocol/regulations are mandatory"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "toi-adclub-madras-brand-quiz.jpg",
+          "title": "Poster: TOI and Adclub Madras Presents An Exclusive Brand Quiz",
+          "alt": "Poster for TOI and Adclub Madras Presents An Exclusive Brand Quiz"
+        }
+      },
+      "65": {
+        "title": "Jenson & Nicholson Presents 41st Madras Advertising Club Awards Maddys 2022 Powered By Blacksheep",
+        "slug": "maddys-2022",
+        "kind": "Awards",
+        "pillar": "inspire",
+        "start_date": "2022-06-25",
+        "end_date": "",
+        "start_time": "17:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "ITC Grand Chola, Chennai",
+        "fee_type": "paid",
+        "member_fee": "1500",
+        "non_member_fee": "2000",
+        "fee_note": "Rupees Thousand Five Hundred only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "maddys-2022.jpg",
+          "title": "Poster: Jenson & Nicholson Presents 41st Madras Advertising Club Awards Maddys 2022 Powered By Blacksheep",
+          "alt": "Poster for Jenson & Nicholson Presents 41st Madras Advertising Club Awards Maddys 2022 Powered By Blacksheep"
+        }
+      },
+      "56": {
+        "title": "#ADTALKS 3 - \" HOW TO WIN BIG AT CANNES, D&AD AND THE ONE SHOW? JUST DO IT WITH KASH\"",
+        "slug": "how-to-win-big-at-cannes-dad-and-the-one-show-just-do-it-with-kash",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2022-05-11",
+        "end_date": "",
+        "start_time": "16:30",
+        "end_time": "19:30",
+        "reporting_time": "16:00",
+        "venue": "Hotel Savera, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "how-to-win-big-at-cannes-dad-and-the-one-show-just-do-it-with-kash.jpg",
+          "title": "Poster: #ADTALKS 3 - \" HOW TO WIN BIG AT CANNES, D&AD AND THE ONE SHOW? JUST DO IT WITH KASH\"",
+          "alt": "Poster for #ADTALKS 3 - \" HOW TO WIN BIG AT CANNES, D&AD AND THE ONE SHOW? JUST DO IT WITH KASH\""
+        }
+      },
+      "49": {
+        "title": "The 6th Adclub Badminton Tournament 2022",
+        "slug": "the-6th-adclub-badminton-tournament-2022",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2022-03-26",
+        "end_date": "",
+        "start_time": "20:30",
+        "end_time": "",
+        "reporting_time": "20:00",
+        "venue": "Ruckus Sporting Hub, 161, Rangarajapuram Main Rd, Viswanatha Puram, Kodambakkam, Chennai, 600024",
+        "fee_type": "general",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://docs.google.com/forms/d/1RgN0Khu8MKhHWox2kfDetnDRaYubQHdC3Ka86CT8OVA/viewform?edit_requested=true",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules & Regulations:"
+          },
+          {
+            "text": "• Only Non-marking shoes allowed."
+          },
+          {
+            "text": "• Yonex Mavis 350 Nylon shuttle will be used."
+          },
+          {
+            "text": "• All League matches will be played for 21 points only and knockout matches will be played for 30 points"
+          },
+          {
+            "text": "• Finals will be best of three sets, 15 points per set."
+          },
+          {
+            "text": "• All players should carry valid ID"
+          },
+          {
+            "text": "• Players sholuld report 20 minutes before the game, player failer to turn up for a match on time will be disqualified"
+          },
+          {
+            "text": "• All players should follow the tournament rules and regulations"
+          },
+          {
+            "text": "• Referee decisions will be final"
+          },
+          {
+            "text": "• General academy terms and conditions apply"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-6th-adclub-badminton-tournament-2022.jpg",
+          "title": "Poster: The 6th Adclub Badminton Tournament 2022",
+          "alt": "Poster for The 6th Adclub Badminton Tournament 2022"
+        }
+      },
+      "55": {
+        "title": "7th T10 Tennis Ball Cricket Tournament 2022",
+        "slug": "t10-tennis-ball-cricket-tournament-2022",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2022-03-06",
+        "end_date": "",
+        "start_time": "20:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "Nandanam Arts College",
+        "fee_type": "paid",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Note"
+          },
+          {
+            "text": "* Open to Members of Advertising Club Madras only"
+          },
+          {
+            "text": "* Covid protocol/regulations are mandatory"
+          },
+          {
+            "text": "Rules"
+          },
+          {
+            "text": "* Matches will be on League Format"
+          },
+          {
+            "text": "* Entry on First Come First Serve Basis"
+          },
+          {
+            "text": "* No. of Players in each Team will be 7 members"
+          },
+          {
+            "text": "* Two Bowlers can Bowl a maximum of 3 overs"
+          },
+          {
+            "text": "* No LBW"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "t10-tennis-ball-cricket-tournament-2022.jpg",
+          "title": "Poster: 7th T10 Tennis Ball Cricket Tournament 2022",
+          "alt": "Poster for 7th T10 Tennis Ball Cricket Tournament 2022"
+        }
+      },
+      "52": {
+        "title": "#ADTALKS 2 - \"A Day in the Life of Agnello Dias\"",
+        "slug": "adtalks-a-day-in-the-life-of-agnello-dias",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2022-01-28",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "19:00",
+        "reporting_time": "15:30",
+        "venue": "Hotel Savera, Mylapore, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "https://www.youtube.com/watch?v=a7x8aqWzABw&t=28s",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-a-day-in-the-life-of-agnello-dias.jpg",
+          "title": "Poster: #ADTALKS 2 - \"A Day in the Life of Agnello Dias\"",
+          "alt": "Poster for #ADTALKS 2 - \"A Day in the Life of Agnello Dias\""
+        }
+      },
+      "53": {
+        "title": "Brand Quiz Presented by Zee Thirai",
+        "slug": "brand-quiz-presented-by-zee-thirai",
+        "kind": "Quiz",
+        "pillar": "engage",
+        "start_date": "2021-12-16",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "",
+        "reporting_time": "17:30",
+        "venue": "BFF'S CLUB XO, TTK ROAD, Alwarpet",
+        "fee_type": "paid",
+        "member_fee": "300",
+        "non_member_fee": "500",
+        "fee_note": "Rupees Three Hundred for Members and Rupees Five Hundred for Non Members including Tax per Team",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": null
+      },
+      "46": {
+        "title": "#ADTALKS 1 - Oru Cup Copy with Arun Iyer",
+        "slug": "adtalks-oru-cup-copy-with-arun-iyer",
+        "kind": "#AdTalks",
+        "pillar": "inspire",
+        "start_date": "2021-11-19",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "17:30",
+        "reporting_time": "16:00",
+        "venue": "Maple Hall, Hotel Savera, Mylapore, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Advertising Club Madras is relaunching its Tea Meetings in a brand new avatar called “AdTalks”. AdTalks will feature talks from leaders of the Advertising, Media and Marketing industry to share their experiences and inspirations."
+          },
+          {
+            "text": "The inaugural edition will be addressed by Arun Iyer, Co-Founder Spring Capital on November 19th at 4 pm at Hotel Savera. Prior to co-founding Spring Capital, Arun was Chairman &CCO of Lowe Lintas and has worked on several leading brands like Surf, Titan. FastTrack, Swiggy etc."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "adtalks-oru-cup-copy-with-arun-iyer.jpg",
+          "title": "Poster: #ADTALKS 1 - Oru Cup Copy with Arun Iyer",
+          "alt": "Poster for #ADTALKS 1 - Oru Cup Copy with Arun Iyer"
+        }
+      },
+      "66": {
+        "title": "Dinamalar Presents 40th Madras Advertising Club Awards Maddys 2021 Powered By Colors Tamizh",
+        "slug": "maddys-2021",
+        "kind": "Awards",
+        "pillar": "inspire",
+        "start_date": "2021-09-11",
+        "end_date": "",
+        "start_time": "16:30",
+        "end_time": "",
+        "reporting_time": "17:00",
+        "venue": "VGP Golden Beach, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "maddys-2021.jpg",
+          "title": "Poster: Dinamalar Presents 40th Madras Advertising Club Awards Maddys 2021 Powered By Colors Tamizh",
+          "alt": "Poster for Dinamalar Presents 40th Madras Advertising Club Awards Maddys 2021 Powered By Colors Tamizh"
+        }
+      },
+      "45": {
+        "title": "Webinar on Resetting Advertiser and Advertising Expectations",
+        "slug": "webinar-on-resetting-advertiser-and-advertising-expectations",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2020-12-23",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "20:00",
+        "reporting_time": "12:00",
+        "venue": "Webinar",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Webinar Registration:"
+          },
+          {
+            "text": "Register Now"
+          },
+          {
+            "text": "A Roundtable discussion on the key learnings of 2020 and understanding how brands are preparing to align their ad spends to a new normal in 2021"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "webinar-on-resetting-advertiser-and-advertising-expectations.png",
+          "title": "Poster: Webinar on Resetting Advertiser and Advertising Expectations",
+          "alt": "Poster for Webinar on Resetting Advertiser and Advertising Expectations"
+        }
+      },
+      "44": {
+        "title": "Webinar on Artificial Intelligence in Advertising Creativity ! Is it Real or a Fad ?",
+        "slug": "artificial-intelligence-in-advertising-creativity-is-it-real-or-a-fad",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2020-07-10",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "20:00",
+        "reporting_time": "",
+        "venue": "Webinar",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "The Session will be Moderated By"
+          },
+          {
+            "text": "Mr Anil K Nair, CEO"
+          },
+          {
+            "text": "VMLY&R, India"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "P G Aditiya, NCD"
+          },
+          {
+            "text": "Dentsu WebChutney"
+          },
+          {
+            "text": "Webinar Registration:"
+          },
+          {
+            "text": "Register Now"
+          },
+          {
+            "text": "Will AI replace the traditional Copywriter / Art Director in an agency set up? Dentsu developed AICO –AI Copywriter in short which is capable of generating vast amounts of copy at a single command. One can feed the machine on the tonality of the copy like Emotional, Promotional etc and just click Produce Copy and within minutes one could have close to 20,000 options to choose from . Sounds surreal ! Will algorithms drive creativity in advertising?"
+          },
+          {
+            "text": "To chat about the shifts happening and to tell us if these kind of experimentation are for real or a distant dream."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "artificial-intelligence-in-advertising-creativity-is-it-real-or-a-fad.jpg",
+          "title": "Poster: Webinar on Artificial Intelligence in Advertising Creativity ! Is it Real or a Fad ?",
+          "alt": "Poster for Webinar on Artificial Intelligence in Advertising Creativity ! Is it Real or a Fad ?"
+        }
+      },
+      "43": {
+        "title": "Webinar on Integrated Communication Disintegrated Agencies",
+        "slug": "a-webinar-on-integrated-communication-disintegrated-agencies",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2020-06-26",
+        "end_date": "",
+        "start_time": "16:00",
+        "end_time": "23:00",
+        "reporting_time": "16:00",
+        "venue": "Webinar",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "The Session will be Moderated By"
+          },
+          {
+            "text": "Ashwini Gangal - Executive Editor afaqs!"
+          },
+          {
+            "text": "Webinar Registration:"
+          },
+          {
+            "text": "Register Now"
+          },
+          {
+            "text": "The ultimate goal is to make all aspects of marketing communication - advertising, media planning & buying, digital marketing, sales promotion, public relations, direct marketing etc work together as a unified force, rather the isolation."
+          },
+          {
+            "text": "But unfortunately and in reality, each focuses on its performance in isolation thereby creating silos and creating a disjointed experience and message for the customer."
+          },
+          {
+            "text": "Will integrated communication be a reality or will it be an illusion?"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "a-webinar-on-integrated-communication-disintegrated-agencies.jpg",
+          "title": "Poster: Webinar on Integrated Communication Disintegrated Agencies",
+          "alt": "Poster for Webinar on Integrated Communication Disintegrated Agencies"
+        }
+      },
+      "40": {
+        "title": "6th Ad Club Tennis Ball Cricket Tournament 2020",
+        "slug": "6th-ad-club-tennis-ball-cricket-tournament-2020",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2020-01-05",
+        "end_date": "",
+        "start_time": "19:30",
+        "end_time": "",
+        "reporting_time": "19:00",
+        "venue": "Chellammal College, Guindy, Chennai.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs. 5000 + 18% GST = Rs. 5,900",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules:"
+          },
+          {
+            "text": "• Matches will be on league format"
+          },
+          {
+            "text": "• Entry on first come first serve basis"
+          },
+          {
+            "text": "• Number of players in each team will be 7 members"
+          },
+          {
+            "text": "• 2 Bowler can bowl a maximum of 3 overs"
+          },
+          {
+            "text": "• No LBW"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "6th-ad-club-tennis-ball-cricket-tournament-2020.jpg",
+          "title": "Poster: 6th Ad Club Tennis Ball Cricket Tournament 2020",
+          "alt": "Poster for 6th Ad Club Tennis Ball Cricket Tournament 2020"
+        }
+      },
+      "42": {
+        "title": "R K Swamy Memorial Lecture",
+        "slug": "r-k-swamy-memorial-lecture",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2019-12-11",
+        "end_date": "",
+        "start_time": "17:00",
+        "end_time": "",
+        "reporting_time": "12:00",
+        "venue": "MMA Management Centre<br> Madras Management Association, Pathari Road off Anna Salai, Chennai - 600 006",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "r-k-swamy-memorial-lecture.jpg",
+          "title": "Poster: R K Swamy Memorial Lecture",
+          "alt": "Poster for R K Swamy Memorial Lecture"
+        }
+      },
+      "39": {
+        "title": "The 5th Adclub Badminton Tournament 2019",
+        "slug": "the-5th-adclub-badminton-tournament-2019",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2019-12-07",
+        "end_date": "",
+        "start_time": "20:30",
+        "end_time": "",
+        "reporting_time": "19:30",
+        "venue": "Acers Badminton Academy, New No 36/C, Old No 373/C, Choolaimedu High Road, Kodambakkam, Chennai - 600 024",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules & Regulations:"
+          },
+          {
+            "text": "• Non-marking shoes allowed."
+          },
+          {
+            "text": "• Yonex Mavis 350 Nylon shuttle will be used."
+          },
+          {
+            "text": "• All League matches will be played for 21 points only and knockout matches will be played for 30 points"
+          },
+          {
+            "text": "• Finals will be best of three sets, 15 points per set."
+          },
+          {
+            "text": "• All players should carry valid ID"
+          },
+          {
+            "text": "• Players sholuld report 20 minutes before the game, player failer to turn up for a match on time will be disqualified"
+          },
+          {
+            "text": "• All players should follow the tournament rules and regulations"
+          },
+          {
+            "text": "• Referee decisions will be final"
+          },
+          {
+            "text": "• General academy terms and conditions apply"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-5th-adclub-badminton-tournament-2019.jpg",
+          "title": "Poster: The 5th Adclub Badminton Tournament 2019",
+          "alt": "Poster for The 5th Adclub Badminton Tournament 2019"
+        }
+      },
+      "35": {
+        "title": "Workshop on How to Create a Cool Brand Name",
+        "slug": "workshop-on-how-to-create-a-cool-brand-name",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2019-11-29",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "17:00",
+        "reporting_time": "09:30",
+        "venue": "Advertising Club Madras, 57, Bazullah Road, T.Nagar, Chennai - 600 017.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs. 2000 (+GST) Per Participant, Inclusive of Coffee / Tea and Lunch.",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "workshop-on-how-to-create-a-cool-brand-name.jpg",
+          "title": "Poster: Workshop on How to Create a Cool Brand Name",
+          "alt": "Poster for Workshop on How to Create a Cool Brand Name"
+        }
+      },
+      "36": {
+        "title": "Rewriting the Rules - Screenwriting for the Digital Era",
+        "slug": "rewriting-the-rules-screenwriting-for-the-digital-era",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2019-11-16",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "17:00",
+        "reporting_time": "09:30",
+        "venue": "Advertising Club Madras, 57 Bazullah Road, T Nagar, Chennai 600014",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "rewriting-the-rules-screenwriting-for-the-digital-era.jpg",
+          "title": "Poster: Rewriting the Rules - Screenwriting for the Digital Era",
+          "alt": "Poster for Rewriting the Rules - Screenwriting for the Digital Era"
+        }
+      },
+      "34": {
+        "title": "CII International Brand Summit - September 20-21, 2019 in Chennai",
+        "slug": "cii-international-brand-summit-september-20-21-2019-in-chennai",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2019-09-20",
+        "end_date": "",
+        "start_time": "09:30",
+        "end_time": "18:30",
+        "reporting_time": "09:30",
+        "venue": "Hotel Crowne Plaza, Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Ten Thousand Six Hundred and Twenty only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "The Advertising Club Madras is officially partnering with CII for this summit, along with The Advertising Agencies Association of India (AAAI); India Broadcasting Foundation (IBF); The Indian Newspaper Society (INS); Indian Society of Advertisers (ISA), International Advertising Association (IAA) & Advertising Club Madras. ‘The Hindu’ is the print media partner & ‘Naanayam Vikatan’ is the magazine partner."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "cii-international-brand-summit-september-20-21-2019-in-chennai.jpg",
+          "title": "Poster: CII International Brand Summit - September 20-21, 2019 in Chennai",
+          "alt": "Poster for CII International Brand Summit - September 20-21, 2019 in Chennai"
+        }
+      },
+      "28": {
+        "title": "AD Ventures Book Launch",
+        "slug": "ad-ventures-book-launch",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2019-08-01",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "20:30",
+        "reporting_time": "12:00",
+        "venue": "Madras Management Association, 240, Pathari Road, Chennai 600006",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "For Adclub Members Only"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "ad-ventures-book-launch.jpg",
+          "title": "Poster: AD Ventures Book Launch",
+          "alt": "Poster for AD Ventures Book Launch"
+        }
+      },
+      "32": {
+        "title": "Chess And Carrom Tournament 2019",
+        "slug": "chess-and-carrom-tounrament-2019",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2019-07-27",
+        "end_date": "",
+        "start_time": "09:30",
+        "end_time": "14:30",
+        "reporting_time": "20:30",
+        "venue": "ADCLUB SECRETARIAT , 57, BAZULLAH ROAD, T NAGAR, CHENNAI 600017",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rupees Four Hundred and Thirteen only (Including Tax)",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• Carrom & Chess tournament is an individual event"
+          },
+          {
+            "text": "• Open to all members of Adclub Madras"
+          },
+          {
+            "text": "• The Tournament is of general category, there will not be any category like male/female category"
+          },
+          {
+            "text": "• Corporate members should field individuals from among their employees only"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "chess-and-carrom-tounrament-2019.jpg",
+          "title": "Poster: Chess And Carrom Tournament 2019",
+          "alt": "Poster for Chess And Carrom Tournament 2019"
+        }
+      },
+      "33": {
+        "title": "IAA - INDIA AWARDS",
+        "slug": "iaa-india-awards",
+        "kind": "Awards",
+        "pillar": "inspire",
+        "start_date": "2019-07-15",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "21:30",
+        "reporting_time": "17:30",
+        "venue": "TAJ COROMANDEL, CHENNAI",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "FOR ADCLUB MEMBERS ONLY"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "iaa-india-awards.png",
+          "title": "Poster: IAA - INDIA AWARDS",
+          "alt": "Poster for IAA - INDIA AWARDS"
+        }
+      },
+      "27": {
+        "title": "Bowling Championship 2019",
+        "slug": "bowling-championship-2019",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2019-06-28",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "reporting_time": "17:30",
+        "venue": "BLUR, SATHYAM CINEMAS",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Entry Fee per Team Rs.5000/- Including 18% GST.",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• You may register as a team of four players."
+          },
+          {
+            "text": "• The Championship is open to any members of the Ad club."
+          },
+          {
+            "text": "• Corporate members are allowed to form teams only with bonafide employees."
+          },
+          {
+            "text": "• The event will include preliminary rounds, semifinals and finals."
+          },
+          {
+            "text": "• Rules & Regulations of the Tournament are as per BLUR"
+          },
+          {
+            "text": "FOOD COUPON OF BLUR CAFE"
+          },
+          {
+            "text": "* Rs.800/- worth Dinner Coupon will be provided to each Team by Advertising Club Madras"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "bowling-championship-2019.jpg",
+          "title": "Poster: Bowling Championship 2019",
+          "alt": "Poster for Bowling Championship 2019"
+        }
+      },
+      "67": {
+        "title": "39th Madras Advertising Club Awards Powered By Dailyhunt",
+        "slug": "39th-madras-advertising-club-awards-powered-by-dailyhunt",
+        "kind": "Awards",
+        "pillar": "inspire",
+        "start_date": "2019-03-29",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "",
+        "reporting_time": "17:00",
+        "venue": "ITC Grand Chola",
+        "fee_type": "paid",
+        "member_fee": "1500",
+        "non_member_fee": "2100",
+        "fee_note": "Rupees Thousand Five Hundred only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "39th-madras-advertising-club-awards-powered-by-dailyhunt.png",
+          "title": "Poster: 39th Madras Advertising Club Awards Powered By Dailyhunt",
+          "alt": "Poster for 39th Madras Advertising Club Awards Powered By Dailyhunt"
+        }
+      },
+      "26": {
+        "title": "5th Ad Club Tennis Ball Cricket Tournament 2018",
+        "slug": "5th-ad-club-tennis-ball-cricket-tournament-2018-2",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2018-12-15",
+        "end_date": "",
+        "start_time": "19:30",
+        "end_time": "",
+        "reporting_time": "19:00",
+        "venue": "Chellammal College",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Five Thousand only",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "5th-ad-club-tennis-ball-cricket-tournament-2018--2.jpg",
+          "title": "Poster: 5th Ad Club Tennis Ball Cricket Tournament 2018",
+          "alt": "Poster for 5th Ad Club Tennis Ball Cricket Tournament 2018"
+        }
+      },
+      "23": {
+        "title": "REGIONALISATION OF DIGITAL MEDIA DRIVE REVENUE GROWTH",
+        "slug": "regionalisation-of-digital-media-drive-revenue-growth",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2018-12-13",
+        "end_date": "",
+        "start_time": "18:30",
+        "end_time": "20:00",
+        "reporting_time": "18:30",
+        "venue": "HOTEL GRT GRAND CONVENTION CENTRE, T NAGAR CHENNAI",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "regionalisation-of-digital-media-drive-revenue-growth.jpg",
+          "title": "Poster: REGIONALISATION OF DIGITAL MEDIA DRIVE REVENUE GROWTH",
+          "alt": "Poster for REGIONALISATION OF DIGITAL MEDIA DRIVE REVENUE GROWTH"
+        }
+      },
+      "21": {
+        "title": "The 5th Adclub Football Tournament",
+        "slug": "the-5th-adclub-football-tournament",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2018-10-13",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "14:00",
+        "reporting_time": "20:30",
+        "venue": "SMASHBOUNCE, No.2, Govindaraj Alamelu Ammal Nagar, Water Canal Road, Agraharam, Korattur, Chennai 600076",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs.3000.00 plus GST @18% = Rs.3540.00",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• The Tournament i s 5-a-side"
+          },
+          {
+            "text": "• Total Team Members - 8 (5 Players & 3 Substitutes)"
+          },
+          {
+            "text": "• The Tournament Format will be Round Robin"
+          },
+          {
+            "text": "• Other Rules of the Venue will be maintained"
+          },
+          {
+            "text": "Entry Last Date : 8th October 2018"
+          },
+          {
+            "text": "To Register, Call Mr.Shiva - 9176686677"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-5th-adclub-football-tournament.jpg",
+          "title": "Poster: The 5th Adclub Football Tournament",
+          "alt": "Poster for The 5th Adclub Football Tournament"
+        }
+      },
+      "20": {
+        "title": "Chess and Carrom Tounrament 2018",
+        "slug": "chess-and-carrom-tounrament-2018",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2018-09-22",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "12:00",
+        "reporting_time": "20:30",
+        "venue": "AdClub Secretariat, T Nagar, Chennai-17",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs.350 + 18% GST = Rs.413/-",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• Carrom & Chess tournament is an individual event"
+          },
+          {
+            "text": "• Open to all members of Adclub Madras"
+          },
+          {
+            "text": "• The Tournament is of general category, there will not be any category like male/female category"
+          },
+          {
+            "text": "• Corporate members should field individuals from among their employees only"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "chess-and-carrom-tounrament-2018.jpg",
+          "title": "Poster: Chess and Carrom Tounrament 2018",
+          "alt": "Poster for Chess and Carrom Tounrament 2018"
+        }
+      },
+      "16": {
+        "title": "Table Tennis Tournament 2018",
+        "slug": "table-tennis-tournament-2018",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2018-08-04",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "12:00",
+        "reporting_time": "20:30",
+        "venue": "Smashbounce, Korattur",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Singles: Rs.250 + 18% GST | Doubles: Rs.350 + 18% GST",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules:"
+          },
+          {
+            "text": "1. Best of 3 games for 11 points"
+          },
+          {
+            "text": "2. Participants to bring their own racquet"
+          },
+          {
+            "text": "3. Participants should only use Non-marking shoes / otherwise should play with barefoot"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "table-tennis-tournament-2018.jpg",
+          "title": "Poster: Table Tennis Tournament 2018",
+          "alt": "Poster for Table Tennis Tournament 2018"
+        }
+      },
+      "15": {
+        "title": "How to Decode the Consumer's Mind - Qualitative Research",
+        "slug": "how-to-decode-the-consumers-mind-qualitative-research",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2018-07-28",
+        "end_date": "",
+        "start_time": "09:30",
+        "end_time": "",
+        "reporting_time": "12:00",
+        "venue": "",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Cost per Delegate Rs. 2500 + GST",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "This workshop is being conducted by experienced research hands from kaybase - Poornima Bhaskaran, Ashok R Sankethi with a combined experience base of nearly 40 years in MR, and a quite a few grey hairs to show for it."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "how-to-decode-the-consumers-mind-qualitative-research.jpg",
+          "title": "Poster: How to Decode the Consumer's Mind - Qualitative Research",
+          "alt": "Poster for How to Decode the Consumer's Mind - Qualitative Research"
+        }
+      },
+      "17": {
+        "title": "Bowling Championship 2018",
+        "slug": "bowling-championship-2018",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2018-06-29",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "",
+        "reporting_time": "17:30",
+        "venue": "Blur, Sathyam Cinemas",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs. 6500/- per team (Inclusive of GST)",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• You may register as a team of four players."
+          },
+          {
+            "text": "• The Championship is open to any members of the Ad club."
+          },
+          {
+            "text": "• Corporate members are allowed to form teams only with bonafide employees."
+          },
+          {
+            "text": "• The event will include preliminary rounds, semifinals and finals."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "bowling-championship-2018.jpg",
+          "title": "Poster: Bowling Championship 2018",
+          "alt": "Poster for Bowling Championship 2018"
+        }
+      },
+      "18": {
+        "title": "Colors Tamizh Presents 38th Madras Advertising Club Awards Maddys 2018 Powered By Vikatan",
+        "slug": "maddys-2018",
+        "kind": "Awards",
+        "pillar": "inspire",
+        "start_date": "2018-03-31",
+        "end_date": "",
+        "start_time": "18:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "ITC Grand Chola",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Categories of Entries"
+          },
+          {
+            "text": "This year at MADDYS, we are celebrating the Extra Factor. Celebrating those who went the extra mile, worked the extra hours, put the extra effort to create the extraordinary. Those extras don’t go unnoticed not with your work; not with us. Since its inception, the Maddy’s Pencil has been awarded in recognition of exceptional work in the highest order of creativity."
+          },
+          {
+            "text": "MADDYS 2018 - An event for the advertisers, by the advertisers, to celebrate advertising."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "maddys-2018.png",
+          "title": "Poster: Colors Tamizh Presents 38th Madras Advertising Club Awards Maddys 2018 Powered By Vikatan",
+          "alt": "Poster for Colors Tamizh Presents 38th Madras Advertising Club Awards Maddys 2018 Powered By Vikatan"
+        }
+      },
+      "19": {
+        "title": "27th Annual Adclub T20 Cricket Tournament 2018",
+        "slug": "27th-annual-adclub-t20-cricket-tournament-2018",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2018-01-27",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "12:00",
+        "reporting_time": "20:30",
+        "venue": "Chennai",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs.17,000 + 18% GST<br> To Play on all holidays",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Last day for entry"
+          },
+          {
+            "text": "20th January, 2018 (Saturday)"
+          },
+          {
+            "text": "To register your team"
+          },
+          {
+            "text": "Please get in touch with Shiva: 9176686677"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "27th-annual-adclub-t20-cricket-tournament-2018.jpg",
+          "title": "Poster: 27th Annual Adclub T20 Cricket Tournament 2018",
+          "alt": "Poster for 27th Annual Adclub T20 Cricket Tournament 2018"
+        }
+      },
+      "14": {
+        "title": "Creative Block Busting Workshop",
+        "slug": "creative-block-busting-workshop",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2017-12-19",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "",
+        "reporting_time": "12:00",
+        "venue": "Hotel Quality Inn Sabari, Thirumali Pillai Road, T Nagar.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "2000+taxes per head",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "It's imperative that today's ideation sessions need to be more productive & deliver new ideas that can be acted upon."
+          },
+          {
+            "text": "Creative Block Busting Workshop is designed to meet this expectation. It follows a clear seven steps process and helps to explore options one never thought of before. This workshop will help clear cobwebs in your mind, ignite imagination and make innovation deliver results for you."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "creative-block-busting-workshop.jpg",
+          "title": "Poster: Creative Block Busting Workshop",
+          "alt": "Poster for Creative Block Busting Workshop"
+        }
+      },
+      "7": {
+        "title": "Chess and Carrom Tournament",
+        "slug": "chess-and-carrom-tournament",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2017-12-02",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "",
+        "reporting_time": "20:30",
+        "venue": "Adclub Secretariat, T-Nagar, Chennai 600 017.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "350 + 18% GST = 413/-",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "• Carrom & Chess tournament is an individual event"
+          },
+          {
+            "text": "• Open to all members of Adclub Madras"
+          },
+          {
+            "text": "• The Tournament is of general category, there will not be category like male/female category"
+          },
+          {
+            "text": "• Corporate members should field individuals from among their employees only"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "chess-and-carrom-tournament.jpg",
+          "title": "Poster: Chess and Carrom Tournament",
+          "alt": "Poster for Chess and Carrom Tournament"
+        }
+      },
+      "6": {
+        "title": "One Day Classroom Training on Social Media Marketing",
+        "slug": "one-day-classroom-training-on-social-media-marketing",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2017-10-14",
+        "end_date": "",
+        "start_time": "09:30",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "Advertising Club Madras, 57, Bazullah Road, T.Nagar, Chennai - 600017.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Why attend this workshop?"
+          },
+          {
+            "text": "• You'll learn how to get your business online finally...without having to worry about the cost and the resouces being an issue."
+          },
+          {
+            "text": "• You'll understand the best practices for engagin with propsects that enable you only to attract warm leads"
+          },
+          {
+            "text": "• You'll discover why is it more profitable to do the exact polar opposite of what everyone eleseis doing, especially in Social Media Marketing."
+          },
+          {
+            "text": "• You'll understand what to expect from your social media efforts - time and money. How to set objectives and get the desired results."
+          },
+          {
+            "text": "• Once you complete the program, you will gain confidence in having full control over your online assets"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "one-day-classroom-training-on-social-media-marketing.jpg",
+          "title": "Poster: One Day Classroom Training on Social Media Marketing",
+          "alt": "Poster for One Day Classroom Training on Social Media Marketing"
+        }
+      },
+      "8": {
+        "title": "The 4th Adclub Badminton Tournament 2017",
+        "slug": "the-4th-adclub-badminton-tournament-2017",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2017-09-23",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "@Smashbounce, No.2, Govindraj Alamelu Nagar, Water Canal Road, Agraharam, Korattur, Chennai.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules & Regulations:"
+          },
+          {
+            "text": "• Non-marking shoes allowed."
+          },
+          {
+            "text": "• Yonex Mavis 350 Nylon shuttle will be used."
+          },
+          {
+            "text": "• Up to semi-final all matches will be on knockout basis with 30 points"
+          },
+          {
+            "text": "• Finals will be best of three sets, 15 points per set."
+          },
+          {
+            "text": "• All players should carry valid ID"
+          },
+          {
+            "text": "• Players sholuld report 20 minutes before the game, player failer to turn up for a match on time will be disqualified"
+          },
+          {
+            "text": "• All players should follow the tournament rules and regulations"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-4th-adclub-badminton-tournament-2017.jpg",
+          "title": "Poster: The 4th Adclub Badminton Tournament 2017",
+          "alt": "Poster for The 4th Adclub Badminton Tournament 2017"
+        }
+      },
+      "11": {
+        "title": "1st Ad Club 8 Ball Pool Tournament 2017",
+        "slug": "1st-ad-club-8-ball-pool-tournament-2017",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2017-09-16",
+        "end_date": "",
+        "start_time": "11:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "Paddington Sports Clubm Chamiers Road (Nead Times of India, Nandanam)",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Get all the tricks you have up your sleeve ready & register for the 1st Ad Club 8 Ball Pool Tournament!"
+          },
+          {
+            "text": "To register call +91 9176686677"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "1st-ad-club-8-ball-pool-tournament-2017.jpg",
+          "title": "Poster: 1st Ad Club 8 Ball Pool Tournament 2017",
+          "alt": "Poster for 1st Ad Club 8 Ball Pool Tournament 2017"
+        }
+      },
+      "10": {
+        "title": "The 4th Ad Club Football Tournament 2017",
+        "slug": "the-4th-ad-club-football-tournament-2017",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2017-08-19",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "@Smashbounce, Korattur.",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules & Regulations:"
+          },
+          {
+            "text": "• The Tournament is 5-a-side"
+          },
+          {
+            "text": "• Total Team members - 8 (5 Playes & 3 Substitues)"
+          },
+          {
+            "text": "• The Tournament format will be Round Robin"
+          },
+          {
+            "text": "• Other rules of the Venue will be maintained"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "the-4th-ad-club-football-tournament-2017.jpg",
+          "title": "Poster: The 4th Ad Club Football Tournament 2017",
+          "alt": "Poster for The 4th Ad Club Football Tournament 2017"
+        }
+      },
+      "13": {
+        "title": "Learn the art and science of storytelling!",
+        "slug": "learn-the-art-and-science-of-storytelling",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2017-07-22",
+        "end_date": "",
+        "start_time": "09:30",
+        "end_time": "",
+        "reporting_time": "12:00",
+        "venue": "Advertising Club Madras<br> 57, Bazullah Road, T Nagar, Chennai 600 017",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "Rs. 2000 (Exclusive of Tax)",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Topics Covered:"
+          },
+          {
+            "text": "• Theme-Target for creative copies - Experience of writing copies"
+          },
+          {
+            "text": "• High Concept - Premise - Loglines"
+          },
+          {
+            "text": "• The Power of Story and the dramatic rise"
+          },
+          {
+            "text": "• Story Vs Storytelling - Why do we love stories?"
+          },
+          {
+            "text": "• Chronology of Story and Structure patterns"
+          },
+          {
+            "text": "• when do we lose interest in hearing stories?"
+          },
+          {
+            "text": "• Storytelling Vs Elevator Pitch"
+          },
+          {
+            "text": "• The golden mean of th perfect pitch"
+          },
+          {
+            "text": "• Data Vs Emotion in Pitch strategy"
+          },
+          {
+            "text": "• Specificity Vs Universality in Pitch-Story"
+          },
+          {
+            "text": "• Language and Body Language for the Pitch"
+          },
+          {
+            "text": "• Referential status of speech"
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "learn-the-art-and-science-of-storytelling.png",
+          "title": "Poster: Learn the art and science of storytelling!",
+          "alt": "Poster for Learn the art and science of storytelling!"
+        }
+      },
+      "12": {
+        "title": "4th Ad Club Tennis Ball Cricket Tournament 2017",
+        "slug": "4th-ad-club-tennis-ball-cricket-tournament-2017",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2017-07-22",
+        "end_date": "",
+        "start_time": "09:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "Chellammal College ( Guindy ) & Teachers ''B''Ground, (Saidapet)",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "22nd & 23rd July 2017, and if needed on 29th & 30th July 2017"
+          },
+          {
+            "text": "Cricket fever is back... 4th Ad Club Tennis Ball Cricket Tournament 2017, in a refreshing league format for the first time... 7 player per side with 8 over a side... Expecting 16 teams, 4 per group, best 2 teams per group will kickstart knockout phase with quarter finals, followed by semi finals & finals..."
+          },
+          {
+            "text": "Get ready, hone your cricket skill... Winners will get trophies, gift vouchers & any where gym package..."
+          },
+          {
+            "text": "Registration will be on first cum first serve basis."
+          },
+          {
+            "text": "Kindly revert with your confirmation of participation to Shiva on 9176686677."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "4th-ad-club-tennis-ball-cricket-tournament-2017.jpg",
+          "title": "Poster: 4th Ad Club Tennis Ball Cricket Tournament 2017",
+          "alt": "Poster for 4th Ad Club Tennis Ball Cricket Tournament 2017"
+        }
+      },
+      "9": {
+        "title": "Bowling Championship - 2017",
+        "slug": "bowling-championship-2017",
+        "kind": "Sports",
+        "pillar": "engage",
+        "start_date": "2017-06-23",
+        "end_date": "",
+        "start_time": "17:30",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "@Blur, Sathyam Cinemas",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Rules & Regulations:"
+          },
+          {
+            "text": "• You may register as a team of four players."
+          },
+          {
+            "text": "• The Championship is open to only memebrs of the Ad Club."
+          },
+          {
+            "text": "• Corporate members are allowed to form teams only with bonafide employees."
+          },
+          {
+            "text": "• The Event will include preliminary rounds, semifinals and finals."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "bowling-championship-2017.jpg",
+          "title": "Poster: Bowling Championship - 2017",
+          "alt": "Poster for Bowling Championship - 2017"
+        }
+      },
+      "1": {
+        "title": "Digital Audience Measurement",
+        "slug": "gyan-seriess",
+        "kind": "Gyan Series",
+        "pillar": "inspire",
+        "start_date": "2017-06-06",
+        "end_date": "",
+        "start_time": "18:30",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "The Savera, 146, Dr. Radhakrishnan Salai, Mylapore, Chennai - 600004",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "comScore will be conducting a session taking the attendees through some of the digital measurement tools including MMX, Mobile Metrix, MMX-Multi Platform and share some insights using data from these tools."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "gyan-seriess.jpg",
+          "title": "Poster: Digital Audience Measurement",
+          "alt": "Poster for Digital Audience Measurement"
+        }
+      },
+      "5": {
+        "title": "Getting your Agency GST Ready by July 1, 2017",
+        "slug": "getting-your-agency-gst-ready-by-july-1-2017",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2017-05-05",
+        "end_date": "",
+        "start_time": "10:00",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "To be Decided",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "With the new GST scheduled to be rolled out across the country from July 1 Advertising Club of Madras and Department of Service Tax is conducting a half a day workshop to help Advertising Agencies comply with the norms associated with implementing GST and be in a state of readiness ot implement GST."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "getting-your-agency-gst-ready-by-july-1-2017.jpg",
+          "title": "Poster: Getting your Agency GST Ready by July 1, 2017",
+          "alt": "Poster for Getting your Agency GST Ready by July 1, 2017"
+        }
+      },
+      "4": {
+        "title": "Evolution of advertising in South East Asia",
+        "slug": "evolution-of-advertising-in-south-east-asia",
+        "kind": "Workshop",
+        "pillar": "educate",
+        "start_date": "2017-05-03",
+        "end_date": "",
+        "start_time": "14:45",
+        "end_time": "",
+        "reporting_time": "",
+        "venue": "Advertising Club, 57, Bazullah Road, T.Nagar",
+        "fee_type": "free",
+        "member_fee": "0",
+        "non_member_fee": "0",
+        "fee_note": "",
+        "streaming_link": "",
+        "registration_link": "",
+        "notes": [
+          {
+            "text": "Both Indonesia and India were liberalized at around the same time. Yet Indonesia is still far behind the rest of SE Asia. This session will discuss briefly where the different markets of Asia are, as well as how the evolution process has been with some case studies, and contrast this with Indian advertising."
+          }
+        ],
+        "seo_title": "",
+        "seo_description": "",
+        "poster": {
+          "picture": "evolution-of-advertising-in-south-east-asia.jpg",
+          "title": "Poster: Evolution of advertising in South East Asia",
+          "alt": "Poster for Evolution of advertising in South East Asia"
+        }
+      }
+    }
+  },
+  "report": [
+    "brand-quiz-presented-by-zee-thirai: no poster in the archive",
+    "adclub-t5-box-cricket-tournament-2025: ends 7:40 PM before it starts 8:00 PM; end time left out",
+    "8th-adclub-badminton-tournament-2023: ends 3:00 PM before it starts 8:30 PM; end time left out",
+    "8th-adclub-t10-tennis-ball-cricket-tournament-2023: ends 6:00 PM before it starts 8:00 PM; end time left out",
+    "6th-ad-club-tennis-ball-cricket-tournament-2020: ends 5:30 PM before it starts 7:30 PM; end time left out",
+    "r-k-swamy-memorial-lecture: ends 12:00 PM before it starts 5:00 PM; end time left out",
+    "the-5th-adclub-badminton-tournament-2019: ends 12:00 PM before it starts 8:30 PM; end time left out",
+    "5th-ad-club-tennis-ball-cricket-tournament-2018-(2): web address changed to 5th-ad-club-tennis-ball-cricket-tournament-2018-2",
+    "5th-ad-club-tennis-ball-cricket-tournament-2018-(2): ends 5:30 PM before it starts 7:30 PM; end time left out",
+    "bowling-championship-2018: ends 12:00 PM before it starts 6:00 PM; end time left out"
+  ]
+}

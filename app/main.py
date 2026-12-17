@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.core.body_limit import BodyLimitMiddleware
+from app.core.csrf import OriginCheckMiddleware
 from app.api.v1.router import api_router
 
 
@@ -10,7 +12,19 @@ app = FastAPI(
     version=settings.APP_VERSION,
     description="Ad Club Madras Backend API",
     debug=settings.DEBUG,
+    # Interactive docs are not exposed in production.
+    docs_url=None if settings.APP_ENV == "production" else "/docs",
+    redoc_url=None if settings.APP_ENV == "production" else "/redoc",
+    openapi_url=None if settings.APP_ENV == "production" else "/openapi.json",
 )
+
+
+# Refuses oversized bodies before they are read
+app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_request_bytes)
+
+
+# CSRF protection (added before CORS so CORS stays outermost)
+app.add_middleware(OriginCheckMiddleware)
 
 
 # CORS configuration

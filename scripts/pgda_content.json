@@ -1,0 +1,615 @@
+{
+  "sections": {
+    "hero": {
+      "heading": "If it *doesn’t*\nsell,\nit isn’t creative.",
+      "intro": "A contemporary, industry-immersed programme built for the next generation of creative directors, brand strategists and media leaders — taught by the people running Chennai’s agencies right now.",
+      "primary_label": "Reserve Your Seat",
+      "primary_link": "#admissions",
+      "secondary_label": "See The Curriculum",
+      "secondary_link": "#curriculum",
+      "portrait": {
+        "picture": "torn-1.png",
+        "title": "David Ogilvy, torn print",
+        "alt": "David Ogilvy"
+      }
+    },
+    "stats": {
+      "stats": [
+        {
+          "value": "1956",
+          "label": "Advertising Club Madras founded."
+        },
+        {
+          "value": "1994",
+          "label": "PGDA programme established"
+        },
+        {
+          "value": "25+",
+          "label": "Classes · 2.5 hrs/day."
+        },
+        {
+          "value": "2×100%",
+          "label": "Full merit scholarships."
+        }
+      ]
+    },
+    "about": {
+      "heading": "Learn where *industry*\nthe actually meets\nthe classroom.",
+      "text": "Since 1994, the PGDA programme by Advertising Club Madras has been at the forefront of media education. Crafted and mentored by active agency heads, the curriculum bridges the gap between academic theory and high-impact commercial campaigns across both digital ecosystems and legacy media.\n\nEvery module is taught by someone still doing the job — not a textbook author. That’s the whole premise.",
+      "features": [
+        {
+          "icon": {
+            "picture": "1.png",
+            "title": "PGDA icon: 70-year legacy",
+            "alt": ""
+          },
+          "title": "70-year legacy",
+          "text": "Established 1956, the pulse of South Indian communication."
+        },
+        {
+          "icon": {
+            "picture": "2.png",
+            "title": "PGDA icon: Industry guild credential",
+            "alt": ""
+          },
+          "title": "Industry guild credential",
+          "text": "Recognised across top agency networks."
+        },
+        {
+          "icon": {
+            "picture": "3.png",
+            "title": "PGDA icon: Live agency interaction",
+            "alt": ""
+          },
+          "title": "Live agency interaction",
+          "text": "Direct feedback from Creative Directors, Copy Chiefs & Planners."
+        },
+        {
+          "icon": {
+            "picture": "4.png",
+            "title": "PGDA icon: Career placement cell",
+            "alt": ""
+          },
+          "title": "Career placement cell",
+          "text": "Job notifications, portfolio reviews, alumni referrals."
+        }
+      ],
+      "note_first": "- Three Decades",
+      "note_second": "of Creative Leadership"
+    },
+    "industry": {
+      "heading": "Learn *with*\nthe industry — not\nbehind it.",
+      "text": "Our 360-degree curriculum integrates creative strategy, content design, media planning, and technological disruption — the same brief-to-billboard journey a real campaign takes.",
+      "photo": {
+        "picture": "bulb.png",
+        "title": "Light bulb and paper ideas",
+        "alt": "A glowing light bulb above crumpled paper ideas, a notepad and a pen"
+      }
+    },
+    "batch": {
+      "heading": "What makes *the 29th*\nbatch different.",
+      "facts": [
+        {
+          "value": "40,000+tax",
+          "title": "Course Investment",
+          "text": "Exceptional ROI with direct agency access and placement support."
+        },
+        {
+          "value": "25+",
+          "title": "Rigorous Format",
+          "text": "2.5 hours per day of real case studies, live briefs & masterclasses."
+        },
+        {
+          "value": "2×100%",
+          "title": "Full Merit Scholarships",
+          "text": "Awarded to exceptional applicants after portfolio review & interview."
+        },
+        {
+          "value": "15",
+          "title": "Working Industry Faculty",
+          "text": "Agency founders, CEOs and creative directors teaching every module."
+        }
+      ]
+    },
+    "execution": {
+      "heading": "Theory is *meaningless*\nwithout execution.",
+      "text": "Every assignment in PGDA is designed to push your conceptual limits, critique your narrative structure, and refine your pitch deck in front of real client juries.",
+      "photo": {
+        "picture": "theory-performer.png",
+        "title": "Fire performer",
+        "alt": "A fire performer breathing a plume of flame"
+      }
+    },
+    "curriculum": {
+      "heading": "The *complete*\nadvertising toolkit.",
+      "text": "A practical curriculum covering strategy, creativity, media, production, research, digital, AI and experiential marketing.",
+      "note": "Curriculum Core Modules"
+    },
+    "faculty": {
+      "heading": "Learn from *the people*\nwho shape the industry.",
+      "text": "Every mentor is a working leader from Chennai’s agencies, brands and media houses — the people you will one day pitch to."
+    },
+    "audience": {
+      "heading": "Are you *ready to*\ncreate?",
+      "text": "Whether you are initiating your career, shifting into brand communications, or driving your own venture, PGDA equips you with strategic clarity and creative muscle.",
+      "groups": [
+        {
+          "title": "Final-Year Students & Fresh Graduates.",
+          "text": "Ideal for graduates in Visual Communication, Media, Arts, Commerce, or Engineering aspiring to launch careers in advertising, digital firms, or production studios."
+        },
+        {
+          "title": "Working Professionals.",
+          "text": "Executives in marketing, sales, media or design looking to upskill, specialise or move into agency roles."
+        },
+        {
+          "title": "Entrepreneurs & Career Switchers.",
+          "text": "Founders and professionals from related fields who want to build brands and communicate them with confidence."
+        }
+      ]
+    },
+    "admissions": {
+      "heading": "Make your *idea*\nmatter.",
+      "text": "Secure your seat in South India’s premier advertising diploma programme. Take the definitive step from ambition to professional mastery.",
+      "enquiry_label": "For Enquires & Admissions",
+      "phone": "+91 82487 17152",
+      "form_title": "Register Your Interest",
+      "profile_label": "Select Your Profile",
+      "profiles": [
+        {
+          "label": "Final-year student / fresh graduate"
+        },
+        {
+          "label": "Working professional"
+        },
+        {
+          "label": "Entrepreneur / career switcher"
+        }
+      ],
+      "submit_label": "Submit Enquiry"
+    },
+    "seo": {
+      "title": "PGDA 2026–2027 — Post Graduate Diploma in Advertising",
+      "description": "A contemporary, industry-immersed advertising programme by Advertising Club Madras, taught by the people running Chennai’s agencies.",
+      "share_image": null,
+      "hide_from_search": false
+    }
+  },
+  "records": {
+    "highlights": {
+      "enhanced-modern-curriculum": {
+        "title": "Enhanced Modern Curriculum.",
+        "text": "Creative ideation, brand positioning, digital media performance, consumer psychology, AI tools in advertising, and omnichannel storytelling.",
+        "picture": {
+          "picture": "book.png",
+          "title": "PGDA highlight: Enhanced Modern Curriculum",
+          "alt": ""
+        }
+      },
+      "live-briefs-and-practical-execution": {
+        "title": "Live Briefs & Practical Execution.",
+        "text": "Work on real commercial briefs under active agency deadlines and build a job-ready portfolio evaluated by working Creative Directors.",
+        "picture": {
+          "picture": "live.png",
+          "title": "PGDA highlight: Live Briefs & Practical Execution",
+          "alt": ""
+        }
+      },
+      "learn-from-industry-leaders": {
+        "title": "Learn From Industry Leaders.",
+        "text": "Senior practitioners, agency founders and account planners bring real-world insight into every single module.",
+        "picture": {
+          "picture": "learn.png",
+          "title": "PGDA highlight: Learn From Industry Leaders",
+          "alt": ""
+        }
+      },
+      "internship-and-hiring-pathways": {
+        "title": "Internship & Hiring Pathways.",
+        "text": "Access to internships and fast-tracked interviews with leading Chennai and national agencies, networks and hot-shops.",
+        "picture": {
+          "picture": "internship.png",
+          "title": "PGDA highlight: Internship & Hiring Pathways",
+          "alt": ""
+        }
+      },
+      "interactive-weekend-workshops": {
+        "title": "Interactive Weekend Workshops.",
+        "text": "Brainstorming sprints, copywriting labs, visual design analysis and live pitching that mirror a real agency war room.",
+        "picture": {
+          "picture": "interactive.png",
+          "title": "PGDA highlight: Interactive Weekend Workshops",
+          "alt": ""
+        }
+      },
+      "ad-club-madras-network": {
+        "title": "Ad Club Madras Network.",
+        "text": "Complimentary access to panel debates, award nights, industry roundtables and networking with working professionals.",
+        "picture": {
+          "picture": "ad-club.png",
+          "title": "PGDA highlight: Ad Club Madras Network",
+          "alt": ""
+        }
+      }
+    },
+    "modules": {
+      "basics-of-advertising": {
+        "title": "Basics of Advertising",
+        "text": "Marketing overview, ethics, advertising perspectives and agency fundamentals.",
+        "topics": [
+          {
+            "text": "Marketing overview & economics"
+          },
+          {
+            "text": "Advertising perspectives"
+          },
+          {
+            "text": "Ethics & responsibility"
+          },
+          {
+            "text": "Agency fundamentals"
+          }
+        ]
+      },
+      "account-management": {
+        "title": "Account Management",
+        "text": "Research, briefs, campaign planning, presentation and client relationships.",
+        "topics": [
+          {
+            "text": "Agency structure"
+          },
+          {
+            "text": "Advertising process & brief"
+          },
+          {
+            "text": "Campaign planning"
+          },
+          {
+            "text": "Account planning"
+          }
+        ]
+      },
+      "creatives-and-copywriting": {
+        "title": "Creatives & Copywriting",
+        "text": "Creative thinking, ideation, copywriting and storytelling across mediums.",
+        "topics": [
+          {
+            "text": "Creative ideation"
+          },
+          {
+            "text": "Creative briefs"
+          },
+          {
+            "text": "Copywriting techniques"
+          },
+          {
+            "text": "Storyboarding"
+          }
+        ]
+      },
+      "brand-management": {
+        "title": "Brand Management",
+        "text": "Identity, consumer insights, segmentation and strategic differentiation.",
+        "topics": [
+          {
+            "text": "Brand identity"
+          },
+          {
+            "text": "Consumer insights"
+          },
+          {
+            "text": "Brand strategy"
+          },
+          {
+            "text": "Marketing mix"
+          }
+        ]
+      },
+      "media-planning-and-buying": {
+        "title": "Media Planning & Buying",
+        "text": "Media landscape, objectives, selection and planning tools.",
+        "topics": [
+          {
+            "text": "Media landscape"
+          },
+          {
+            "text": "Media objectives"
+          },
+          {
+            "text": "Media selection"
+          },
+          {
+            "text": "Planning terminology"
+          }
+        ]
+      },
+      "digital-and-social-media": {
+        "title": "Digital & Social Media",
+        "text": "Platform communication, content mapping, distribution and measurement.",
+        "topics": [
+          {
+            "text": "Digital fundamentals"
+          },
+          {
+            "text": "Audience relevance"
+          },
+          {
+            "text": "Content mapping"
+          },
+          {
+            "text": "Measurement"
+          }
+        ]
+      },
+      "public-relations": {
+        "title": "Public Relations",
+        "text": "Media relations, PR services, press conferences and crisis communication.",
+        "topics": [
+          {
+            "text": "PR vs advertising"
+          },
+          {
+            "text": "Media relations"
+          },
+          {
+            "text": "Press conferences"
+          },
+          {
+            "text": "Crisis management"
+          }
+        ]
+      },
+      "market-research": {
+        "title": "Market Research",
+        "text": "Consumer behaviour, qualitative and quantitative research and segmentation.",
+        "topics": [
+          {
+            "text": "Consumer behaviour"
+          },
+          {
+            "text": "Qualitative research"
+          },
+          {
+            "text": "Data analysis"
+          },
+          {
+            "text": "Research for advertising"
+          }
+        ]
+      },
+      "designing-and-packaging": {
+        "title": "Designing & Packaging",
+        "text": "Visual communication, typography, identity and packaging.",
+        "topics": [
+          {
+            "text": "Design principles"
+          },
+          {
+            "text": "Typography & colour"
+          },
+          {
+            "text": "Logo & identity"
+          },
+          {
+            "text": "Packaging"
+          }
+        ]
+      },
+      "ai-in-advertising": {
+        "title": "AI in Advertising",
+        "text": "AI for insights, ideation, content, targeting and future-ready workflows.",
+        "topics": [
+          {
+            "text": "AI fundamentals"
+          },
+          {
+            "text": "Consumer insights"
+          },
+          {
+            "text": "Creative ideation"
+          },
+          {
+            "text": "Ethics & copyright"
+          }
+        ]
+      },
+      "production": {
+        "title": "Production",
+        "text": "Printing technology, photography, composition and production analysis.",
+        "topics": [
+          {
+            "text": "Printing technology"
+          },
+          {
+            "text": "Photography"
+          },
+          {
+            "text": "Digital production"
+          },
+          {
+            "text": "Composition"
+          }
+        ]
+      },
+      "experiential-marketing": {
+        "title": "Experiential Marketing",
+        "text": "Event planning, activations, experience design and measurement.",
+        "topics": [
+          {
+            "text": "Event management"
+          },
+          {
+            "text": "Experience design"
+          },
+          {
+            "text": "Brand activations"
+          },
+          {
+            "text": "Sponsorship"
+          }
+        ]
+      }
+    },
+    "mentors": {
+      "jagannath-ramaswamy": {
+        "name": "Jagannath Ramaswamy",
+        "role": "Chief Mentor, Crystal Advertising",
+        "module": "Basics of Advertising",
+        "photo": {
+          "picture": "faculty/Image-1.png",
+          "title": "Jagannath Ramaswamy",
+          "alt": "Jagannath Ramaswamy"
+        }
+      },
+      "p-subramanian": {
+        "name": "P. Subramanian",
+        "role": "Vice President, OTS",
+        "module": "Account Management",
+        "photo": {
+          "picture": "faculty/Image-2.png",
+          "title": "P. Subramanian",
+          "alt": "P. Subramanian"
+        }
+      },
+      "chockalingam-s": {
+        "name": "Chockalingam S",
+        "role": "Co-founder & Director, OPN",
+        "module": "Creative Management",
+        "photo": {
+          "picture": "faculty/Image-3.png",
+          "title": "Chockalingam S",
+          "alt": "Chockalingam S"
+        }
+      },
+      "suraj-salim": {
+        "name": "Suraj Salim",
+        "role": "Co-founder & COO, Digitally Inspired Media",
+        "module": "Social Media",
+        "photo": {
+          "picture": "faculty/Image-4.png",
+          "title": "Suraj Salim",
+          "alt": "Suraj Salim"
+        }
+      },
+      "l-v-navaneeth": {
+        "name": "L. V. Navaneeth",
+        "role": "CEO, The Hindu Group",
+        "module": "Media",
+        "photo": {
+          "picture": "faculty/Image-5.png",
+          "title": "L. V. Navaneeth",
+          "alt": "L. V. Navaneeth"
+        }
+      },
+      "ramkumar-singaram": {
+        "name": "Ramkumar Singaram",
+        "role": "PR Consultant & Motivational Speaker",
+        "module": "Public Relations",
+        "photo": {
+          "picture": "faculty/Image-6.png",
+          "title": "Ramkumar Singaram",
+          "alt": "Ramkumar Singaram"
+        }
+      },
+      "dr-anuradha-prasant": {
+        "name": "Dr. Anuradha Prasant",
+        "role": "Independent Trainer",
+        "module": "Soft Skills",
+        "photo": {
+          "picture": "faculty/Image-7.png",
+          "title": "Dr. Anuradha Prasant",
+          "alt": "Dr. Anuradha Prasant"
+        }
+      },
+      "k-anbuchezhian": {
+        "name": "K. Anbuchezhian",
+        "role": "Brand Consultant",
+        "module": "Brand Management",
+        "photo": {
+          "picture": "faculty/Image-8.png",
+          "title": "K. Anbuchezhian",
+          "alt": "K. Anbuchezhian"
+        }
+      },
+      "dr-narayanan": {
+        "name": "Dr. Narayanan",
+        "role": "Senior General Manager Technical, Chromolar",
+        "module": "Production",
+        "photo": {
+          "picture": "faculty/Image-9.png",
+          "title": "Dr. Narayanan",
+          "alt": "Dr. Narayanan"
+        }
+      },
+      "kavitha-b-srinivasan": {
+        "name": "Kavitha B. Srinivasan",
+        "role": "Founder & CEO, Cosmos Communications",
+        "module": "Media Planning",
+        "photo": {
+          "picture": "faculty/Image-10.png",
+          "title": "Kavitha B. Srinivasan",
+          "alt": "Kavitha B. Srinivasan"
+        }
+      },
+      "ravi-solo": {
+        "name": "Ravi Solo",
+        "role": "CEO, Soloverse",
+        "module": "Creatives & Copywriting",
+        "photo": {
+          "picture": "faculty/Image-11.png",
+          "title": "Ravi Solo",
+          "alt": "Ravi Solo"
+        }
+      },
+      "baatul-turab": {
+        "name": "Baatul Turab",
+        "role": "Founder & Creative Director, The Raven Claw",
+        "module": "Designing & Packaging",
+        "photo": {
+          "picture": "faculty/Image-12.png",
+          "title": "Baatul Turab",
+          "alt": "Baatul Turab"
+        }
+      },
+      "shree-prakash-p": {
+        "name": "Shree Prakash P",
+        "role": "Founder, FESWA",
+        "module": "Event Management",
+        "photo": {
+          "picture": "faculty/Image-13.png",
+          "title": "Shree Prakash P",
+          "alt": "Shree Prakash P"
+        }
+      },
+      "sivakumar-somanathan": {
+        "name": "Sivakumar Somanathan",
+        "role": "Industry Faculty",
+        "module": "Industry Practice",
+        "photo": {
+          "picture": "faculty/Image-14.png",
+          "title": "Sivakumar Somanathan",
+          "alt": "Sivakumar Somanathan"
+        }
+      },
+      "arabbhi": {
+        "name": "Arabbhi",
+        "role": "Industry Faculty",
+        "module": "Creative Practice",
+        "photo": {
+          "picture": "faculty/Image-15.png",
+          "title": "Arabbhi",
+          "alt": "Arabbhi"
+        }
+      },
+      "sumanth-kumar": {
+        "name": "Sumanth Kumar",
+        "role": "Photography Faculty",
+        "module": "Photography",
+        "photo": {
+          "picture": "faculty/Image-16.png",
+          "title": "Sumanth Kumar",
+          "alt": "Sumanth Kumar"
+        }
+      }
+    }
+  }
+}
