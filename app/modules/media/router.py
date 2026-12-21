@@ -60,6 +60,9 @@ def in_use(error: AssetInUse) -> HTTPException:
 
 # --- Serving files ---------------------------------------------------------
 
+_FILE_TYPES = {"png": "image/png", "jpg": "image/jpeg", "webp": "image/webp", "pdf": "application/pdf"}
+
+
 def _chunks(file: BinaryIO) -> Iterator[bytes]:
     with file:
         while chunk := file.read(256 * 1024):
@@ -87,7 +90,9 @@ def serve(request: Request, asset: MediaAsset, variant: Variant, cache_control: 
         file = get_storage().open(key)
     except FileNotFoundError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Not found") from None
-    return StreamingResponse(_chunks(file), media_type=asset.mime_type, headers=headers)
+    # The stored file's own type: a WebP's link-preview copy is a JPEG.
+    media_type = _FILE_TYPES[key.rsplit(".", 1)[-1]]
+    return StreamingResponse(_chunks(file), media_type=media_type, headers=headers)
 
 
 @public_router.get("/{public_id}/{variant}", response_class=StreamingResponse)

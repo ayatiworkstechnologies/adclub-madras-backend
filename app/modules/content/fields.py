@@ -132,6 +132,7 @@ class Heading(FieldSpec):
         size = f"{self.lines} {'line' if self.lines == 1 else 'lines'} of {self.line_max} characters"
         highlight = min(self.highlight_max, self.line_max)
         hint = f"Up to {size}. Put *stars* around the words to highlight, up to {highlight} characters. Shown in capitals."
+        hint = f"{self.hint} {hint}" if self.hint else hint
         # Room for the line breaks and both stars
         return {"max": self.lines * (self.line_max + 1) + 2, "multiline": True, "hint": hint}
 

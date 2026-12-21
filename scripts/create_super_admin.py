@@ -15,16 +15,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 import app.db.model_registry  # noqa: F401
-from app.core.security import hash_password
+from app.core.security import MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, hash_password
 from app.db.session import SessionLocal
 from app.modules.roles.model import Role, UserRole
 from app.modules.roles.permissions import SUPER_ADMIN
 from app.modules.roles.seed import seed_roles
 from app.modules.users.model import User
-
-
-MIN_PASSWORD_LENGTH = 12
-MAX_PASSWORD_LENGTH = 128
 
 
 class BootstrapError(Exception):

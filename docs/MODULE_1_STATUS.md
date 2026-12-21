@@ -1,8 +1,8 @@
 # Module 1 Status
 
-Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 11 (Careers, News and Enquiries). Target 28 Dec 2026.
+Audited 16 Dec 2026. Updated 18 Dec 2026 after the CMS was activated and verified in development, and 21 Dec 2026 after the admin screens were refined after the security, performance and SEO audit, and after WebP support was added, and after the final automated regression run. Target 28 Dec 2026.
 
-**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA and the three programme pages are in the CMS, and Contact and PGDA enquiries reach one admin inbox. They show CMS content once `CMS_ENABLED=true`, which is **not yet set** in the development environment.
+**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA, the three programme pages, the site settings (header, menu, footer, contact details, social links, default SEO) and the three policies are in the CMS, and Contact enquiries, PGDA enquiries and submitted jobs reach one admin inbox. Submitted jobs can be turned into listings, accounts are managed under Users & Roles, and every change can be read under Audit Logs. **The CMS is active in development**: every public page shows published database content. Production is not set up yet.
 
 **Confirmed scope**
 - Current release: Module 1 only (public website, admin CMS, media, publishing, public enquiries, admin-managed job listings), due 28 Dec 2026.
@@ -18,9 +18,9 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 11 (Careers, News and Enqui
 | Area | Status | Evidence |
 |---|---|---|
 | FastAPI app, CORS, settings | Done | `app/main.py`, `app/core/config.py` |
-| Routes | Partial | Health, `/auth/*`, `/admin/roles`, `/admin/dashboard/summary`, `/admin/media/*`, `/admin/content/*`, `/admin/enquiries`, public `/media/*`, `/content/{slug}`, `POST /enquiries/pgda` and `POST /enquiries/contact` |
+| Routes | Done | Health, `/auth/*`, `/admin/roles`, `/admin/permissions`, `/admin/users/*`, `/admin/audit-logs`, `/admin/dashboard/summary`, `/admin/media/*`, `/admin/content/*`, `/admin/enquiries`, public `/media/*`, `/content/{slug}`, `POST /enquiries/pgda` `POST /enquiries/contact` and `POST /enquiries/job` |
 | MySQL connection | Done | MySQL 8.0.46, connects successfully |
-| Alembic | Done | At head `b7e1c4a2d9f0` (contact enquiries: `company`, `message`, index on source and date); `alembic check` finds no drift |
+| Alembic | Done | At head `e8b2d4f7a1c3`; `alembic check` finds no drift (21 Dec 2026) |
 | User, role, permission models | Done | 4 admin roles and 14 permissions seeded |
 | Password hashing | Done | Argon2, `app/core/security.py` |
 | Login, sessions, permission checks | Done | `app/modules/auth/` |
@@ -33,37 +33,44 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 11 (Careers, News and Enqui
 | Events CMS | Done | `content/events.py`: introduction, pillars, list, SEO, and the `events` collection in date order with posters, fees, notes and SEO for each event; upcoming, on now and past in Chennai time; `scripts/import_events.py` |
 | Gallery CMS | Done | `content/gallery.py`: grid heading and SEO, and the `albums` collection in date order with cover, ordered photographs (up to 500), optional event, homepage choice and SEO; `scripts/import_gallery.py` (audit, dry run, checksum reuse, `--albums`, `--max-photos`, JSONL log) |
 | Membership CMS | Done | `content/membership.py`: banner (copy and artwork), introduction, the four benefits with their icons, the fees of each membership (yellow word, fee, GST, optional eligibility), button, SEO; `scripts/import_membership.py`. Information only: no registration, approval, renewal or payment |
-| Careers CMS | Done | `content/careers.py`: introduction, job board copy, SEO, and the `listings` collection, newest first (role, company, location, type, date, description, application email, website, optional logo). The public Post a Job form is switched off |
+| Careers CMS | Done | `content/careers.py`: introduction, job board copy, SEO, and the `listings` collection, newest first (role, company, location, type, date, description, application email, website, optional logo). The public Post a Job form sends to Enquiries |
 | Press and Headline CMS | Done | `content/news.py`: Press list copy, SEO and the `articles` collection (publisher, link, date, year; each link once); Headline copy, SEO and the `issues` collection with optional PDF. `scripts/import_news.py` imports careers, press and headline |
+| Site settings CMS | Done | `content/settings.py` (page `settings`): identity (name, tagline, optional logo and favicon), header and menu (up to 12 links with visibility, two link groups, contact block), footer (quick links, button, copyright year, policy links, credit), contact details (address, phones, emails, PAN, GSTIN), social links, default SEO. `content/legal.py` (page `legal`): policy box title and the three policies as parts of paragraphs, link lists and lines. `scripts/import_settings.py` |
 | PGDA CMS | Done | `content/pgda.py`: 10 sections, SEO, and collections for highlights, modules and mentors; `scripts/import_pgda.py` |
 | Programme pages CMS | Partial | `content/programmes.py`: AdTalks, SPARKS, Workshops have a title and text only. There are no designs yet |
 | Enquiries | Done | `app/modules/enquiries/`: PGDA and Contact forms. Validation, honeypot and timing check, per-IP and per-person limits (across both forms), duplicates stored once, IP addresses erased after an hour; admin list filtered by form, status, notes, delete. Optional email alert to staff without personal details (`notify.py`), off until SMTP is set |
 | Media library | Done | `app/modules/media/`: upload, checks, optimised copies, thumbnails, usage protection |
-| Tests | Partial | 373 auth, permission, dashboard, media, content, homepage, About, events, gallery, membership, careers, press, headline, PGDA, enquiry and contact tests |
-| Audit log | Partial | `audit_logs` table and `record()` exist; media and content activity is recorded. No viewer yet |
+| Submitted jobs | Done | `enquiries/jobs.py`: a publisher or admin turns a submission into one unpublished Careers draft (filled in, made only once, logo still private) or rejects it. Publishing the draft is the approval. Draft, approval and rejection are in the audit log |
+| Users & Roles | Done | `app/modules/users/`: list, add, edit, activate, deactivate, one-time password links (48 hours, stored as a hash), end sessions, change own password. Super Admin only; an Admin can view. The last active Super Admin cannot be removed, also when two changes arrive together |
+| Tests | Passing | 465 backend tests: auth, users, permissions (every admin endpoint for every role), audit log, dashboard, media, content, every CMS page, gallery period, launch corrections, enquiries, submitted jobs, settings and policies |
+| Audit log | Done | `app/modules/audit/`: search, filters and pages. The application refuses to change or delete an entry. The reader shows only known words, never passwords, tokens, email addresses or enquiry text |
 
 ### Frontend (`adclub-madras-frontend`)
 
 | Area | Status | Evidence |
 |---|---|---|
 | TypeScript, ESLint | Passing | 0 errors, 6 lint warnings. Production build passes |
-| Home | Done | Reads the CMS when it is on; `src/services/homepage.service.ts`, `src/lib/cms/`. The tickets show published events that are on now or still to come; none are, so it shows its empty message |
+| Home | Done | Reads the CMS when it is on; `src/services/homepage.service.ts`, `src/lib/cms/`. The four tickets show only published events that are on now or still to come; without any, the section says “New events coming soon” |
 | Gallery and album pages | Done | Read the CMS when it is on; `src/services/gallery.service.ts`, `src/lib/cms/gallery.ts`. Grids and strips load thumbnails; only one page of photos loads at a time |
 | Events and event pages | Done | Read the CMS when it is on; `src/services/events.service.ts`, `src/lib/cms/events.ts`, `src/lib/events/timing.ts` |
 | Membership | Done | Reads the CMS when it is on; `src/services/membership.service.ts`, `src/lib/cms/membership.ts`. Identical to the design with the imported content |
 | About | Done | Reads the CMS when it is on; `src/services/about.service.ts`, `src/lib/cms/about.ts` |
-| Careers, Press, Headline | Done | Read the CMS when it is on; `src/services/{careers,press,headline}.service.ts`, `src/lib/cms/careers.ts`, `src/lib/cms/news.ts`. Identical to the design with the imported content. Post a Job form hidden, code kept (`PostJobForm`) |
-| Contact, Legal ×3 | UI done | Pages import `src/data/*` directly. The contact form posts to the backend |
+| Careers, Press, Headline | Done | Read the CMS when it is on; `src/services/{careers,press,headline}.service.ts`, `src/lib/cms/careers.ts`, `src/lib/cms/news.ts`. Identical to the design with the imported content. Post a Job form shown as designed |
+| Header, menu, footer, site metadata | Done | Read the published `settings` page when the CMS is on; `src/services/settings.service.ts`, `src/lib/cms/settings.ts`, defaults in `src/data/settings.ts`. The admin area and member layout never read them |
+| Contact | Done | Office details come from the settings' contact details; the form posts to the backend |
+| Legal ×3 | Done | Read the published `legal` page when the CMS is on; `src/services/legal.service.ts`, `src/lib/cms/legal.ts`, `PolicyPage.tsx`. Banners and text animations stay in code |
 | PGDA 2026–2027 | Done | Reads the CMS when it is on; `src/services/pgda.service.ts`, `src/lib/cms/pgda.ts`. The enquiry form posts to the backend |
-| `/programmes`, `/events/register` | **Placeholder** | Render `PagePlaceholder`. `/maddys` is removed and redirects to `/events` |
-| `/programmes/{adtalks,sparks,workshops}` | Partial | Placeholder until the CMS is on; then the published title and text in a plain layout |
-| Post a Job form | Hidden | Nothing receives its submissions; listings are entered in the CMS |
+| `/programmes`, `/events/register`, `/maddys` | Redirect | The PGDA page is the Programmes page; the other two lead to `/events`. The placeholder pages are deleted |
+| `/programmes/{adtalks,sparks,workshops}` | Hidden | Answer 404 and are linked nowhere until something is published for them in the CMS; then the title and text in a plain layout |
+| Post a Job form | Done | Below the job board. Posts to `/enquiries/job`; staff open the job under Enquiries and choose Create job draft or Reject |
 | Enquiries inbox | Done | `/admin/enquiries`: search, form and status filters, details (company and message for Contact), status and note, delete |
 | Login, logout, route protection | Done | Sessions verified by the backend in `proxy.ts` and in each page |
-| Admin shell and dashboard | Done | Sidebar, mobile drawer, breadcrumbs, profile, summary; `src/components/admin/` |
+| Admin shell and dashboard | Done | Sidebar, mobile drawer, breadcrumbs, profile with Change password. Dashboard: quick actions by permission, drafts, new enquiries, jobs to check, published content counts, recent activity; `src/components/admin/` |
 | Media Library and MediaPicker | Done | `/admin/media`, `src/components/admin/media/` |
 | Pages editor | Done | `/admin/pages`, lists of records at `/admin/pages/{page}/{collection}`, preview at `/cms-preview/{slug}`; `src/components/admin/content/` |
-| Other admin sections | Pending | 9 sections listed and marked Soon; none built |
+| Site Settings | Done | `/admin/settings`: status of every settings and policy section, with edit, preview and publish links. `/admin/policies` redirects to the policies |
+| Users & Roles | Done | `/admin/users` with the read-only permission table; `/set-password` for the one-time link |
+| Audit Logs | Done | `/admin/audit-log` |
 | Member area | Partial | Layout and an empty dashboard; later module |
 | Frontend tests | Pending | No test script or runner |
 
@@ -78,7 +85,7 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 11 (Careers, News and Enqui
 | Past presidents | 45 | Imported, with photos |
 | Historical milestones | 7 | Imported |
 | Executive committee | 18 terms | Imported; five groups per term |
-| Jobs | 0 | None on the live site; entered by staff |
+| Jobs | 0 | None on the live site; entered by staff, or made from a submitted job |
 
 ### Editable sections by page
 
@@ -90,17 +97,17 @@ Audited 16 Dec 2026. Updated 17 Dec 2026 after Phase 11 (Careers, News and Enqui
 | Gallery | grid heading, text and empty message; albums (banner and detail-page labels stay in code) |
 | Careers | intro, job board copy, listings, SEO. The banner stays in code |
 | Press / Headline | list copy, articles / issues, SEO. Banners stay in code; year filters follow the records |
-| Contact | banner, form labels, office details (still in code) |
+| Contact | office details (from the settings' contact details). Banner and form labels stay in code |
 | Membership | banner (copy and artwork), intro, benefits (copy and icons), fees with eligibility, SEO |
-| Legal ×3 | banner, title, sections, effective date |
+| Legal ×3 (done) | policy box title; each policy's title, effective date and parts. Banners stay in code |
 | PGDA (done) | hero, stats, about, industry, batch, execution, curriculum, faculty, audience, admissions. Navigation follows the sections |
-| Global | header, footer, contact details, social links (footer is hardcoded in `lib/constants/nav.ts`) |
+| Global (done) | identity, header and menu, footer, contact details, social links, default SEO |
 
 Keep artwork geometry, animation settings and decorative assets in code. Editors should change copy, links, photos and records only.
 
 ## 2. Required database tables
 
-**Existing, keep:** `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_sessions`, `login_attempts`, `media_assets`, `audit_logs`, `content_sections`, `content_revisions`, `content_media`, `enquiries` (`source` pgda or contact).
+**Existing, keep:** `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_sessions`, `login_attempts`, `media_assets`, `audit_logs`, `content_sections`, `content_revisions`, `content_media`, `enquiries` (`source` pgda, contact or job; `job_key` names the listing made from a submitted job, `job_rejected_at` its rejection), `password_links`. Latest migration: `e8b2d4f7a1c3`.
 
 `content_sections` holds one row per page section, and one per record of a collection (key `collection~id`), with pointers to its draft and published revision. Revisions never change. `content_media` links the files that the draft or published content uses. Pages and sections themselves are defined in code, so there is no `pages` table.
 
@@ -113,8 +120,7 @@ Section JSON should match the shapes in `src/types/*`. Site-wide content (header
 All under `/api/v1`. Paths marked † are already called by the frontend.
 
 **Auth**
-- Done: `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`
-- Pending: `POST /auth/change-password`
+- Done: `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `POST /auth/change-password` (ends the other sessions), `POST /auth/set-password` (one-time link)
 
 **Public (published content only)**
 - `GET /media/{public_id}/{web|thumb}` (done): public assets only, never an image's original
@@ -123,7 +129,7 @@ All under `/api/v1`. Paths marked † are already called by the frontend.
 - Gallery albums (done) are part of `GET /content/gallery`; each picture has `url` and `thumb`
 - Job listings, press articles and newsletter issues (done) are part of `GET /content/careers`, `/content/press` and `/content/headline`
 - `POST /enquiries/pgda` and `POST /enquiries/contact` (done): 201, or 422 or 429
-- `POST /careers/jobs` † (multipart): not built; the form that calls it is hidden
+- `POST /enquiries/job` (done, multipart with a PNG, JPEG or WebP logo up to 5 MB): 201, or 422 or 429
 
 **Admin (`/admin/...`, permission-checked)**
 - Content (done), under `/content/pages`: list; `/{slug}`, `/{slug}/preview`, `POST /{slug}/publish`, `POST /{slug}/refresh`; `GET` and `PUT /{slug}/sections/{key}`, then `/publish`, `/unpublish`, `/revisions`, `/revisions/{n}`, `/revisions/{n}/restore`
@@ -131,11 +137,12 @@ All under `/api/v1`. Paths marked † are already called by the frontend.
 - Events (done) use the collection endpoints. The list gives `orderable: false`, `filters` and each record's `facts` (`when`, `pillar`, `date`); reordering answers 409
 - Gallery (done) uses the collection endpoints; album photos are a field of the record
 - Workflow for each record type: `POST .../publish`, `/unpublish`
-- Media (done): `GET` and `POST /media`, `GET /media/limits`, `GET`, `PATCH` and `DELETE /media/{id}`, `PUT /media/{id}/visibility`, `GET /media/{id}/files/{original|web|thumb}`
-- Enquiries (done): `GET /enquiries` (`search`, `status`, `source`), `PATCH` and `DELETE /enquiries/{id}`
-- Users: list, create, update, deactivate, reset password, assign roles
+- Media (done): `GET` and `POST /media`, `GET /media/limits`, `GET`, `PATCH` and `DELETE /media/{id}`, `PUT /media/{id}/visibility`, `GET /media/{id}/files/{original|web|thumb|share}`
+- Enquiries (done): `GET /enquiries` (`search`, `status`, `source`), `PATCH` and `DELETE /enquiries/{id}`, `POST /enquiries/{id}/job` (make the draft) and `POST /enquiries/{id}/job/reject`
+- Users (done): `GET` and `POST /users`, `PATCH /users/{id}` (name, email, role, active), `POST /users/{id}/password-link`, `POST /users/{id}/end-sessions`
 - `GET /dashboard/summary` (done): sections the role may not see are null
-- `GET /roles` (done), `GET /audit-logs`
+- `GET /roles`, `GET /permissions` (done)
+- `GET /audit-logs` (`search`, `module`, `action`, `administrator`, `days`, `page`) and `GET /audit-logs/filters` (done). There is no endpoint that writes
 
 **Frontend route handler**
 - `POST /api/revalidate` (done): protected by `REVALIDATE_SECRET` and called by the backend on publish and unpublish. It loads the new version first, and keeps the old one if that fails
@@ -165,10 +172,11 @@ Contact enquiries (done): public POST is independent; admin inbox needs auth
 4. ~~Media library~~ Done.
 5. ~~Publishing core~~ Done, with website refresh.
 6. ~~Events, Gallery~~ done.
-7. **Page sections and settings:** ~~Home, About, PGDA, Membership~~ done; header and footer next; then the remaining pages.
+7. ~~Page sections and settings~~ done: Home, About, PGDA, Membership, site settings and policies.
 8. ~~Press, newsletters, careers, presidents, committee~~ done.
-9. ~~Contact and PGDA enquiries~~ done. Public job submissions are out of this release.
-10. **Hardening:** permission tests, rate limits, backups, production build, responsive regression check.
+9. ~~Contact and PGDA enquiries~~ done. Public job submissions are done too.
+10. ~~Users and roles, audit log, submitted jobs, dashboard~~ done.
+11. **Hardening:** security headers, backups, production environment, launch check.
 
 **Cut line for 28 Dec:** Steps 1–7 and the contact form are the core. If time runs short, defer newsletters and job moderation. Their pages keep working from local data.
 
@@ -176,7 +184,9 @@ Contact enquiries (done): public POST is independent; admin inbox needs auth
 - Mount every admin endpoint on `app/modules/admin/router.py`. It requires `admin.access`; add `Depends(require_permission(...))` for the specific permission. A test walks all admin routes and fails if one is open.
 - Call `requireAdmin()` in every admin page, not only the layout.
 - `src/lib/admin/modules.ts` drives the sidebar, breadcrumbs and dashboard. When a section's page exists, add its route and set `available: true` there. Until then it shows as Soon and is never a link.
-- Build sections from `src/components/admin/ui/`. See every component at `/admin/ui-reference` (development only).
+- Build sections from `src/components/admin/ui/`. See every component at `/admin/ui-reference` (development only). Text boxes grow with their text; on phones `FilterBar` folds its dropdowns behind a Filters button; a `DataTable` column can take a `width` so tables on one screen line up.
+- No inline `<script>` in a layout: React warns whenever it renders one in the browser. `globals.css` uses `@media (scripting: enabled)` to hide animated elements before their animation starts.
+- `next.config.ts` sets `instantInsights.validationLevel: 'manual-warning'`: Next.js checks a page for instant navigation in development only when it exports `instant = true`. CMS content is cached for 30 seconds and the admin checks the login on every request, so the check would always fail.
 - Read admin endpoints in server components with `adminGet()`. It returns failures as values, so one panel can fail alone.
 - Only floating elements (menus, dialogs, notifications) use the hard shadow. Italic capitals are for page titles only.
 - Media: store `media_assets.id` with a plain foreign key and `info={"media_label": "Event poster"}`. That alone blocks deleting or hiding an asset in use. For ids inside JSON, use `@register_usage_finder` (`app/modules/media/references.py`).
@@ -206,7 +216,7 @@ Contact enquiries (done): public POST is independent; admin inbox needs auth
 - `Text(input="date" | "time")` stores `YYYY-MM-DD` or 24-hour `HH:MM` and shows the browser's picker.
 - Event times are Chennai time (UTC+5:30, no daylight saving). An event without an end time lasts to the end of its last day. `timing()` in `content/events.py` and `src/lib/events/timing.ts` must agree.
 - An event page reads its event through its own cached function, not the whole calendar: a new event's page is drawn from the build's fallback, which still holds the calendar of build time.
-- The homepage tickets are cached under the events tag, so publishing an event refreshes the homepage too; they are worked out again at least every five minutes, so a finished event leaves within about five minutes.
+- The homepage tickets are cached under the events tag, so publishing an event refreshes the homepage too; they are worked out again at least every five minutes, so a finished event leaves within about five minutes. Past events never appear there.
 - `MediaList` stores files in order (an album's photographs); each is protected, checked and made public like a `Media` field, and `cover_field` lets the editor set the cover from the list. `RecordLink` stores another collection's record id; the website shows the link only while that record is published.
 - Published pictures carry `thumb` as well as `url`; use it for grids and strips.
 - The homepage collage shows 11 album covers: albums marked "Show on the homepage" first, then the newest others. It is cached under the gallery tag, so publishing an album refreshes the homepage too.
@@ -214,7 +224,19 @@ Contact enquiries (done): public POST is independent; admin inbox needs auth
 - `python -m scripts.check_content` validates every saved version of every section against the current fields and exits 1 if a draft or published one fails. Run it after tightening a limit. Such content is kept whole: the editor shows its problems, history and restore keep it, and a save is refused until it fits.
 - Changes to published content found by a script (`update_maddys_links`, `repair_import_text`) are shown first and applied only with `--apply`. `update_maddys_links` saves drafts for a publisher to review; `repair_import_text` repairs and republishes only sections nobody has touched since the import, and lists the rest.
 - Contact and PGDA enquiries share the per-person limit. Email alerts need `SMTP_HOST`, `SMTP_FROM` and `ENQUIRY_NOTIFY_EMAILS` (optionally `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_STARTTLS`); without them nothing is sent. Alerts never carry personal details, and spam never triggers one.
+- Menu, footer and button links must be a page of this website (`SITE_PAGES` in `content/settings.py`, or an event or album address), or an `https` address with a host. Login, member, admin, preview, MADDYS, programme and event registration addresses are refused. Add a new public page to `SITE_PAGES`. Publishing the settings refreshes every page.
+- An unpublished settings section is not drawn: without the header section the menu shows no links, without contact details the address blocks are left out. The club name falls back to the built-in one only for page titles and accessible names.
 - Membership benefits are exactly four: their bubble artwork and colours follow their place. Limits (title 22, text 124 characters) keep text inside the smallest bubble at 1024px. Fees are whole rupees; the website adds the GST total. Eligibility is optional and shown under the ticket only when filled.
+- A new admin endpoint must be added to the table in `tests/test_permissions.py`, with the roles that may use it. The test fails for any admin endpoint that is not listed.
+- `permission="settings.manage"` on `register_page()` limits changes to a page to the roles with that permission. Site Settings and the policies use it: **only Admin and Super Admin can change them; Publishers and Editors can view them.**
+- Nobody can give a role, or manage an account, with permissions they do not have themselves. Changing a role, deactivating, or setting a password ends that person's sessions.
+- New accounts and forgotten passwords use a link that the Super Admin copies and sends. It is shown once, works once, and is replaced by a newer one.
+- **Gallery period** (Site Settings → Gallery period): a switch, off by default, and a number of years, 2 by default. On, albums dated before that day leave `/gallery`, their own pages, the homepage collage and `GET /content/gallery`. Nothing is deleted or changed; the admin lists and previews every album, and all return when it is off. Publishing the setting refreshes the gallery at once. `Collection.public_rule` is the hook for such rules. A photograph's own file address still answers if somebody kept it.
+- Event and album pages set `ensureStatic = 'navigation'`. Do not remove it: otherwise the first visit after a publish or unpublish can show the build's old copy of the newest event or album. Do not use `usePathname()` in the shared header either: it makes these pages fail with a 500 after a publish.
+- `python -m scripts.launch_corrections` shows, and with `--apply` publishes, the launch corrections of imported content. Sections an administrator edited are listed and left alone.
+- A listing marked "Members only" is never sent to the website, and its logo stays private.
+- `content.service.on_publish()` runs a function inside the publishing transaction; `is_public` on a `Collection` keeps a published record away from the website.
+- New audit actions need words in `app/modules/audit/reader.py`. Anything it does not know is left out, not shown as raw data.
 
 ### Setup
 
@@ -231,6 +253,7 @@ python -m scripts.import_events --images ../adclub-madras-frontend/public/images
 python -m scripts.import_membership --images ../adclub-madras-frontend/public/images/membership  # never overwrites
 python -m scripts.import_news --images ../adclub-madras-frontend/public/pdfs   # careers, press, headline; never overwrites
 python -m scripts.import_gallery --images ../adclub-madras-frontend/public/images/gallery/albums  # never overwrites
+python -m scripts.import_settings --images ../adclub-madras-frontend/public/images  # settings and policies; never overwrites
 pytest                      # uses a separate local <DB_NAME>_test database
 
 # Frontend: copy .env.example to .env.local if the defaults do not fit
@@ -247,7 +270,8 @@ pytest                      # uses a separate local <DB_NAME>_test database
 | B1 | Super Admin exists in the development database only | Run `python -m scripts.create_super_admin` in production with an address the club controls |
 | B2 | Login and enquiry IP limits rely on `X-Forwarded-For`, which a client can fake if it reaches Next.js directly. The per-email and per-person limits still apply | In production, put a reverse proxy in front that overwrites the header; keep FastAPI private |
 | B3 | Production media folder is not set | Set `MEDIA_ROOT` to an absolute path on the persistent disk, outside the release folder, and back it up with the database |
-| B4 | The website does not show CMS content yet: `CMS_ENABLED` and `REVALIDATE_SECRET` are not set in development | Follow "Switch the website to the CMS" in section 5 |
+| B4 | Production has no CMS switch or secret yet (development has both) | Follow "Switch the website to the CMS" in section 5 with a **new** secret. Run the imports, then `launch_corrections --apply` |
+| B5 | **Client approval pending:** the two-year gallery rule is built and tested but switched off. All 50 albums are older than two years (the newest is of 27 Sep 2024), so switching it on now empties the gallery and the homepage collage | Ask the client when to enforce it, best after newer albums are published. Then Site Settings → Gallery period |
 
 Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API URLs, stale `.env.example`, `app/core/__init__.py` directory, UTF-16 `requirements.txt`.
 
@@ -257,15 +281,19 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 
 ### Content and launch issues
 
-- Two public routes are placeholders. `/events/register` is Module 2. `/maddys` redirects to `/events`. In the development database, `update_maddys_links --apply` saved two drafts (homepage MADDYS button → `/events`, events pillars programme link removed); **a publisher must review and publish them**. Run it in any other database that holds older content. AdTalks, SPARKS and Workshops have no designs; their CMS pages hold a title and text only.
+- Two decisions on job submissions are fixed in code: publishing is the approval (there is no separate review step), and a rejected or converted submission stays in Enquiries until staff delete it.
+- The audit log is protected by the application, not by the database. In production, give the database user only SELECT and INSERT on `audit_logs`.
+- Password links and alerts are not sent by email, because SMTP is not set. The Super Admin sends each link personally.
+- `/events/register` is Module 2. The corrections of MADDYS links, programme links and the Upcoming Events message are published in the development database. Run `launch_corrections` in any other database that holds older content. AdTalks, SPARKS and Workshops have no designs; their CMS pages hold a title and text only.
 - Enquiry email alerts are built but off: SMTP settings are not set in any environment, and no credentials were invented. Until they are, staff must check `/admin/enquiries`.
 - The PGDA copy in `src/data/pgdam.ts` (now imported) is a draft and needs the Club's approval.
 - The About heading reads "THE ACTUALLY MEETS" on screen; screen readers now hear the same words. Confirm the intended wording.
-- No event is upcoming, so the homepage shows its empty message until one is published.
+- No event is upcoming, so the homepage tickets show the four latest events until an upcoming one is published (owner's decision, 21 Dec 2026).
 - Event import notes (also printed by `import_events`): the Brand Quiz has no poster; 8 sports and lecture events had an end time before their start (afternoon times read as PM in the archive), so their end time was left out; `5th-ad-club-tennis-ball-cricket-tournament-2018-(2)` became `…-2018-2`. Check them in the CMS.
-- An unknown event address shows the not-found page with status 200, because the event is read inside a streamed section (as before this phase). Search engines are told not to index it.
-- LinkedIn and Instagram URLs are missing.
-- No `robots` or `sitemap`; the production domain is unconfirmed. Set `SITE_URL` in the frontend once it is, so that shared links carry the right image address.
+- LinkedIn and Instagram URLs are missing: enter them under Site Settings → Social links. Until then the footer icons are not links, as before.
+- Members Login is removed from the menu and footer until the Member Portal is built; the obsolete “Explore MADDYS” button now reads “Explore Events”.
+- `robots.txt` and `sitemap.xml` exist, but the production domain is unconfirmed. Set `SITE_URL` in the frontend before the production build, so that canonical addresses, the sitemap and shared links use it.
+- No default share image is set: upload one under Site Settings → SEO.
 
 ### Media and operations
 
@@ -280,17 +308,340 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 - [x] Permission check on every admin endpoint, with tests for denied access
 - [x] Uploads: type verified by content, size and dimension limits, generated filenames, SVG refused, metadata stripped from website copies, PDFs with scripts or attachments refused
 - [x] Rate limit and spam protection on the PGDA enquiry form
-- [x] Rate limit and spam protection on the contact form (the job form is hidden)
+- [x] Rate limit and spam protection on the contact form and the job form
 - [x] Allow only `http(s)`, `mailto`, `tel` and relative URLs in CMS links
 - [x] Store structured text, not raw HTML
+- [x] No role can raise its own or others' permissions; the last active Super Admin is protected
+- [x] Passwords: 12 to 128 characters; resets and changes end sessions
+- [x] Audit log cannot be changed or deleted through the application
 - [x] Production refuses `DEBUG=true` and insecure cookies; API docs are off
-- [ ] Security headers, database backups
+- [x] Security headers on pages and API answers (HSTS and CSP still to add at the proxy)
+- [ ] Database backups
 
 ### Decisions needed from the owner
 
-1. Placeholder pages: supply designs or remove their links for launch.
+1. AdTalks, SPARKS and Workshops: supply designs, or leave the pages hidden.
+   Also: when to enforce the two-year gallery rule (B5).
 2. Production domains for the site and API.
-3. Post a Job is hidden and its code kept. Decide whether it returns later as a submission for approval.
+3. ~~Post a Job~~ Decided: shown, with submissions checked by staff before anything is published.
 4. Who receives enquiry alerts, and which mail server sends them.
 
-Resolved: the media library accepts JPEG photographs as well as PNG and PDF. The existing gallery is imported into the development database.
+Resolved: the media library accepts PNG, JPEG, WebP and PDF. The existing gallery is imported into the development database.
+
+## 7. Earlier change: remaining Admin CMS functions (18 Dec 2026)
+
+**Results**
+
+| Check | Result |
+|---|---|
+| Backend tests | 457 passed, 0 failed |
+| Migration `e8b2d4f7a1c3` | Upgrade, downgrade and upgrade again on the test database; applied to the development database; `alembic check` finds no difference |
+| TypeScript, ESLint, production build | Passing; 0 errors, 6 earlier lint warnings. Built with the CMS on and off |
+| Browser test with the CMS on | New account, password link, login, refused pages, job draft, not public before publishing, public after, audit log, deactivation |
+| Admin screens, 320 to 2550px | Dashboard, Users & Roles, Audit Logs, Enquiries and the password page: no sideways scrolling, missing pictures or console errors |
+| Public website, 16 pages at 320, 768, 1440 and 2550px | Same as before this change; no console errors |
+| CMS on the website | Not active then; activated in section 8 |
+
+**Fixed on the way:** when two pictures were uploaded at the same moment in a new month, Windows could make the safety check of `media/storage.py` refuse a valid file. The check now understands that form of the path and is as strict as before.
+
+**Changed files, backend**
+- New: `alembic/versions/e8b2d4f7a1c3_add_job_workflow_and_password_links.py`, `app/modules/enquiries/jobs.py`, `app/modules/users/{schemas,service,router}.py`, `app/modules/audit/{schemas,reader,router}.py`, `tests/test_{users,audit,job_workflow}.py`
+- Changed in `app/modules/`: `roles/permissions.py`, `auth/{model,service}.py`, `content/{registry,router,service,careers,settings,legal}.py`, `audit/model.py`, `enquiries/{model,schemas,service,router}.py`, `admin/router.py`, `dashboard/{service,schemas}.py`, `media/storage.py`
+- Changed elsewhere: `app/core/security.py`, `app/db/model_registry.py`, `app/api/v1/router.py`, `scripts/create_super_admin.py`, `tests/test_{permissions,settings,dashboard,media}.py`
+
+**Changed files, frontend (`src/`)**
+- New: `app/admin/{users,audit-log}/page.tsx`, `app/(auth)/set-password/`, `components/admin/{users,audit}/`, `components/admin/dashboard/QuickActions.tsx`, `components/admin/enquiries/JobDecision.tsx`, `components/admin/shell/ChangePasswordDialog.tsx`, `components/admin/ui/usePagedList.ts`, `lib/api/{users,audit}.ts`, `lib/validators/password.ts`
+- Changed: `app/admin/dashboard/page.tsx`, `app/admin/enquiries/page.tsx`, `app/admin/pages/[page]/`, `components/admin/dashboard/{DashboardSummary,ModuleDirectory}.tsx`, `components/admin/enquiries/{EnquiryInbox,EnquiryDetails,status}.tsx`, `components/admin/shell/ProfileMenu.tsx`, `lib/admin/modules.ts`, `lib/auth/permissions.ts`, `lib/api/{auth,enquiries}.ts`, `types/admin.ts`
+
+## 8. Earlier change: CMS activation and verification (18 Dec 2026)
+
+**Activation in development:** `CMS_ENABLED=true` and `BACKEND_API_URL` in the frontend's `.env.local`; the same random `REVALIDATE_SECRET` in both projects. Both files are ignored by Git. API, database `adclub_madras_db` (migration `e8b2d4f7a1c3`) and media folder `uploads` (2,063 files, 1.2 GB) answer. The CMS stays on.
+
+**Page by page.** Each section, and one record of each list, went through the whole cycle on a copy of the development database and media folder: edit, save draft (not public), preview, publish, website updated on the next visit, unpublish, file replaced, first version restored. The real content was not touched by these tests.
+
+| Page | Sections and records tested | Result |
+|---|---|---|
+| Home | 10 | Pass |
+| About Us | 7, with a milestone, a president and a committee | Pass |
+| PGDA (Programmes) | 11, with a highlight, a module and a mentor | Pass |
+| Events and event pages | 4, with 3 events | Pass after two fixes |
+| Gallery and album pages | 2, with 3 albums | Pass after two fixes |
+| Membership | 5 | Pass |
+| Careers | 3, with a public and a members-only listing | Pass; the members-only one appears nowhere on the website |
+| Press, Headline | 2 and 2, with an article and an issue | Pass |
+| Header, footer, contact details, social links, default SEO | 6 settings sections | Pass |
+| Privacy, Terms, Refund | 5 | Pass after one fix |
+| Gallery period | off; on with 2 years; on with 4 years; off again | 50, 0, 6 and 50 albums public; the admin lists 50 throughout |
+| Upcoming Events | a future, a running, a draft and a past event | Only the first two appear |
+
+**Defects found and corrected**
+
+| Defect | Correction |
+|---|---|
+| After any publish, event and album pages answered 500 in a production build | The header reads the address when the menu opens (`Header.tsx`) |
+| The first visit after a publish or unpublish could show the old version of the newest event or album | `ensureStatic = 'navigation'` on both pages. Unknown addresses now also answer 404 instead of 200 |
+| Past events filled the Upcoming Events tickets | Removed; “New events coming soon”, centred where the tickets were |
+| “Search and sharing” of the policies had no effect | Description, share image and hiding from search now apply; each policy keeps its title |
+| Empty placeholder pages, and links to MADDYS, AdTalks and Sparks pages | Pages removed or hidden, links removed |
+| The two-year gallery rule did not exist | Built, switched off, waiting for the client (B5) |
+
+**Checks**
+
+| Check | Result |
+|---|---|
+| Backend tests | 465 passed, 0 failed; five parallel parts, exit code 0 each |
+| `alembic current`, `alembic check` | At head; no difference; exit code 0. No new migration was needed |
+| TypeScript | Exit code 0 |
+| ESLint | Exit code 0; 0 errors, 5 warnings |
+| Production build with the CMS on | Exit code 0 |
+| 16 public pages at 320, 375, 768, 1024, 1440, 1920 and 2550px | No sideways scrolling, missing pictures or console errors |
+| 20 admin pages at 320, 768, 1440 and 2550px | No sideways scrolling or missing pictures. Two pages logged a console message once; it did not come back when they were checked again |
+| Links | All 32 linked pages and all 153 event and album pages answer 200. No link to login, member, MADDYS or programme pages. External links were not opened |
+| Rules | Members-only jobs and submitted jobs stay private until a publisher acts (also covered by 8 workflow tests) |
+
+**Changed files, backend:** `app/modules/content/{gallery,settings,registry,service}.py`, `scripts/launch_corrections.py` (new), `scripts/homepage_content.py`, `scripts/{events,settings}_content.json`, `tests/test_{gallery,settings}.py`, `tests/test_launch_corrections.py` (new)
+
+**Changed files, frontend:** `next.config.ts`; in `src/`: `app/(public)/events/[slug]/page.tsx`, `app/(public)/gallery/[slug]/page.tsx`, `app/(public)/programmes/{adtalks,sparks,workshops}/page.tsx`, `app/api/revalidate/route.ts`, `components/layout/Header.tsx`, `components/sections/home/UpcomingEvents.tsx`, `components/sections/legal/PolicyPage.tsx`, `lib/cms/legal.ts`, `services/events.service.ts`, `data/{events,homepage}.ts`. Deleted: `app/(public)/programmes/page.tsx`, `app/(public)/events/register/page.tsx`, `components/layout/PagePlaceholder.tsx`
+
+A copy of the development database from before the activation is kept as `adclub_backup_20261218` on the same server. Drop it once it is no longer needed.
+
+## 9. Earlier change: admin screen refinement (21 Dec 2026)
+
+The admin screens already followed one system: Barlow type, the yellow, green, ivory and ink tokens, 2px ink borders, one button set, one status tag set, and loading, empty and error states built from `components/admin/ui/`. This pass measured that system on every screen and fixed what was found. Nothing in the backend, the API, permissions, login or caching changed. The public website looks and moves as before.
+
+**Found and fixed**
+
+| Found | Fix |
+|---|---|
+| Text boxes cut off their last lines, e.g. the fourth line of the homepage hero heading | They grow with their text, from their usual height up to most of the screen (`ui/Field.tsx`) |
+| The editor bar said only "Saved" or "Not saved" next to the status | One plain sentence: unsaved changes, the version the website shows, nothing saved yet, or a saved draft and who publishes it (`content/status.tsx`, `SectionEditor.tsx`) |
+| History opened with an empty right half | It opens on the newest version and says when that is the latest saved one (`RevisionHistory.tsx`) |
+| On phones, four dropdowns came before the first entry of Audit Logs, Enquiries, Media, Users and every list | A Filters button folds them away and shows how many are set; from 640px they stay in one row (`ui/FilterBar.tsx`) |
+| The two tables of Site Settings had their columns in different places | Fixed widths for Status and Last changed (`ui/DataTable.tsx`, `app/admin/settings/page.tsx`) |
+| "Encountered a script tag while rendering React component" in the console of "page not found" pages | The inline script in the root layout is gone; CSS asks the browser whether scripts run (`app/layout.tsx`, `app/globals.css`) |
+| "Route … uncached data / URL data outside of `<Suspense>`" in the `npm run dev` terminal | Development check made opt-in (`next.config.ts`); see the rules in section 5 |
+
+**Checks**
+
+| Check | Result |
+|---|---|
+| 15 admin screens at 320, 768, 1440 and 2550px, and 6 of them at 375, 639, 640, 1024 and 1920px | No sideways scrolling, missing pictures or console messages |
+| axe-core, WCAG 2.1 A and AA and best practice, at 320 and 1440px | No violations on any of the 15 screens, before or after |
+| Keyboard | 45 tab stops on the dashboard, from "Skip to content" on; every one shows the focus ring. Menu drawer, profile menu and History close with Escape |
+| Public animations | Animated elements are hidden at first paint and all visible after scrolling, on 5 pages |
+| Backend tests | 465 passed, five parallel parts, exit code 0 each |
+| TypeScript, ESLint, production build with the CMS on | Exit code 0; ESLint 0 errors, 5 warnings as before |
+
+Screenshots before and after are in `screenshots/admin-ui-2026-12-21/` in the workspace folder (outside both repositories). They were taken against a copy of the development database, deleted afterwards.
+
+Not changed here: the public pages `/` and `/membership` logged "GSAP target not found" when motion was allowed. Fixed in section 10.
+
+**Changed files, frontend:** `next.config.ts`; in `src/`: `app/layout.tsx`, `app/globals.css`, `app/admin/settings/page.tsx`, `components/admin/ui/{Field,FilterBar,DataTable}.tsx`, `components/admin/content/{SectionEditor,RevisionHistory,status}.tsx`. Backend: none.
+
+## 10. Earlier change: security, performance and SEO audit (21 Dec 2026)
+
+Audited with the CMS on. Only confirmed defects were fixed; nothing was rebuilt and the public designs and animations are unchanged. Nothing was committed or deployed.
+
+### Security findings
+
+| Severity | Finding | Status |
+|---|---|---|
+| Medium | Login and enquiry IP limits trust `X-Forwarded-For`. Next.js passes the visitor's header through and FastAPI trusts it from the same host: a test login was recorded under made-up addresses. Without the header, every visitor shares one address, so the IP limits act as one site-wide limit. The per-email and per-person limits still hold | Open: blocker B2. A reverse proxy must overwrite the header |
+| Low | No security headers on pages or API answers, and `X-Powered-By: Next.js` was sent | **Fixed.** Pages: `X-Frame-Options DENY`, `X-Content-Type-Options nosniff`, `Referrer-Policy strict-origin-when-cross-origin`, `Permissions-Policy`, no `X-Powered-By`. API: the first three, from FastAPI, because Next.js does not add its headers to proxied answers. New test `tests/test_security_headers.py` |
+| Low | No Content-Security-Policy or HSTS | Open. HSTS belongs on the HTTPS proxy. A CSP needs testing against the inline Next.js scripts and the animations first |
+| Info | Archived gallery photos keep their public file addresses (random IDs, cached 5 minutes). Hiding an album from the gallery is not access control | By design. To block a file, make it private in the Media Library; private files answer 404 to the public |
+| Info | The development database holds no private media, so private-file access was checked by the test suite only | — |
+
+Checked and in order: HttpOnly, SameSite=Lax session cookie, Secure outside development (production refuses insecure cookies and `DEBUG=true`); a cross-site POST is refused (403) and a foreign CORS preflight gets no permission; admin endpoints answer 401 without a valid session, also with a forged cookie; role checks, privilege escalation, last Super Admin, password links, session revocation, drafts and members-only jobs are covered by tests; uploads are checked by content (signature, image decoding, PDF scripts); queries go through the ORM with escaped search terms; CMS links allow only https, mailto, tel and relative addresses; no raw HTML is rendered; logs hold user IDs and addresses, no passwords or tokens; Git holds only `.env.example` files with empty secrets.
+
+### SEO
+
+| Found | Fix |
+|---|---|
+| `robots.txt` and `sitemap.xml` answered 404 | Added (`app/robots.ts`, `app/sitemap.ts`). Robots blocks admin, preview, member, login, set-password and API addresses. The sitemap lists the public pages, every event and every gallery album that is not archived: 166 addresses in a test with `SITE_URL` set |
+| A first version of robots blocked `/membership` (rules match by prefix, so `/member` covered it) | Fixed before release: `/member$` and `/member/` |
+| No canonical addresses | Added to every public page once `SITE_URL` is set |
+| Sharing title was the club's name on Contact, the policies and albums without a cover, and the three policies shared one description | Each page has its own sharing title and description (`lib/seo/site.ts`, `PolicyPage.tsx`) |
+| Login and member pages could be indexed | `noindex` added; admin and preview already had it |
+
+Verified: unique titles and descriptions on 13 pages and 6 event and album pages; unknown pages, events, albums and unpublished programmes answer 404; admin pages redirect to login; 31 internal links answer 200 and none points to login, member or admin pages; Lighthouse finds no images without alt text. **No page has a sharing image**, because Site Settings → default share image is empty: upload one.
+
+### Performance
+
+Measured first. Database queries use indexes on every filtered column and lists stop at 100 rows a page. CMS pages are cached and refreshed on publishing. Fixed:
+
+- Page banners loaded the desktop image on phones as well as the phone image, which was not resized (`PageBanner.tsx`: one `<picture>`, each screen loads one resized image).
+- The About photographs used the 571 KB originals inside the SVG frame; they now use resized copies (`OrganicPhoto.tsx`).
+- The paper texture is requested earlier (public and PGDA layouts).
+- "GSAP target not found" warnings: they came from optional parts that a section does not have, and one leftover selector on the homepage. The leftover was removed and the warning switched off (`animations/gsap.ts`, `useHeroAnimation.ts`). No animation changed.
+
+Left as they are: PNG artwork and JPEG photographs keep their format and quality; the GSAP and app scripts are most of the phone blocking time and are needed for the animations; the stretched decorative strips on Events and PGDA cause a best-practice warning by design. Reduced-motion users see no entrance animations, as before.
+
+**Lighthouse 12.8.2**, production build, CMS on, one run each (results vary by a few points from run to run). Performance / Accessibility / Best practices / SEO, then LCP, CLS, TBT:
+
+| Page | Before | After |
+|---|---|---|
+| Home, desktop | 69/100/100/100, 2.25s, 0, 436ms | 64/100/100/100, 2.31s, 0, 538ms |
+| Home, mobile | 45/100/100/100, 7.53s, 0, 1797ms | 44/100/100/100, 6.98s, 0, 2548ms |
+| About, desktop | 86/97/100/100, 1.86s, 0, 181ms | 87/97/100/100, 1.51s, 0, 202ms |
+| About, mobile | 42/97/100/100, 9.91s, 0, 2237ms | 48/97/100/100, 7.25s, 0, 1193ms |
+| PGDA, desktop | 92/91/96/100, 1.36s, 0, 162ms | 88/96/96/100, 1.06s, 0, 245ms |
+| PGDA, mobile | 50/91/96/100, 6.61s, 0, 1432ms | 51/96/96/100, 6.46s, 0, 1310ms |
+| Events, desktop | 95/100/96/100, 1.45s, 0.001, 42ms | 93/100/96/100, 1.45s, 0.001, 119ms |
+| Events, mobile | 54/100/96/100, 8.59s, 0, 809ms | 55/100/96/100, 7.07s, 0, 748ms |
+| Gallery, desktop | 94/96/100/100, 1.52s, 0, 51ms | 94/96/100/100, 1.53s, 0, 64ms |
+| Gallery, mobile | 50/96/100/100, 9.04s, 0, 1047ms | 56/96/100/100, 7.43s, 0, 680ms |
+| Membership, desktop | 95/100/100/100, 1.36s, 0, 83ms | 93/100/100/100, 1.53s, 0, 108ms |
+| Membership, mobile | 53/100/100/100, 8.49s, 0, 848ms | 51/100/100/100, 4.74s, 0, 1010ms |
+| Careers, desktop | 96/100/100/100, 1.35s, 0, 19ms | 95/100/100/100, 1.45s, 0, 58ms |
+| Careers, mobile | 59/100/100/100, 8.39s, 0, 558ms | 53/100/100/100, 6.74s, 0, 935ms |
+| Contact, desktop | 96/90/100/100, 1.35s, 0, 13ms | 95/100/100/100, 1.48s, 0, 37ms |
+| Contact, mobile | 63/90/100/100, 8.45s, 0, 422ms | 64/100/100/100, 6.79s, 0, 411ms |
+
+Phone LCP improved on every page (by 0.15 to 3.75 seconds). The homepage now shows four event tickets where it showed one line before (see below), which adds to its blocking time. Accessibility rose on Contact (description list structure, larger email link targets) and PGDA (faculty carousel roles).
+
+Remaining warnings, not fixed because they need the client's approval of colours:
+
+| Text | On | Contrast | Where |
+|---|---|---|---|
+| green `#168961` | ivory `#fffae5` | 4.19 | About, committee roles |
+| ivory `#fffae5` | green `#168961` | 4.19 | PGDA, 2 elements |
+| yellow `#fec902` | green `#30815f` | 3.06 | Gallery cards |
+| `#eaeed8` | green `#30815f` | 3.99 | Gallery cards |
+
+### Homepage Upcoming Events
+
+Every event is in the past, so the homepage showed "New events coming soon". It then showed the four latest events instead. **Reverted in section 11:** past events never appear under Upcoming Events.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Backend tests | 466 passed: 465 in five parallel parts plus the new header test, exit code 0 each |
+| Alembic | `current` at head `e8b2d4f7a1c3`; `check`: no new upgrade operations, exit code 0 |
+| TypeScript | Exit code 0 |
+| ESLint | Exit code 0; 0 errors, 5 warnings as before |
+| Production build with the CMS on | Exit code 0. The first attempt stopped on a timed-out request to the development API during prerendering; the repeat passed unchanged |
+| Publishing and permissions | Covered by the test suite above |
+| Public animations | Hidden at first paint and all visible after scrolling on 5 pages; no GSAP warnings at 375 and 1440px |
+| Responsive layouts | 11 public pages at 320, 375, 768, 1024, 1440 and 2550px: no sideways scrolling, no console errors |
+
+**Changed files, frontend:** `next.config.ts`; in `src/`: `app/robots.ts` (new), `app/sitemap.ts` (new), `app/(auth)/login/layout.tsx` (new), `app/member/layout.tsx`, `app/(public)/layout.tsx`, `app/(pgda)/layout.tsx`, the `page.tsx` of every public page, `lib/seo/site.ts` (new), `lib/events/timing.ts`, `services/events.service.ts`, `components/animations/gsap.ts`, `components/sections/{PageBanner,home/useHeroAnimation,about/OrganicPhoto,contact/ContactSection,pgdam/FacultyCarousel,legal/PolicyPage}`. **Backend:** `app/main.py`, `app/core/security_headers.py` (new), `tests/test_security_headers.py` (new).
+
+### Remaining production blockers
+
+B1 to B5 in section 6 still apply, B2 most of all for security. Also before launch: set `SITE_URL` before the frontend build (canonical addresses, sitemap and robots use it), upload a default share image, and turn on HTTPS with HSTS at the proxy.
+
+## 11. Earlier change: WebP media and final corrections (21 Dec 2026)
+
+Nothing was committed or deployed. The CMS stays on. Existing media files were not converted or changed.
+
+### WebP in the media library
+
+The library now accepts PNG, JPEG, WebP and PDF, with the same size and dimension limits as before.
+
+- **Checks:** the file name, the type the browser sent and the content must agree. A WebP must start with `RIFF…WEBP` and decode in Pillow. Damaged, empty, oversized and animated WebP files are refused with a reason. A PNG, JPEG or audio file named `.webp` is refused, and so is a WebP named `.png` or `.jpg`.
+- **Stored copies:** the original is kept as sent. The website copy (up to 2,560 pixels) and the thumbnail (480 pixels) are WebP: lossless when the upload is lossless, so artwork stays exact, otherwise at quality 90. Transparency is kept. Metadata is stripped as for PNG and JPEG.
+- **Link previews:** each WebP also gets a JPEG of its website copy, the same size, with transparent areas on white. It is served at `/media/{id}/share`. For a PNG or JPEG, that address serves the website copy itself, so no new file is made. Documents have none. Shared pages point at this copy (`lib/seo/site.ts`), so `og:image` is always a JPEG or PNG.
+- **Unchanged:** duplicate detection, the audit log, permissions, private files (404 to the public for every copy, including `share`), protection of files in use, and deletion of every copy.
+- **Admin:** upload instructions read "PNG, JPEG or WebP up to 20 MB, PDF up to 20 MB". The uploader, the picker and every CMS image field accept WebP, and the library labels it "WebP". Company logos on the Post a Job form may be WebP; the form looks the same.
+- **No migration:** WebP uses the existing columns.
+
+### Upcoming Events
+
+First reverted to show no past events, as the task asked. The owner then asked for the ticket design back, so the section again shows events on now or ahead and, when there are none, the four latest published events. "New events coming soon" shows only when no event is published. Design and animations unchanged; checked on the development server at 1440 and 375px (4 tickets, no sideways scrolling, all animated parts visible).
+
+### Default share image
+
+The field is Site Settings → Search and sharing → Sharing image. It accepts PNG, JPEG and WebP. No artwork was uploaded: it is still empty and needs the club's image. Checked on a copy of the database with a WebP test pattern and `SITE_URL=https://club.example`: every page carried `og:image` and `twitter:image` as `https://club.example/api/v1/media/{id}/share`, with width 1200 and height 630, and that address answered `image/jpeg`. The test change was then reverted.
+
+### Design rules
+
+`DESIGN_RULES.md` now says: PNG for logos and transparent artwork, JPEG for photographs, WebP for optimised website images, PDF for documents and newsletters, with high quality at reduced file size.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Backend tests | **487 passed** in five parallel parts, exit code 0 each. 21 new: 19 in `tests/test_media_webp.py` (photograph, transparent lossless artwork, animated, 10 damaged or mismatched files, size and dimension limits, duplicates, private and public access, PNG, JPEG and PDF share behaviour, deletion), CMS publishing of a WebP share image (`test_content.py`), WebP company logo (`test_job_submissions.py`) |
+| Existing PNG, JPEG and PDF tests | Unchanged, all pass |
+| Alembic | `check`: no new upgrade operations, exit code 0 |
+| TypeScript | Exit code 0 |
+| ESLint | Exit code 0; 0 errors, 5 warnings as before |
+| Production build with the CMS on | Exit code 0 |
+| Admin, in the browser | Instructions list WebP; the WebP thumbnail shows as "WebP, 1200 × 630"; no console errors |
+| Public pages | Homepage shows the four latest events as tickets. Animations hidden at first paint and all visible after scrolling on 5 pages. Home, Careers, Events and Membership at 320 to 2550px: no sideways scrolling, no console errors |
+
+**Changed files, backend:** `app/modules/media/{files,service,storage,router}.py`, `app/modules/enquiries/router.py`, `tests/test_media_webp.py` (new), `tests/test_content.py`, `tests/test_job_submissions.py`. **Frontend:** `DESIGN_RULES.md`; in `src/`: `lib/admin/media.ts`, `lib/seo/site.ts`, `lib/validators/careers.ts`, `components/sections/careers/CareersBoard.tsx`, `services/events.service.ts`, `lib/events/timing.ts`.
+
+### Remaining production blockers
+
+As in section 10: B1 to B5 (B2, the reverse proxy, most of all for security), `SITE_URL` before the production build, a default share image from the club, and HTTPS with HSTS at the proxy.
+
+## 12. Latest change: final automated regression (21 Dec 2026)
+
+A Playwright browser suite now runs the whole of Module 1 against an isolated copy, with the CMS on. Nothing was committed or deployed. The development database and media were only read. The developer's servers on ports 3000 and 8000 were left alone.
+
+**Reports:**
+- `qa-reports/FINAL-REGRESSION-REPORT.md`: counts, coverage, defects, and the history of each run.
+- `qa-reports/PRODUCTION-READINESS.md`: blockers, client approvals and the acceptance checklist.
+- The evidence, in `qa-reports/`: JUnit XML, Playwright HTML reports, logs, exit codes and durations.
+
+### Test setup
+
+- **Playwright** 1.66.1 (`@playwright/test`, a devDependency), in six projects: desktop Chromium, Firefox and WebKit, Android (Pixel 7), iPhone 14 and iPad Pro 11. Responsive widths from 320 to 2,550 pixels run in desktop Chromium.
+- **Test data.** `scripts/e2e_environment.py` (backend) copies the development database into `<DB_NAME>_e2e` and links the media into a separate folder. It then adds one test account for each of the four roles, with the password from `E2E_PASSWORD` only.
+- **One command.** `npm run test:e2e` (frontend, `e2e/run.mjs`) does the whole run:
+  1. makes a fresh copy;
+  2. starts the API on :8010;
+  3. builds the site with `CMS_ENABLED=true` from an empty cache;
+  4. starts it on :3010;
+  5. runs the read-only public suite, then the admin suite;
+  6. stops both servers.
+
+  How to run it: `e2e/README.md`.
+
+### Results
+
+| Check | Exit code | Result |
+|---|---|---|
+| Backend tests | 0 (each of 5 parts) | 487 passed |
+| Alembic | 0 | At head `e8b2d4f7a1c3`; no drift |
+| TypeScript | 0 | No errors |
+| ESLint | 0 | 0 errors, 5 warnings as before |
+| Production build, CMS on | 0 | 192 pages |
+| Playwright, public | 0 | 171 passed, 0 failed, 93 skipped by design |
+| Playwright, admin | 0 | 53 passed, 0 failed |
+
+### Defects fixed
+
+Both changes are attributes only; the design is unchanged.
+
+- **Page banner.** It loaded lazily despite high priority, an error from the audit in section 10. `PageBanner.tsx` now loads it eagerly.
+- **Contact map.** The map did not allow full screen, so Safari logged a console error and the map's full-screen button failed. `ContactSection.tsx` now adds `allowFullScreen`.
+
+### Findings for production
+
+- **Clean build cache.** Build from an empty `.next/cache` against the production API. A stale cache made event pages answer 404.
+- **Keep-alive.** Run uvicorn with `--timeout-keep-alive` longer than the proxy's. Otherwise the `/api` proxy occasionally fails with `ECONNRESET`.
+- **Upcoming Events.** The brief asked that past events never show. The owner's decision of 21 Dec stands: when nothing is upcoming, the four latest show. The suite proves that past events never appear beside upcoming ones.
+- **Not testable in the browser.** Expired sessions and the last-Super-Admin rule cannot be reached through the screens. The backend tests cover them.
+
+### Remaining production blockers
+
+- B1 to B5 as in section 6.
+- `SITE_URL` before the build.
+- HTTPS, HSTS and CSP at the proxy.
+- The keep-alive and clean-cache settings above.
+- A limited database user, and backups.
+- Client approvals: Upcoming Events, gallery period, share image, social URLs, Maddy's 2025 PDF, colour contrast, SMTP, PGDA copy and the About heading.
+
+**Changed files, frontend:**
+- `package.json`, `package-lock.json`.
+- `playwright.config.ts`.
+- `.gitignore`.
+- `e2e/` (new).
+- `src/components/sections/PageBanner.tsx`.
+- `src/components/sections/contact/ContactSection.tsx`.
+
+**Backend:** `scripts/e2e_environment.py` (new).

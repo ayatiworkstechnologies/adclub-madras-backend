@@ -1,6 +1,7 @@
 import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 from alembic import command
@@ -298,6 +299,20 @@ def test_same_file_uploaded_at_the_same_moment(client, as_role, db, media_root):
         codes = list(pool.map(lambda _: client.post(MEDIA, files=[("files", ("a.png", data, "image/png"))]).status_code, range(4)))
     assert sorted(codes) == [201, 422, 422, 422]
     assert len(stored(media_root)) == 3
+
+
+def test_storage_path_check(tmp_path, monkeypatch):
+    storage = LocalDiskStorage(tmp_path)
+    key = f"2026/12/{'a' * 32}.png"
+    real = Path.resolve
+    # Windows may answer like this while another thread creates the folder.
+    monkeypatch.setattr(Path, "resolve", lambda self, strict=False: Path("\\\\?\\" + str(real(self))))
+    storage.save(key, b"x")
+    assert (tmp_path / key).read_bytes() == b"x"
+    # A path that really leads elsewhere is still refused.
+    monkeypatch.setattr(Path, "resolve", lambda self, strict=False: tmp_path.parent / "elsewhere.png")
+    with pytest.raises(ValueError):
+        storage.save(key, b"x")
 
 
 def test_failed_save_cleans_up(send, client, as_role, db, media_root, monkeypatch):

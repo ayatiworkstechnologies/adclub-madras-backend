@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Callable
 from datetime import timedelta
 
 from sqlalchemy import func, or_, select, update
@@ -7,8 +8,10 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.modules.audit.service import record
 from app.modules.auth.service import AuthenticatedUser, utc_now
+from app.modules.enquiries import jobs
 from app.modules.enquiries.model import Enquiry, EnquirySource, EnquiryStatus
-from app.modules.enquiries.schemas import ContactEnquiry, EnquiryItem, EnquiryPage, EnquiryUpdate, PgdaEnquiry
+from app.modules.enquiries.schemas import ContactEnquiry, EnquiryItem, EnquiryPage, EnquiryUpdate, JobSubmission, PgdaEnquiry, SubmittedJob
+from app.modules.media import service as media
 from app.modules.users.model import User
 
 
@@ -26,17 +29,49 @@ class TooManyEnquiries(Exception):
 
 def submit_pgda(db: Session, enquiry: PgdaEnquiry, ip: str | None) -> Enquiry | None:
     details = enquiry.model_dump(include={"name", "mobile", "email", "profile"})
-    return _submit(db, EnquirySource.PGDA, {**details, "company": "", "message": ""}, enquiry, ip)
+    return _submit(db, EnquirySource.PGDA, {**details, "company": "", "message": ""}, enquiry.website, enquiry.seconds, ip)
 
 
 def submit_contact(db: Session, enquiry: ContactEnquiry, ip: str | None) -> Enquiry | None:
     details = enquiry.model_dump(include={"name", "company", "email", "message"})
-    return _submit(db, EnquirySource.CONTACT, {**details, "mobile": enquiry.phone, "profile": ""}, enquiry, ip)
+    return _submit(db, EnquirySource.CONTACT, {**details, "mobile": enquiry.phone, "profile": ""}, enquiry.website, enquiry.seconds, ip)
 
 
-def _submit(db: Session, source: EnquirySource, details: dict, enquiry, ip: str | None) -> Enquiry | None:
+# Files from the form belong to nobody; the library and the audit log show no name.
+VISITOR = AuthenticatedUser(user=User(full_name=""), session_id=0, roles=frozenset(), permissions=frozenset())
+
+
+def submit_job(db: Session, job: JobSubmission, logo: tuple[str | None, str | None, bytes], ip: str | None) -> Enquiry | None:
+    """Keeps a role sent by a company for staff to read. Nothing is published. `logo` is the file's
+    name, type and content; raises RejectedFile when it is not a picture the library takes."""
+
+    details = {
+        "name": job.company_name, "company": job.company_name, "email": job.email, "mobile": job.phoneNo,
+        "profile": job.job_title, "message": job.details(),
+    }
+
+    def store_logo() -> int:
+        name, declared_type, data = logo
+        try:
+            return media.upload(db, VISITOR, name, declared_type, data, is_public=False).id
+        except media.DuplicateFile as error:
+            return error.existing_id
+
+    return _submit(db, EnquirySource.JOB, details, job.fax, job.seconds, ip, store_logo)
+
+
+def _submit(
+    db: Session,
+    source: EnquirySource,
+    details: dict,
+    trap: str,
+    seconds: float,
+    ip: str | None,
+    store_logo: Callable[[], int] | None = None,
+) -> Enquiry | None:
     """Stores an enquiry and returns it, or None when it was a repeat. What looks like a robot's
-    is kept too, marked as spam, so that a person who was taken for one is not lost."""
+    is kept too, marked as spam and without its file, so that a person who was taken for one is
+    not lost. `store_logo` runs only once the limits are passed."""
 
     now = utc_now()
     _forget_addresses(db, now)
@@ -56,11 +91,12 @@ def _submit(db: Session, source: EnquirySource, details: dict, enquiry, ip: str 
         db.commit()
         raise TooManyEnquiries
 
-    robot = bool(enquiry.website.strip()) or enquiry.seconds < MIN_SECONDS
+    robot = bool(trap.strip()) or seconds < MIN_SECONDS
     row = Enquiry(
         source=source,
         status=EnquiryStatus.SPAM if robot else EnquiryStatus.NEW,
         note="",
+        logo_id=store_logo() if store_logo and not robot else None,
         ip_address=ip,
         created_at=now,
         **details,
@@ -80,9 +116,16 @@ def _forget_addresses(db: Session, now) -> None:
     )
 
 
-def _present(enquiry: Enquiry, handler: str | None) -> EnquiryItem:
-    columns = EnquiryItem.model_fields.keys() - {"handled_by"}
-    return EnquiryItem(**{name: getattr(enquiry, name) for name in columns}, handled_by=handler)
+def present(db: Session, enquiry: Enquiry) -> EnquiryItem:
+    handler = db.scalar(select(User.full_name).where(User.id == enquiry.handled_by))
+    return _present(enquiry, handler, jobs.states(db, [enquiry]))
+
+
+def _present(enquiry: Enquiry, handler: str | None, submitted: dict[int, SubmittedJob]) -> EnquiryItem:
+    columns = EnquiryItem.model_fields.keys() - {"handled_by", "job"}
+    return EnquiryItem(
+        **{name: getattr(enquiry, name) for name in columns}, handled_by=handler, job=submitted.get(enquiry.id)
+    )
 
 
 def list_enquiries(
@@ -115,9 +158,10 @@ def list_enquiries(
         .order_by(Enquiry.created_at.desc(), Enquiry.id.desc())
         .limit(page_size)
         .offset((page - 1) * page_size)
-    )
+    ).all()
+    submitted = jobs.states(db, [enquiry for enquiry, _ in rows])
     return EnquiryPage(
-        items=[_present(enquiry, handler) for enquiry, handler in rows],
+        items=[_present(enquiry, handler, submitted) for enquiry, handler in rows],
         total=count(*conditions),
         page=page,
         page_size=page_size,
@@ -138,7 +182,7 @@ def update_enquiry(db: Session, identity: AuthenticatedUser, enquiry: Enquiry, c
         enquiry.handled_by = identity.user.id
         record(db, identity, "enquiry.updated", "enquiry", enquiry.id, logged)
         db.commit()
-    return _present(enquiry, db.scalar(select(User.full_name).where(User.id == enquiry.handled_by)))
+    return present(db, enquiry)
 
 
 def delete_enquiry(db: Session, identity: AuthenticatedUser, enquiry: Enquiry) -> None:

@@ -10,6 +10,18 @@ from argon2.exceptions import (
 
 password_hasher = PasswordHasher()
 
+MIN_PASSWORD_LENGTH = 12
+MAX_PASSWORD_LENGTH = 128
+
+
+def password_problem(password: str) -> str | None:
+    """Why this cannot be a password, or None."""
+    if not MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH:
+        return f"Use {MIN_PASSWORD_LENGTH} to {MAX_PASSWORD_LENGTH} characters"
+    if len(set(password)) < 6:
+        return "Use more different characters"
+    return None
+
 
 def hash_password(password: str) -> str:
     return password_hasher.hash(password)

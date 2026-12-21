@@ -1,11 +1,16 @@
 from typing import Annotated
 
+from fastapi.concurrency import run_in_threadpool
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
+from starlette.datastructures import UploadFile
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, Response, status
 
 from app.modules.auth.dependencies import CurrentUser, DbSession, require_permission
-from app.modules.enquiries import notify, service
+from app.modules.enquiries import jobs, notify, service
 from app.modules.enquiries.model import Enquiry, EnquirySource, EnquiryStatus
-from app.modules.enquiries.schemas import EnquiryItem, EnquiryPage, EnquiryReceived, EnquiryUpdate, ContactEnquiry, PgdaEnquiry
+from app.modules.enquiries.schemas import EnquiryItem, EnquiryPage, EnquiryReceived, EnquiryUpdate, ContactEnquiry, JobDraft, JobSubmission, PgdaEnquiry
+from app.modules.media.files import RejectedFile
 from app.modules.roles.permissions import PermissionCode
 
 
@@ -49,6 +54,42 @@ def submit_contact_enquiry(
     return _received(service.submit_contact, payload, request, tasks, db)
 
 
+MAX_LOGO_BYTES = 5 * 1024 * 1024
+
+
+def _logo_problem(message: str) -> RequestValidationError:
+    return RequestValidationError([{"type": "logo", "loc": ("body", "logo"), "msg": message, "input": None}])
+
+
+@public_router.post("/job", status_code=status.HTTP_201_CREATED)
+async def submit_job(request: Request, tasks: BackgroundTasks, db: DbSession) -> EnquiryReceived:
+    """The Post a Job form: its fields and the company's `logo`, as multipart/form-data."""
+
+    async with request.form(max_files=1, max_fields=20) as form:
+        logo = form.get("logo")
+        fields = {name: value for name, value in form.items() if name != "logo" and isinstance(value, str)}
+        try:
+            job = JobSubmission.model_validate(fields)
+        except ValidationError as error:
+            problems = error.errors(include_url=False, include_context=False)
+            raise RequestValidationError([{**p, "loc": ("body", *p["loc"])} for p in problems]) from None
+        if not isinstance(logo, UploadFile) or not logo.size:
+            raise _logo_problem("Logo is required")
+        if logo.size > MAX_LOGO_BYTES:
+            raise _logo_problem("Choose a logo of 5 MB or less")
+        if logo.content_type not in ("image/png", "image/jpeg", "image/webp"):
+            raise _logo_problem("Choose a PNG, JPEG or WebP logo")
+        picture = (logo.filename, logo.content_type, await logo.read())
+
+    def submit(db, payload, ip):
+        return service.submit_job(db, payload, picture, ip)
+
+    try:
+        return await run_in_threadpool(_received, submit, job, request, tasks, db)
+    except RejectedFile as error:
+        raise _logo_problem(str(error)) from None
+
+
 def get_enquiry(enquiry_id: int, db: DbSession) -> Enquiry:
     enquiry = db.get(Enquiry, enquiry_id)
     if enquiry is None:
@@ -74,6 +115,29 @@ def list_enquiries(
 @router.patch("/{enquiry_id}", dependencies=managers_only)
 def update_enquiry(enquiry: Found, changes: EnquiryUpdate, identity: CurrentUser, db: DbSession) -> EnquiryItem:
     return service.update_enquiry(db, identity, enquiry, changes)
+
+
+# Publishing the listing, which takes `content.publish`, is what approves a submitted job.
+jobs_only = [Depends(require_permission(PermissionCode.JOBS_MANAGE, PermissionCode.CONTENT_EDIT))]
+
+
+@router.post("/{enquiry_id}/job", status_code=status.HTTP_201_CREATED, dependencies=jobs_only)
+def create_job_draft(enquiry: Found, identity: CurrentUser, db: DbSession) -> JobDraft:
+    """Makes a careers listing from a submitted job, as a draft. Once only."""
+    try:
+        return jobs.create_draft(db, identity, enquiry)
+    except jobs.NotPossible as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, detail=str(error)) from None
+
+
+@router.post("/{enquiry_id}/job/reject", dependencies=jobs_only)
+def reject_job(enquiry: Found, identity: CurrentUser, db: DbSession) -> EnquiryItem:
+    """Turns a submitted job down, and deletes the draft that was made from it."""
+    try:
+        jobs.reject(db, identity, enquiry)
+    except jobs.NotPossible as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, detail=str(error)) from None
+    return service.present(db, enquiry)
 
 
 @router.delete("/{enquiry_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=managers_only)

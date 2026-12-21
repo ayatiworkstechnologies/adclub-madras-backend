@@ -1,8 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
 from typing import Annotated
 
 import pytest
 from alembic import command
+from PIL import Image
 from fastapi.testclient import TestClient
 from sqlalchemy import inspect, select
 
@@ -299,6 +301,25 @@ def test_seo(client, as_role, asset):
     publish(client, 1, SEO)
     body = public(client)
     assert body["sections"] == {} and body["seo"]["title"] == "Ad Club" and body["seo"]["share_image"]["url"]
+
+
+@pytest.mark.usefixtures("media_root")
+def test_publishing_a_webp_share_image(client, as_role):
+    """A WebP from the library is published as WebP, with a JPEG for link previews."""
+    as_role("publisher")
+    out = BytesIO()
+    Image.new("RGBA", (120, 63), (22, 137, 97, 200)).save(out, "WEBP")
+    upload = client.post("/api/v1/admin/media", files=[("files", ("share.webp", out.getvalue(), "image/webp"))])
+    media_id = upload.json()["uploaded"][0]["id"]
+    save(client, {"title": "Ad Club", "description": "", "share_image": media_id, "hide_from_search": False}, 0, SEO)
+    assert publish(client, 1, SEO).status_code == 200
+
+    shown = public(client)["seo"]["share_image"]
+    assert (shown["mime_type"], shown["width"], shown["height"]) == ("image/webp", 120, 63)
+    client.post("/api/v1/auth/logout")
+    assert client.get(shown["url"]).headers["content-type"] == "image/webp"
+    share = client.get(shown["url"].replace("/web", "/share"))
+    assert share.headers["content-type"] == "image/jpeg" and Image.open(BytesIO(share.content)).size == (120, 63)
 
 
 # --- Revisions -------------------------------------------------------------

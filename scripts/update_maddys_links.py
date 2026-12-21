@@ -2,13 +2,15 @@
 This finds links to it in CMS content and, after review, replaces them:
 
 * a link on the events page itself (a programme name) is removed, so the name is plain text;
-* any other link, such as the homepage MADDYS button, goes to `/events`.
+* any other link, such as the homepage MADDYS button, goes to `/events`;
+* a button still labelled "Explore MADDYS" now reads "Explore Events", as it leads there.
 
     python -m scripts.update_maddys_links            # shows what would change; writes nothing
     python -m scripts.update_maddys_links --apply    # saves the changes as drafts
 
 Applied changes are drafts: a publisher reviews and publishes them in the admin. A section
-with unpublished changes of its own is skipped and listed, so nobody's work is mixed in.
+with unpublished changes by a person is skipped and listed, so nobody's work is mixed in; a
+draft this script saved earlier is updated.
 """
 
 import argparse
@@ -21,6 +23,8 @@ from app.modules.content.pages import PAGES
 from scripts.importing import IMPORTER
 
 OLD = "/maddys"
+OLD_LABEL = "explore maddys"
+NEW_LABEL = "Explore Events"
 
 
 def _replace(value: Any, new: str, path: tuple, found: list) -> Any:
@@ -31,6 +35,9 @@ def _replace(value: Any, new: str, path: tuple, found: list) -> Any:
     if isinstance(value, str) and value.rstrip("/") == OLD:
         found.append(path)
         return new
+    if isinstance(value, str) and value.strip().lower() == OLD_LABEL:
+        found.append(path)
+        return NEW_LABEL
     return value
 
 
@@ -46,7 +53,8 @@ def plan(db) -> tuple[list[tuple[str, str, int, dict, list]], list[str]]:
             data = _replace(db.get(ContentRevision, row.draft_revision_id).data, new, (), found)
             if not found:
                 continue
-            if row.draft_revision_id != row.published_revision_id:
+            draft_by = db.get(ContentRevision, row.draft_revision_id).created_by
+            if row.draft_revision_id != row.published_revision_id and draft_by is not None:
                 skipped.append(f"{page.slug}/{key}")
                 continue
             changes.append((page.slug, key, row.version, data, found))
@@ -54,7 +62,7 @@ def plan(db) -> tuple[list[tuple[str, str, int, dict, list]], list[str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Replace links to /maddys in CMS content")
+    parser = argparse.ArgumentParser(description="Replace links to /maddys, and their labels, in CMS content")
     parser.add_argument("--apply", action="store_true", help="save the changes as drafts for review")
     args = parser.parse_args()
     with SessionLocal() as db:
@@ -62,7 +70,8 @@ def main() -> None:
         for slug, key, _, _, paths in changes:
             target = "no link" if slug == "events" else "/events"
             for path in paths:
-                print(f"{slug}/{key} {'.'.join(map(str, path))}: {OLD} -> {target}")
+                change = f"label -> {NEW_LABEL}" if path[-1] in ("button_label", "label") else f"{OLD} -> {target}"
+                print(f"{slug}/{key} {'.'.join(map(str, path))}: {change}")
         for name in skipped:
             print(f"Skipped, it has unpublished changes: {name}")
         if not args.apply:

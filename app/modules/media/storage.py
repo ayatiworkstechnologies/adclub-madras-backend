@@ -24,7 +24,7 @@ class MediaStorage(Protocol):
 
 
 # Keys are made by the service, never from user input. This is the second line of defence.
-_KEY = re.compile(r"\d{4}/\d{2}/[0-9a-f]{32}(_web|_thumb)?\.(png|jpg|pdf)")
+_KEY = re.compile(r"\d{4}/\d{2}/[0-9a-f]{32}(_web|_thumb|_share)?\.(png|jpg|webp|pdf)")
 
 
 class LocalDiskStorage:
@@ -35,7 +35,9 @@ class LocalDiskStorage:
     def _path(self, key: str) -> Path:
         if not _KEY.fullmatch(key):
             raise ValueError("Invalid storage key")
-        path = (self.root / key).resolve()
+        # Windows can return the same path with a \\?\ prefix while another upload is
+        # creating the month folder, which would look like a path outside the root.
+        path = Path(str((self.root / key).resolve()).removeprefix("\\\\?\\"))
         if not path.is_relative_to(self.root):
             raise ValueError("Storage key is outside the media folder")
         return path

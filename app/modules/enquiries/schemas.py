@@ -1,5 +1,6 @@
 import re
-from typing import Annotated
+from enum import StrEnum
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from pydantic_core import PydanticCustomError
@@ -106,15 +107,112 @@ class ContactEnquiry(BaseModel):
         value = "\n".join(" ".join(_CONTROL.sub(" ", line).split()) for line in value.split("\n"))
         value = re.sub(r"\n{3,}", "\n\n", value).strip()
         if len(value) < 10:
-            raise PydanticCustomError("message", "Message must be at least 10 characters")
+            raise PydanticCustomError("message", "Enter at least 10 characters")
         if "<" in value and ">" in value or len(_LINKS.findall(value)) > 2:
             raise PydanticCustomError("message", "Leave out web code and keep to two links at most")
         return value
 
 
+_WEB_PAGE = re.compile(r"https?://[^\s/?#<>]+\.[^\s<>]+", re.IGNORECASE)
+
+
+class JobSubmission(BaseModel):
+    """The Post a Job form on the Careers page. The names are those of its fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr = Field(max_length=255)
+    job_title: str = Field(max_length=60)
+    location: str = Field(max_length=60)
+    phoneNo: str = Field(max_length=30)
+    application_email: EmailStr = Field(max_length=255)
+    company_name: str = Field(max_length=80)
+    job_type: Literal["Full Time", "Part Time", "Internship"]
+    description: str = Field(max_length=4000)
+    website: str = Field(default="", max_length=300)
+    tagline: str = Field(default="", max_length=150)
+    video: str = Field(default="", max_length=300)
+    twitter_username: str = Field(default="", max_length=50)
+
+    # Signs of a robot. `website` is a real field here, so the hidden one has another name.
+    fax: str = Field(default="", max_length=500)
+    seconds: float = Field(default=0, ge=0, le=10_000_000)
+
+    lower_case = field_validator("email", "application_email")(PgdaEnquiry.lower_case.__func__)
+    a_phone_number = field_validator("phoneNo")(ContactEnquiry.a_phone_number.__func__)
+    a_description = field_validator("description")(ContactEnquiry.a_message.__func__)
+
+    @field_validator("job_title", "location", "company_name")
+    @classmethod
+    def a_line(cls, value: str) -> str:
+        value = _line(value)
+        if len(value) < 2 or _WEB_ADDRESS.search(value):
+            raise PydanticCustomError("line", "Enter this in plain words")
+        return value
+
+    @field_validator("tagline", "twitter_username")
+    @classmethod
+    def an_optional_line(cls, value: str) -> str:
+        return _line(value)
+
+    @field_validator("website", "video")
+    @classmethod
+    def a_web_page(cls, value: str) -> str:
+        value = value.strip()
+        if value and not _WEB_PAGE.fullmatch(value):
+            raise PydanticCustomError("web_page", "Enter a full address, starting with https://")
+        return value
+
+    def details(self) -> str:
+        """For the people who read it: what the enquiry has no column for, one per line."""
+        lines = (
+            ("Job type", self.job_type), ("Location", self.location), ("Applications to", self.application_email),
+            ("Website", self.website), ("Tagline", self.tagline), ("Video", self.video), ("Twitter", self.twitter_username),
+        )
+        return "\n".join(f"{label}: {value}" for label, value in lines if value) + f"\n\n{self.description}"
+
+
+_LISTING_FIELDS = {
+    "Job type": "job_type", "Location": "location", "Applications to": "application_email", "Website": "website",
+}
+
+
+def read_details(message: str) -> dict[str, str]:
+    """The reverse of `JobSubmission.details`, under the names of the careers listing's fields."""
+    lines, _, description = message.partition("\n\n")
+    found = {"description": description}
+    for line in lines.split("\n"):
+        label, _, value = line.partition(": ")
+        if label in _LISTING_FIELDS:
+            found[_LISTING_FIELDS[label]] = value
+    return found
+
+
 class EnquiryReceived(BaseModel):
 
     received: bool = True
+
+
+class JobState(StrEnum):
+
+    WAITING = "waiting"  # nobody has decided yet
+    DRAFT = "draft"  # a listing that no publisher has approved
+    PUBLISHED = "published"
+    REJECTED = "rejected"
+
+
+class SubmittedJob(BaseModel):
+
+    state: JobState
+    # The listing's key on the careers page, while there is one
+    key: str | None
+
+
+class JobDraft(BaseModel):
+
+    key: str
+    # Labels of fields to look at: their text did not fit, and was shortened or left out
+    check: list[str]
 
 
 class EnquiryItem(BaseModel):
@@ -128,6 +226,10 @@ class EnquiryItem(BaseModel):
     profile: str
     company: str
     message: str
+    # In the media library
+    logo_id: int | None
+    # Post a Job only
+    job: SubmittedJob | None
     note: str
     created_at: UtcDatetime
     handled_at: UtcDatetime | None

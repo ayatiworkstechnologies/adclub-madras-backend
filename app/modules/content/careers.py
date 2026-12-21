@@ -1,6 +1,6 @@
 """The careers page (`/careers`): its introduction, the job board's copy, and the job listings,
-each saved, previewed and published on its own. Listings are entered by the club's staff; the
-public "Post a Job" form is switched off on the website.
+each saved, previewed and published on its own. Listings are entered by the club's staff.
+What companies send with the public "Post a Job" form arrives under Enquiries, for staff to check.
 
 Changing a field here needs the matching change in the website's `src/lib/cms/careers.ts`.
 """
@@ -10,7 +10,7 @@ from typing import Annotated, Any
 
 from app.modules.content.about import EMAIL
 from app.modules.content.events import DATE
-from app.modules.content.fields import Choice, Heading, Link, Media, MediaId, Path, SectionContent, Text
+from app.modules.content.fields import Choice, Heading, Link, Media, MediaId, Path, SectionContent, Text, Toggle
 from app.modules.content.registry import Collection, Page, Section, register_page
 
 
@@ -49,6 +49,9 @@ class Job(SectionContent):
     ] = ""
     website: Annotated[str, Link("Company website", hint="Optional. A full address, https://…")] = ""
     logo: Annotated[MediaId | None, Media("Company logo", hint="Optional. Square, shown at 48 × 48.")] = None
+    members_only: Annotated[
+        bool, Toggle("Members only", hint="Never shown on the public website, even when published. Kept for the Member Portal.")
+    ] = False
 
     def check(self, publishing: bool) -> list[tuple[Path, str]]:
         errors: list[tuple[Path, str]] = []
@@ -63,7 +66,8 @@ class Job(SectionContent):
 
 
 def _summary(data: dict[str, Any]) -> str:
-    return " · ".join(filter(None, (data["company_name"], data["location"], data["job_type"], data["posted_on"])))
+    members = "Members only" if data["members_only"] else ""
+    return " · ".join(filter(None, (data["company_name"], data["location"], data["job_type"], data["posted_on"], members)))
 
 
 register_page(
@@ -82,8 +86,12 @@ register_page(
                 description="Openings from member companies, newest first.",
                 model=Job, title_field="title", photo_field="logo", max=500, summary=_summary,
                 sort=lambda data: data["posted_on"], newest_first=True,
-                facts=lambda data, _now: {"type": data["job_type"]},
-                filters=(("type", "Type", JOB_TYPES),),
+                facts=lambda data, _now: {"type": data["job_type"], "audience": "members" if data["members_only"] else "everyone"},
+                filters=(
+                    ("type", "Type", JOB_TYPES),
+                    ("audience", "Shown to", (("everyone", "Everyone"), ("members", "Members only"))),
+                ),
+                is_public=lambda data: not data["members_only"],
             ),
         ),
     )

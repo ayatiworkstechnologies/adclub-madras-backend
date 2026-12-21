@@ -148,6 +148,18 @@ def test_lists_have_a_minimum_when_publishing():
     assert dict(found.value.errors)[("cards",)] == "Add at least 3 before publishing"
 
 
+def test_upcoming_events_has_a_heading_for_recent_events():
+    section = PAGES["homepage"].section("upcoming-events")
+    saved_earlier = {key: value for key, value in HOMEPAGE["upcoming-events"].items() if key != "recent_heading"}
+    # Content saved before the field existed is still valid, and gets the default
+    assert section.validate(saved_earlier, publishing=True)["recent_heading"] == "Recent *Events.*"
+    assert section.validate({**saved_earlier, "recent_heading": "Past *Events.*"})["recent_heading"] == "Past *Events.*"
+    with pytest.raises(ContentInvalid):
+        section.validate({**saved_earlier, "recent_heading": ""}, publishing=True)
+    field = next(f for f in section.fields if f["name"] == "recent_heading")
+    assert field["hint"].startswith("Shown when no event is coming up")
+
+
 # --- Import ----------------------------------------------------------------
 
 def test_import_publishes_the_built_in_content(client, db, media_root, images):
@@ -344,7 +356,7 @@ def test_the_secret_must_be_long():
 
 # --- Production ------------------------------------------------------------
 
-PUBLIC_PAGES = {"homepage", "about", "events", "gallery", "membership", "pgda", "adtalks", "sparks", "workshops", "careers", "press", "headline"}
+PUBLIC_PAGES = {"homepage", "about", "events", "gallery", "membership", "pgda", "adtalks", "sparks", "workshops", "careers", "press", "headline", "settings", "legal"}
 
 
 def test_sample_page_exists_in_development_only():

@@ -5,16 +5,24 @@ Albums keep the order of their date, newest first. Photographs stay in the media
 which keeps every original and serves web-sized copies and thumbnails. The homepage shows
 the covers of the albums chosen for it. Changing a field needs the matching change in the
 website's `src/lib/cms/gallery.ts`.
+
+Site settings can limit the website to the albums of the last years ("Gallery period"). Older
+albums and their photographs are never changed or deleted by that; only the website leaves
+them out.
 """
 
-from datetime import date
+from collections.abc import Callable
+from datetime import UTC, date, datetime
 from typing import Annotated, Any
 
 from pydantic import Field
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-from app.modules.content.events import DATE, SLUG, slugify
+from app.modules.content.events import CLUB_TIME, DATE, SLUG, slugify
 from app.modules.content.fields import Heading, Media, MediaId, MediaList, Path, RecordLink, SectionContent, Text, Toggle
-from app.modules.content.registry import Collection, Page, Section, register_page
+from app.modules.content.model import ContentRevision, ContentSection
+from app.modules.content.registry import PAGES, Collection, Page, Section, register_page
 
 
 # The homepage collage has eleven places.
@@ -96,6 +104,34 @@ def _new(data: dict[str, Any]) -> dict[str, Any]:
     return {**data, "slug": data["slug"] or slugify(data["title"])}
 
 
+def oldest_shown(today: date, years: int) -> date:
+    """The earliest album date on the website: the same day `years` years ago."""
+    try:
+        return today.replace(year=today.year - years)
+    except ValueError:  # 29 February
+        return today.replace(year=today.year - years, day=28)
+
+
+def _club_today() -> date:
+    return datetime.now(UTC).astimezone(CLUB_TIME).date()
+
+
+def _within_period(db: Session) -> Callable[[dict[str, Any]], bool] | None:
+    """The published "Gallery period" setting as a test for an album, or None while it is off."""
+    stored = db.scalar(
+        select(ContentRevision.data)
+        .join(ContentSection, ContentSection.published_revision_id == ContentRevision.id)
+        .where(ContentSection.page_slug == "settings", ContentSection.section_key == "gallery-period")
+    )
+    if stored is None:
+        return None
+    period = PAGES["settings"].section("gallery-period").load(stored)
+    if not period["hide_older"]:
+        return None
+    first = oldest_shown(_club_today(), int(period["years"] or 2)).isoformat()
+    return lambda album: album["date"] >= first
+
+
 register_page(
     Page(
         slug="gallery",
@@ -110,7 +146,7 @@ register_page(
                 model=Album, title_field="title", photo_field="cover", unique=True, unique_field="slug",
                 max=2000, summary=_summary,
                 sort=lambda data: data["date"], newest_first=True,
-                facts=_facts, prepare=_new,
+                facts=_facts, prepare=_new, public_rule=_within_period,
                 filters=(
                     ("photos", "Photos", (("some", "With photos"), ("none", "Without photos"))),
                     ("homepage", "Homepage", (("yes", "On the homepage"), ("no", "Not on the homepage"))),

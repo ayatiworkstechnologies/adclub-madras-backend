@@ -114,12 +114,25 @@ class Membership(SectionContent):
 
 class UpcomingEvents(SectionContent):
 
-    heading: Annotated[str, Heading("Heading", lines=1, line_max=16, required=True)] = ""
+    heading: Annotated[
+        str, Heading("Heading", lines=1, line_max=16, required=True, hint="Shown when events are on now or coming up.")
+    ] = ""
+    # Content saved before this field existed gets the default, so nothing needs re-saving.
+    recent_heading: Annotated[
+        str,
+        Heading(
+            "Heading for recent events",
+            lines=1,
+            line_max=16,
+            required=True,
+            hint="Shown when no event is coming up, and the tickets show the latest past events.",
+        ),
+    ] = "Recent *Events.*"
     description: Annotated[str, Text("Introduction", max=130, multiline=True, required=True)] = ""
     button_label: Annotated[str, Text("Button label", max=24, required=True)] = ""
     button_link: Annotated[str, Link("Button link", required=True)] = ""
     empty_message: Annotated[
-        str, Text("Message without events", max=140, multiline=True, required=True, hint="Shown when no event is coming up.")
+        str, Text("Message without events", max=140, multiline=True, required=True, hint="Shown when no event is published.")
     ] = ""
 
 

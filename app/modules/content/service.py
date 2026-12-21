@@ -1,5 +1,6 @@
 import logging
 import secrets
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -37,6 +38,15 @@ from app.modules.users.model import User
 logger = logging.getLogger(__name__)
 
 DRAFT, PUBLISHED = "draft", "published"
+
+# Called in the transaction that publishes, with the rows that were not on the website before
+PublishHook = Callable[[Session, AuthenticatedUser, Page, list[ContentSection]], None]
+_publish_hooks: list[PublishHook] = []
+
+
+def on_publish(hook: PublishHook) -> PublishHook:
+    _publish_hooks.append(hook)
+    return hook
 
 
 class Conflict(Exception):
@@ -206,6 +216,49 @@ def read_collection(db: Session, page: Page, collection: Collection) -> Collecti
     )
 
 
+def overview(db: Session, drafts_shown: int) -> dict[str, Any]:
+    """Figures for the dashboard: what is on the website, and the drafts that are not."""
+    rows = {place: row for place, row in _rows(db, list(PAGES)).items() if row.version > 0 and PAGES[place[0]].section(place[1])}
+    waiting = [row for row in rows.values() if _status(row) in (SectionStatus.DRAFT, SectionStatus.CHANGED)]
+    newest = sorted(waiting, key=lambda row: (row.updated_at, row.id), reverse=True)[:drafts_shown]
+    names, titles = _names(db, {row.updated_by for row in newest}), record_titles(db, {row.id for row in newest})
+    return {
+        "sections_published": sum(row.collection is None and row.published_revision_id is not None for row in rows.values()),
+        "collections": [
+            {"page_slug": page.slug, "key": c.key, "label": c.label, "published": len(_live_order(_in_order(rows, page, c)))}
+            for page in PAGES.values()
+            for c in page.collections
+        ],
+        "drafts": len(waiting),
+        "recent_drafts": [
+            {
+                "page_slug": row.page_slug,
+                "page_title": PAGES[row.page_slug].title,
+                "key": row.section_key,
+                "label": titles.get(row.id) or PAGES[row.page_slug].section(row.section_key).label,
+                "status": _status(row),
+                "updated_at": row.updated_at,
+                "updated_by": names.get(row.updated_by),
+            }
+            for row in newest
+        ],
+    }
+
+
+def record_titles(db: Session, row_ids: set[int]) -> dict[int, str]:
+    """What the records among these rows are called now, deleted ones included."""
+    titles = {}
+    for row, data in db.execute(
+        select(ContentSection, ContentRevision.data)
+        .join(ContentRevision, ContentRevision.id == ContentSection.draft_revision_id)
+        .where(ContentSection.id.in_(row_ids), ContentSection.collection.is_not(None))
+    ):
+        page = PAGES.get(row.page_slug)
+        if collection := page and page.collection(row.collection):
+            titles[row.id] = data.get(collection.title_field) or f"Unnamed {collection.item}"
+    return titles
+
+
 def _title(collection: Collection, data: dict[str, Any]) -> str:
     return data[collection.title_field] or f"Unnamed {collection.item}"
 
@@ -318,17 +371,19 @@ def render_page(db: Session, page: Page, *, drafts: bool) -> PageContent:
             shown_rows += listed
 
     revisions = _revisions(db, {revision_id(row) for row in shown_rows})
+    rules = {c.key: c.public_rule(db) for c in page.collections if c.public_rule and not drafts and c.key in records}
     contents: dict[str, dict[str, Any]] = {}
     for row in shown_rows:
         section, stored = page.section(row.section_key), revisions[revision_id(row)].data
-        if drafts:
-            contents[section.key] = section.load(stored)
-            continue
         try:
-            contents[section.key] = section.validate(stored, publishing=True)
+            data = section.load(stored) if drafts else section.validate(stored, publishing=True)
         except ContentInvalid:
             logger.error("Published content no longer fits %s/%s", page.slug, section.key)
             raise PublishedContentInvalid from None
+        if section.collection is None:
+            contents[section.key] = data
+        elif section.collection.shows(data) and ((rule := rules.get(section.collection.key)) is None or rule(data)):
+            contents[section.key] = data
 
     wanted = {i for key, data in contents.items() for _, i, _ in _media_ids(page.section(key), data)}
     assets = {asset.id: asset for asset in db.scalars(select(MediaAsset).where(MediaAsset.id.in_(wanted)))}
@@ -354,7 +409,7 @@ def render_page(db: Session, page: Page, *, drafts: bool) -> PageContent:
     seo = shown.pop(SEO_KEY, None)
     collections = {
         name: page.collection(name).sorted(
-            [{"id": key.partition(RECORD_SEPARATOR)[2], **shown.pop(key)} for key in keys], lambda record: record
+            [{"id": key.partition(RECORD_SEPARATOR)[2], **shown.pop(key)} for key in keys if key in shown], lambda record: record
         )
         for name, keys in records.items()
     }
@@ -544,12 +599,15 @@ def _publish_rows(
 
     errors: list[tuple[Path, str]] = []
     assets: dict[str, dict[int, MediaAsset]] = {}
+    hidden: set[str] = set()  # records the website never shows: their files stay as they are
     revisions = {key: db.get(ContentRevision, row.draft_revision_id) for key, row in changed.items()}
     for key, revision in revisions.items():
         section = page.section(key)
         try:
             data = section.validate(revision.data, publishing=True)
             assets[key] = _lock_media(db, section, data, for_publishing=True)
+            if section.collection and not section.collection.shows(data):
+                hidden.add(key)
         except ContentInvalid as error:
             errors += [((key, *path), message) for path, message in error.errors]
     if errors:
@@ -558,15 +616,17 @@ def _publish_rows(
     if errors := _repeated_titles(db, page, changed, revisions):
         raise ContentInvalid(errors)
 
-    private = {asset.id for found in assets.values() for asset in found.values() if not asset.is_public}
+    to_show = [asset for key, found in assets.items() if key not in hidden for asset in found.values()]
+    private = {asset.id for asset in to_show if not asset.is_public}
     if unconfirmed := private - make_public:
         raise PrivateMedia(list(items_by_id(db, unconfirmed).values()))
 
     now = utc_now()
+    new = [row for row in changed.values() if row.published_revision_id is None]
+    for asset in to_show:
+        if not asset.is_public:
+            mark_visibility(db, identity, asset, True)
     for key, row in changed.items():
-        for asset in assets[key].values():
-            if not asset.is_public:
-                mark_visibility(db, identity, asset, True)
         if row.collection and row.published_revision_id is None:
             _place(db, page, row)
         row.published_revision_id = row.draft_revision_id
@@ -575,6 +635,8 @@ def _publish_rows(
         row.version += 1
         _hold_media(db, row, PUBLISHED, set(assets[key]))
         _log(db, identity, "published", row, revision=revisions[key].number)
+    for hook in _publish_hooks:
+        hook(db, identity, page, new)
 
 
 def _repeated_titles(
@@ -644,10 +706,12 @@ def unpublish(db: Session, identity: AuthenticatedUser, page: Page, section: Sec
 # --- Records ---------------------------------------------------------------
 
 def create_record(
-    db: Session, identity: AuthenticatedUser, page: Page, collection: Collection, data: dict[str, Any]
+    db: Session, identity: AuthenticatedUser, page: Page, collection: Collection, data: dict[str, Any],
+    record_id: str | None = None, before_commit: Callable[[ContentSection], None] | None = None,
 ) -> SectionDetail:
-    """Adds a record as a draft."""
-    section = collection.record(collection.record_key(secrets.token_hex(6)))
+    """Adds a record as a draft. With a `record_id` that has been used before, raises Conflict.
+    `before_commit` runs in the same transaction: if it raises, nothing is added."""
+    section = collection.record(collection.record_key(record_id or secrets.token_hex(6)))
     content = section.validate({**section.blank(), **data})
     if collection.prepare:
         content = section.validate(collection.prepare(content))
@@ -658,11 +722,16 @@ def create_record(
     if collection.new_first:
         row.position = _end(db, page, collection, func.min) - 1
     _set_draft(db, identity, section, row, content)
+    if before_commit:
+        before_commit(row)
     db.commit()
     return read_section(db, page, section)
 
 
-def delete_record(db: Session, identity: AuthenticatedUser, page: Page, section: Section, version: int) -> None:
+def delete_record(
+    db: Session, identity: AuthenticatedUser, page: Page, section: Section, version: int,
+    before_commit: Callable[[ContentSection], None] | None = None,
+) -> None:
     """Removes a record that is not on the website, and lets go of its files."""
     row = _lock(db, page, {section.key: version})[section.key]
     if row.published_revision_id is not None:
@@ -673,6 +742,8 @@ def delete_record(db: Session, identity: AuthenticatedUser, page: Page, section:
     _hold_media(db, row, DRAFT, set())
     draft = db.get(ContentRevision, row.draft_revision_id)
     _log(db, identity, "deleted", row, title=_title(section.collection, draft.data))
+    if before_commit:
+        before_commit(row)
     db.commit()
 
 

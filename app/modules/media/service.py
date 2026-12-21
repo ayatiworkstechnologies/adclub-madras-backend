@@ -22,12 +22,17 @@ from app.modules.users.model import User
 logger = logging.getLogger(__name__)
 
 
+IMAGE_EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
+
+
 class Variant(StrEnum):
-    """`web` is the file the site uses: the optimised image, or the PDF itself."""
+    """`web` is the file the site uses: the optimised image, or the PDF itself. `share` is the
+    image for link previews: the web copy of a PNG or JPEG, a JPEG made for each WebP."""
 
     ORIGINAL = "original"
     WEB = "web"
     THUMB = "thumb"
+    SHARE = "share"
 
 
 class DuplicateFile(RejectedFile):
@@ -49,8 +54,10 @@ def storage_key(asset: MediaAsset, variant: Variant) -> str | None:
     """None when the asset has no such variant."""
     base = f"{asset.folder}/{asset.public_id}"
     if asset.kind == MediaKind.DOCUMENT:
-        return None if variant == Variant.THUMB else f"{base}.pdf"
-    extension = "jpg" if asset.mime_type == "image/jpeg" else "png"
+        return None if variant in (Variant.THUMB, Variant.SHARE) else f"{base}.pdf"
+    extension = IMAGE_EXTENSIONS[asset.mime_type]
+    if variant == Variant.SHARE:
+        return f"{base}_share.jpg" if asset.mime_type == "image/webp" else storage_key(asset, Variant.WEB)
     return f"{base}.{extension}" if variant == Variant.ORIGINAL else f"{base}_{variant}.{extension}"
 
 
@@ -213,6 +220,8 @@ def upload(
     contents = {Variant.ORIGINAL: data}
     if image:
         contents |= {Variant.WEB: image.web, Variant.THUMB: image.thumb}
+        if image.share:
+            contents[Variant.SHARE] = image.share
 
     # Files first: a row must never point at a file that is not there.
     try:

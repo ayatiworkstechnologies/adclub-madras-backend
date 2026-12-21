@@ -12,6 +12,7 @@ class EnquirySource(StrEnum):
 
     PGDA = "pgda"
     CONTACT = "contact"
+    JOB = "job"
 
 
 class EnquiryStatus(StrEnum):
@@ -44,11 +45,25 @@ class Enquiry(Base):
     email: Mapped[str] = mapped_column(String(255), nullable=False)
     # Digits, with a leading + if the sender gave a country code
     mobile: Mapped[str] = mapped_column(String(16), nullable=False)
-    # PGDA: the choice as it read on the form that day. Empty for other forms.
+    # PGDA: the choice as it read on the form that day. Post a Job: the job title. Otherwise empty.
     profile: Mapped[str] = mapped_column(String(60), nullable=False)
-    # Contact form: the sender's company (optional) and message. Empty for other forms.
+    # Contact form: the sender's company (optional) and message. Post a Job: the company and the
+    # role's details, one per line. Empty for PGDA.
     company: Mapped[str] = mapped_column(String(120), nullable=False)
     message: Mapped[str] = mapped_column(Text, nullable=False)
+
+    # Post a Job: the company's logo, private until someone publishes it with a listing
+    logo_id: Mapped[int | None] = mapped_column(
+        BigInteger,
+        ForeignKey("media_assets.id"),
+        index=True,
+        nullable=True,
+        info={"media_label": "Job submission"},
+    )
+
+    # Post a Job: the listing made from it on the careers page. Kept when that draft is deleted.
+    job_key: Mapped[str | None] = mapped_column(String(60), unique=True, index=True, nullable=True)
+    job_rejected_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     # For the people who handle enquiries. Never sent to the sender.
     note: Mapped[str] = mapped_column(Text, nullable=False)

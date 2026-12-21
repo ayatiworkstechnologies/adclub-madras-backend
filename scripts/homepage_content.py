@@ -61,7 +61,7 @@ HOMEPAGE: dict[str, dict[str, Any]] = {
             "\n\n"
             "The awards continue to bring together advertising professionals and creative agencies, encouraging innovation and recognising exceptional work."
         ),
-        "button_label": "Explore MADDYS",
+        "button_label": "Explore Events",
         "button_link": "/events",
         "pencil": Picture(
             "maddys/pencil.webp",
@@ -128,10 +128,11 @@ HOMEPAGE: dict[str, dict[str, Any]] = {
     },
     "upcoming-events": {
         "heading": "Upcoming *Events.*",
+        "recent_heading": "Recent *Events.*",
         "description": "Discover upcoming talks, creative sessions, and industry conversations that inspire, connect, and engage.",
         "button_label": "View All Events",
         "button_link": "/events",
-        "empty_message": "New talks and sessions are being scheduled. See the full calendar for what’s coming up.",
+        "empty_message": "New events coming soon",
     },
     "gallery": {
         "heading": "Discover Our *Gallery*\nMoments.",

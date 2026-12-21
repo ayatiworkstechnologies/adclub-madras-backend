@@ -1,5 +1,5 @@
 from app.modules.audit.model import AuditLog
-from app.modules.auth.model import LoginAttempt, UserSession
+from app.modules.auth.model import LoginAttempt, PasswordLink, UserSession
 from app.modules.content.model import ContentMedia, ContentRevision, ContentSection
 from app.modules.enquiries.model import Enquiry
 from app.modules.media.model import MediaAsset
@@ -21,6 +21,7 @@ __all__ = [
     "Enquiry",
     "MediaAsset",
     "LoginAttempt",
+    "PasswordLink",
     "UserSession",
     "User",
     "Role",

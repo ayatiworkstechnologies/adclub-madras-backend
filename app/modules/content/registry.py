@@ -8,6 +8,7 @@ from datetime import datetime
 from typing import Annotated, Any
 
 from pydantic import ValidationError
+from sqlalchemy.orm import Session
 
 from app.modules.content.fields import (
     PUBLISHING,
@@ -23,6 +24,7 @@ from app.modules.content.fields import (
     item_model,
     spec_of,
 )
+from app.modules.roles.permissions import PermissionCode
 
 
 logger = logging.getLogger(__name__)
@@ -161,6 +163,15 @@ class Collection:
     prepare: Callable[[dict[str, Any]], dict[str, Any]] | None = None
     # (fact, label, ((value, label), ...)) for each filter of the admin list
     filters: tuple[tuple[str, str, tuple[tuple[str, str], ...]], ...] = ()
+    # Whether the website may show a published record, from its data. Without it, every one.
+    is_public: Callable[[dict[str, Any]], bool] | None = None
+    # A rule that depends on something outside the record, such as a site setting. Read once
+    # for each public page; gives the test for a record's data, or None when all may be shown.
+    # It never applies in the admin or the preview.
+    public_rule: Callable[[Session], Callable[[dict[str, Any]], bool] | None] | None = None
+
+    def shows(self, data: dict[str, Any]) -> bool:
+        return self.is_public is None or self.is_public(data)
 
     @property
     def orderable(self) -> bool:
@@ -189,6 +200,8 @@ class Page:
     # Address on the site, if it has one
     path: str | None = None
     collections: tuple[Collection, ...] = ()
+    # Needed to change or publish the page, besides the content permissions
+    permission: PermissionCode | None = None
 
     def collection(self, key: str) -> Collection | None:
         return next((c for c in self.collections if c.key == key), None)

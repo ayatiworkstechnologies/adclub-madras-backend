@@ -6,3 +6,16 @@ __pycache__/
 .pytest_cache/
 uploads/*
 import-logs/
+
+# Local environment files (keep only the example)
+.env.*
+!.env.example
+!deploy/env/*.example
+
+# Backups, dumps and restore checks: never in Git
+backups/
+*.sql
+*.sql.gz
+*.cnf
+.coverage
+htmlcov/

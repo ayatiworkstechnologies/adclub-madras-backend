@@ -3,6 +3,7 @@
 photographs and website refresh. The record machinery itself is covered in test_about.py."""
 
 import json
+from datetime import date
 from random import Random
 from io import BytesIO
 
@@ -10,7 +11,7 @@ import pytest
 from PIL import Image
 from sqlalchemy import func, select
 
-from app.modules.content import site
+from app.modules.content import gallery, site
 from app.modules.content.model import ContentRevision
 from app.modules.media.model import MediaAsset
 from scripts.import_events import import_events
@@ -333,3 +334,81 @@ def test_photographs_are_protected_and_private_ones_need_confirmation(client, im
     assert save(client, "albums~47", photos=photos).status_code == 200
     assert act(client, "albums~47", "publish").status_code == 200
     assert client.delete(f"/api/v1/admin/media/{private[0]}").status_code == 204
+
+
+# --- Gallery period (Site settings) -------------------------------------------
+
+SETTINGS = "/api/v1/admin/content/pages/settings/sections/gallery-period"
+
+
+def set_period(client, action="publish", **data):
+    version = client.get(SETTINGS).json()["version"]
+    saved = client.put(SETTINGS, json={"version": version, "data": data})
+    assert saved.status_code == 200, saved.text
+    if action:
+        done = client.post(f"{SETTINGS}/{action}", json={"version": saved.json()["version"]})
+        assert done.status_code == 200, done.text
+
+
+@pytest.mark.parametrize(
+    ("today", "years", "first"),
+    [("2026-12-18", 2, "2024-12-18"), ("2028-02-29", 2, "2026-02-28"), ("2028-02-29", 4, "2024-02-29")],
+)
+def test_the_first_day_of_the_period(today, years, first):
+    assert gallery.oldest_shown(date.fromisoformat(today), years) == date.fromisoformat(first)
+
+
+def test_gallery_period(client, db, imported, signed_in, refreshed, monkeypatch):
+    monkeypatch.setattr(gallery, "_club_today", lambda: date(2026, 12, 18))
+    signed_in("admin")
+    for day in ("2024-12-17", "2024-12-18", "2026-12-01"):
+        key = add(client, f"Album {day}", date=day, venue="Music Academy")
+        assert act(client, key, "publish").status_code == 200
+    everything = [a["slug"] for a in public_albums(client)]
+    assert len(everything) == 6
+    files = db.scalar(select(func.count(MediaAsset.id)))
+
+    # Off until it is switched on: never saved, saved as a draft, and published while off
+    assert client.get(SETTINGS).json()["data"] == {"hide_older": False, "years": "2"}
+    set_period(client, action=None, hide_older=True, years="2")
+    assert len(public_albums(client)) == 6
+    set_period(client, hide_older=False, years="2")
+    assert [a["slug"] for a in public_albums(client)] == everything
+
+    # On: older albums leave the public API, to the day
+    set_period(client, hide_older=True, years="2")
+    assert refreshed[-1] == "/"  # the settings page tells the website
+    assert [a["slug"] for a in public_albums(client)] == ["album-2026-12-01", "album-2024-12-18"]
+    set_period(client, hide_older=True, years="3")
+    assert len(public_albums(client)) == 3 + sum(ALBUMS[k]["date"] >= "2023-12-18" for k in CHOSEN)
+
+    # Administrators still see, preview and edit every album; their files cannot be deleted
+    set_period(client, hide_older=True, years="1")
+    assert len(public_albums(client)) == 1
+    listed = client.get(LIST).json()
+    assert listed["total"] == listed["published"] == 6
+    assert len(client.get(f"{PAGE}/preview").json()["collections"]["albums"]) == 6
+    old = detail(client, "albums~47")
+    assert len(old["data"]["photos"]) > 0 and save(client, "albums~47", venue="Edited").status_code == 200
+    db.rollback()
+    assert db.scalar(select(func.count(MediaAsset.id))) == files
+    assert client.delete(f"/api/v1/admin/media/{old['data']['photos'][0]}").status_code == 409
+
+    # Off again, or taken down: every album is back
+    set_period(client, hide_older=False, years="1")
+    assert len(public_albums(client)) == 6
+    set_period(client, hide_older=True, years="1")
+    assert client.post(f"{SETTINGS}/unpublish", json={"version": client.get(SETTINGS).json()["version"]}).status_code == 200
+    assert len(public_albums(client)) == 6
+
+
+def test_gallery_period_rules(client, db, signed_in):
+    signed_in("admin")
+    for years in ("0", "51", "two", "-1", "2.5"):
+        assert client.put(SETTINGS, json={"version": 0, "data": {"hide_older": True, "years": years}}).status_code == 422, years
+    set_period(client, action=None, hide_older=True, years="")
+    version = client.get(SETTINGS).json()["version"]
+    assert client.post(f"{SETTINGS}/publish", json={"version": version}).status_code == 422  # needs a number of years
+    for role in ("publisher", "editor"):
+        signed_in(role)
+        assert client.put(SETTINGS, json={"version": version, "data": {"hide_older": False, "years": "2"}}).status_code == 403

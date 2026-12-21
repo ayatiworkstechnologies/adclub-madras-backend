@@ -1,0 +1,14 @@
+# /etc/systemd/system/adclub-backup.service: one backup of the database and media.
+[Unit]
+Description=Ad Club Madras backup
+After=mysql.service
+
+[Service]
+Type=oneshot
+User=adclub
+WorkingDirectory=/srv/adclub/current/backend
+# Uses a backup account (SELECT, SHOW VIEW, TRIGGER, LOCK TABLES, PROCESS), not adclub_app.
+EnvironmentFile=/etc/adclub/backup.env
+ExecStart=/srv/adclub/current/backend/.venv/bin/python -m scripts.backup create --to /srv/adclub/backups
+# Keep 14 daily backups on this server; copies go off the server (see BACKUP_AND_RECOVERY.md).
+ExecStartPost=/usr/bin/find /srv/adclub/backups -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +

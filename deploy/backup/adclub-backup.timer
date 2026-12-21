@@ -1,0 +1,10 @@
+# /etc/systemd/system/adclub-backup.timer: daily at 02:00 server time.
+[Unit]
+Description=Daily Ad Club Madras backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

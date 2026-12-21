@@ -53,8 +53,6 @@ router = APIRouter(prefix="/content", dependencies=[needs(PermissionCode.CONTENT
 # Open to everyone. Reads published revisions only.
 public_router = APIRouter(prefix="/content", tags=["Content"])
 
-CAN_EDIT = [needs(PermissionCode.CONTENT_EDIT)]
-CAN_PUBLISH = [needs(PermissionCode.CONTENT_PUBLISH)]
 PROBLEMS = {409: {"model": ConflictResponse}, 422: {"model": InvalidResponse}}
 PUBLISH_PROBLEMS = {**PROBLEMS, 428: {"model": PrivateMediaResponse}}
 
@@ -67,6 +65,16 @@ def get_page(slug: str) -> Page:
 
 
 CmsPage = Annotated[Page, Depends(get_page)]
+
+
+def allowed_on_page(page: CmsPage, identity: CurrentUser) -> None:
+    """Some pages, such as the site settings, take a permission of their own to change."""
+    if page.permission and page.permission not in identity.permissions:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Permission denied")
+
+
+CAN_EDIT = [needs(PermissionCode.CONTENT_EDIT), Depends(allowed_on_page)]
+CAN_PUBLISH = [needs(PermissionCode.CONTENT_PUBLISH), Depends(allowed_on_page)]
 
 
 def get_section(page: CmsPage, key: str, db: DbSession) -> Section:

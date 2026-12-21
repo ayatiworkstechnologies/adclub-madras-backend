@@ -45,7 +45,7 @@ def utc_now() -> datetime:
     return datetime.now(UTC).replace(tzinfo=None, microsecond=0)
 
 
-def _check_throttle(db: Session, email: str, ip: str | None) -> None:
+def check_throttle(db: Session, email: str, ip: str | None) -> None:
 
     since = utc_now() - timedelta(minutes=settings.LOGIN_WINDOW_MINUTES)
 
@@ -73,7 +73,7 @@ def login(
 ) -> tuple[str, AuthenticatedUser]:
     """Verifies credentials and opens a new session. Returns the raw token once."""
 
-    _check_throttle(db, email, ip)
+    check_throttle(db, email, ip)
 
     user = db.scalar(select(User).where(User.email == email))
     password_ok = verify_password(password, user.password_hash if user else DUMMY_PASSWORD_HASH)
@@ -144,25 +144,26 @@ def resolve_session(db: Session, token: str) -> AuthenticatedUser | None:
 
     session_id, user = row
 
+    roles, permissions = access_of(db, user.id)
+    return AuthenticatedUser(user=user, session_id=session_id, roles=roles, permissions=permissions)
+
+
+def access_of(db: Session, user_id: int) -> tuple[frozenset[str], frozenset[str]]:
+    """The codes of an account's roles, and of the permissions these grant."""
+
     roles = db.scalars(
         select(Role.code)
         .join(UserRole, UserRole.role_id == Role.id)
-        .where(UserRole.user_id == user.id)
+        .where(UserRole.user_id == user_id)
     )
     permissions = db.scalars(
         select(Permission.code)
         .join(RolePermission, RolePermission.permission_id == Permission.id)
         .join(UserRole, UserRole.role_id == RolePermission.role_id)
-        .where(UserRole.user_id == user.id)
+        .where(UserRole.user_id == user_id)
         .distinct()
     )
-
-    return AuthenticatedUser(
-        user=user,
-        session_id=session_id,
-        roles=frozenset(roles),
-        permissions=frozenset(permissions),
-    )
+    return frozenset(roles), frozenset(permissions)
 
 
 def _revoke_token(db: Session, token: str, now: datetime) -> None:
@@ -181,10 +182,9 @@ def logout(db: Session, token: str) -> None:
     db.commit()
 
 
-def revoke_user_sessions(db: Session, user_id: int) -> None:
-    """Signs a user out everywhere. The caller commits."""
-    db.execute(
-        update(UserSession)
-        .where(UserSession.user_id == user_id, UserSession.revoked_at.is_(None))
-        .values(revoked_at=utc_now())
-    )
+def revoke_user_sessions(db: Session, user_id: int, keep: int | None = None) -> None:
+    """Signs a user out everywhere, except from the session `keep`. The caller commits."""
+    revoked = update(UserSession).where(UserSession.user_id == user_id, UserSession.revoked_at.is_(None))
+    if keep is not None:
+        revoked = revoked.where(UserSession.id != keep)
+    db.execute(revoked.values(revoked_at=utc_now()))

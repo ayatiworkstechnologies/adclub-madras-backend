@@ -30,7 +30,7 @@ PERMISSION_NAMES: dict[PermissionCode, str] = {
     P.MEDIA_VIEW: "View the media library",
     P.MEDIA_UPLOAD: "Upload and edit media",
     P.MEDIA_DELETE: "Delete media",
-    P.JOBS_MANAGE: "Manage job listings",
+    P.JOBS_MANAGE: "Turn submitted jobs into listings, or reject them",
     P.ENQUIRIES_VIEW: "View public enquiries",
     P.ENQUIRIES_MANAGE: "Update public enquiries",
     P.SETTINGS_MANAGE: "Manage site settings",

@@ -12,7 +12,7 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
-SOURCES = {"pgda": "PGDA course enquiry", "contact": "Contact form message"}
+SOURCES = {"pgda": "PGDA course enquiry", "contact": "Contact form message", "job": "Job submission"}
 
 
 def recipients() -> list[str]:
