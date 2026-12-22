@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.modules.audit.service import record
 from app.modules.auth.service import AuthenticatedUser, utc_now
-from app.modules.enquiries import jobs
+from app.modules.enquiries import jobs, notify
 from app.modules.enquiries.model import Enquiry, EnquirySource, EnquiryStatus
 from app.modules.enquiries.schemas import ContactEnquiry, EnquiryItem, EnquiryPage, EnquiryUpdate, JobSubmission, PgdaEnquiry, SubmittedJob
 from app.modules.media import service as media
@@ -95,6 +95,8 @@ def _submit(
     row = Enquiry(
         source=source,
         status=EnquiryStatus.SPAM if robot else EnquiryStatus.NEW,
+        # Nobody is emailed about spam.
+        notify_status=None if robot else notify.initial_status(source),
         note="",
         logo_id=store_logo() if store_logo and not robot else None,
         ip_address=ip,
@@ -144,7 +146,10 @@ def list_enquiries(
     if search := search.strip():
         searched = (Enquiry.name, Enquiry.email, Enquiry.profile, Enquiry.company, Enquiry.message, Enquiry.note)
         found = [c.contains(search, autoescape=True) for c in searched]
-        if digits := "".join(c for c in search if c.isdecimal() and c.isascii()):
+        # A phone number, however it is spaced. Not for text such as an email address, whose
+        # digits would match unrelated numbers.
+        digits = "".join(c for c in search if c.isdecimal() and c.isascii())
+        if digits and not any(c.isalpha() for c in search):
             found.append(Enquiry.mobile.contains(digits))
         conditions.append(or_(*found))
 

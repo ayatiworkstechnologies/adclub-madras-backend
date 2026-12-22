@@ -47,15 +47,29 @@ class Settings(BaseSettings):
     # Enquiry forms on the website. A college often shares one address.
     ENQUIRY_MAX_PER_IP_PER_HOUR: int = Field(default=20, gt=0)
     ENQUIRY_MAX_PER_PERSON_PER_DAY: int = Field(default=3, gt=0)
-    # Who is told of a new enquiry, comma-separated. Empty: nobody; staff check the admin.
-    # The email says only that one arrived, never who sent it or what it says.
+    # Who is emailed the details of a new enquiry, comma-separated. One list per form; a form
+    # whose list is empty uses ENQUIRY_NOTIFY_EMAILS. Empty everywhere: nobody, staff check
+    # the admin.
     ENQUIRY_NOTIFY_EMAILS: str = ""
+    ENQUIRY_NOTIFY_EMAILS_CONTACT: str = ""
+    ENQUIRY_NOTIFY_EMAILS_PGDA: str = ""
+    ENQUIRY_NOTIFY_EMAILS_JOB: str = ""
+    # The mail domains the club controls, comma-separated (for example adclubmadras.com). Every
+    # recipient above must be at one of them, or the API does not start.
+    ENQUIRY_NOTIFY_ALLOWED_DOMAINS: str = ""
     SMTP_HOST: str = ""
     SMTP_PORT: int = Field(default=587, gt=0)
     SMTP_USERNAME: str = ""
     SMTP_PASSWORD: SecretStr = SecretStr("")
     SMTP_FROM: str = ""
+    # The name shown beside SMTP_FROM in the recipients' mailboxes. Replaces any name written
+    # into SMTP_FROM itself.
+    SMTP_FROM_NAME: str = "Ad Club Madras"
     SMTP_STARTTLS: bool = True
+    # TLS from the first byte, usually on port 465. When true, SMTP_STARTTLS is not used.
+    # One of the two is required, with a verified certificate; only a mail relay on this machine
+    # (127.0.0.1 or localhost) may go without, and never in production.
+    SMTP_SSL: bool = False
 
     # Media storage. A relative MEDIA_ROOT is taken from the project folder.
     MEDIA_STORAGE: Literal["local"] = "local"
@@ -111,6 +125,46 @@ class Settings(BaseSettings):
         return self
 
     @property
+    def enquiry_recipient_lists(self) -> dict[str, list[str]]:
+        lists = {
+            "ENQUIRY_NOTIFY_EMAILS": self.ENQUIRY_NOTIFY_EMAILS,
+            "ENQUIRY_NOTIFY_EMAILS_CONTACT": self.ENQUIRY_NOTIFY_EMAILS_CONTACT,
+            "ENQUIRY_NOTIFY_EMAILS_PGDA": self.ENQUIRY_NOTIFY_EMAILS_PGDA,
+            "ENQUIRY_NOTIFY_EMAILS_JOB": self.ENQUIRY_NOTIFY_EMAILS_JOB,
+        }
+        return {name: [a.strip() for a in value.split(",") if a.strip()] for name, value in lists.items()}
+
+    @property
+    def enquiry_allowed_domains(self) -> frozenset[str]:
+        return frozenset(d.strip().lower().lstrip("@") for d in self.ENQUIRY_NOTIFY_ALLOWED_DOMAINS.split(",") if d.strip())
+
+    def smtp_problem(self) -> str | None:
+        """Why the enquiry email settings may not be used, or None when they are safe."""
+        recipients = [(name, a) for name, addresses in self.enquiry_recipient_lists.items() for a in addresses]
+        if not (self.SMTP_HOST and recipients):
+            return None
+        allowed = self.enquiry_allowed_domains
+        if not allowed:
+            return "Set ENQUIRY_NOTIFY_ALLOWED_DOMAINS to the mail domains the club controls"
+        for name, address in recipients:
+            local, at, domain = address.rpartition("@")
+            if not (local and at and domain) or any(c.isspace() or c in "<>\"" for c in address):
+                return f"{name} holds an address that is not valid: {address}"
+            if domain.lower() not in allowed:
+                return f"{name}: {address} is not at an approved domain ({', '.join(sorted(allowed))})"
+        if not (self.SMTP_SSL or self.SMTP_STARTTLS):
+            local_relay = self.SMTP_HOST in ("127.0.0.1", "::1", "localhost")
+            if self.APP_ENV == "production" or not local_relay:
+                return "The mail server needs TLS: set SMTP_STARTTLS=true, or SMTP_SSL=true for port 465"
+        return None
+
+    @model_validator(mode="after")
+    def reject_unsafe_mail(self):
+        if problem := self.smtp_problem():
+            raise ValueError(problem)
+        return self
+
+    @property
     def DATABASE_URL(self) -> URL:
         return URL.create(
             drivername="mysql+pymysql",
@@ -126,6 +180,8 @@ class Settings(BaseSettings):
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        # A settings error at start-up names the problem, never the values (passwords included).
+        hide_input_in_errors=True,
     )
 
 

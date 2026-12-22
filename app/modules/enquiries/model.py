@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, String, Text
+from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, SmallInteger, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -21,6 +21,17 @@ class EnquiryStatus(StrEnum):
     CONTACTED = "contacted"
     CLOSED = "closed"
     SPAM = "spam"
+
+
+class NotifyStatus(StrEnum):
+    """The email that tells staff about an enquiry."""
+
+    PENDING = "pending"
+    SENDING = "sending"
+    SENT = "sent"
+    FAILED = "failed"
+    # Mail was not set up when the enquiry arrived
+    OFF = "off"
 
 
 class Enquiry(Base):
@@ -79,3 +90,10 @@ class Enquiry(Base):
         index=True,
         nullable=True,
     )
+
+    # The email to staff about it. None for spam and for enquiries from before it was tracked.
+    notify_status: Mapped[str | None] = mapped_column(String(10), index=True, nullable=True)
+    notify_attempts: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default=text("0"))
+    # The mail server's answer to the last failed attempt; no personal details
+    notify_error: Mapped[str] = mapped_column(String(255), nullable=False, default="", server_default=text("''"))
+    notify_attempted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

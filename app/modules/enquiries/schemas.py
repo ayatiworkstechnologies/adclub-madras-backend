@@ -234,6 +234,10 @@ class EnquiryItem(BaseModel):
     created_at: UtcDatetime
     handled_at: UtcDatetime | None
     handled_by: str | None
+    # The email to staff: pending, sending, sent, failed or off. None: spam, or from before.
+    notify_status: str | None
+    notify_error: str
+    notify_attempted_at: UtcDatetime | None
 
 
 class EnquiryPage(BaseModel):

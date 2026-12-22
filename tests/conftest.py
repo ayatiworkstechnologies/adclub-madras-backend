@@ -69,6 +69,20 @@ def database():
     shutil.rmtree(settings.media_root, ignore_errors=True)
 
 
+@pytest.fixture(autouse=True)
+def no_mail_from_env(monkeypatch):
+    """Every test starts with mail off and the built-in mail settings, whatever the developer's
+    .env holds, so that no test can reach a real mail server or depend on its settings."""
+    from app.core.config import Settings
+
+    for name in (
+        "SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD", "SMTP_FROM", "SMTP_FROM_NAME",
+        "SMTP_STARTTLS", "SMTP_SSL", "ENQUIRY_NOTIFY_EMAILS", "ENQUIRY_NOTIFY_EMAILS_CONTACT",
+        "ENQUIRY_NOTIFY_EMAILS_PGDA", "ENQUIRY_NOTIFY_EMAILS_JOB", "ENQUIRY_NOTIFY_ALLOWED_DOMAINS",
+    ):
+        monkeypatch.setattr(settings, name, Settings.model_fields[name].default)
+
+
 @pytest.fixture
 def media_root(tmp_path, monkeypatch) -> Path:
     """An empty media folder for one test."""
