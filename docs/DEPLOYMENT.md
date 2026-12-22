@@ -2,15 +2,16 @@
 
 How to put Module 1 of the Ad Club Madras website on a production server, update it, and roll it back.
 
+The deployment is native on one Ubuntu 24.04 VPS: no Docker or Docker Compose. Both applications run under **PM2**, from a Python virtual environment (API) and a Node.js install (website). nginx and certbot handle HTTPS. MySQL and the media folder live on the same server.
+
 Every value in angle brackets (`<site-domain>`, passwords, SMTP details) must come from the club or its host. None is invented in this repository. The ready-made files are in `deploy/`:
 
 | File | Installed as |
 |---|---|
 | `deploy/env/backend.env.example` | `/etc/adclub/api.env` |
 | `deploy/env/frontend.env.example` | `/etc/adclub/web.env` |
-| `deploy/systemd/adclub-api.service` | `/etc/systemd/system/adclub-api.service` |
-| `deploy/systemd/adclub-web.service` | `/etc/systemd/system/adclub-web.service` |
-| `deploy/backup/adclub-backup.service`, `.timer` | `/etc/systemd/system/` |
+| `deploy/pm2/ecosystem.config.js` | used in place: PM2 runs `adclub-api` and `adclub-web` from it |
+| `deploy/backup/adclub-backup.service`, `.timer` | `/etc/systemd/system/` (the daily backup) |
 | `deploy/nginx/adclubmadras.conf` | `/etc/nginx/sites-available/adclubmadras.conf` |
 
 ## 1. What production looks like
@@ -29,7 +30,13 @@ FastAPI ──▶ Next.js 127.0.0.1:3000/api/revalidate   (refreshes pages after
 ### Server requirements
 
 - Ubuntu 24.04 LTS or similar: 2 vCPU, 4 GB RAM, and 40 GB disk or more. The media folder is about 1.1 GB today and grows with every album.
-- Python 3.12, Node.js 22 LTS, MySQL 8.0, nginx, certbot.
+- Python 3.12 with `python3.12-venv`, Node.js 22 LTS, PM2 6, MySQL 8.0, nginx 1.24 or newer, certbot.
+- Install them natively, for example:
+  ```text
+  sudo apt install python3.12 python3.12-venv mysql-server nginx certbot apache2-utils
+  # Node.js 22 LTS from NodeSource or the official binaries, then:
+  sudo npm install -g pm2@6
+  ```
 - A DNS `A` record for `<site-domain>` and `www.<site-domain>` pointing at the server.
 
 ### Folder layout
@@ -85,6 +92,8 @@ APP_DB_PASSWORD='<password of adclub_app>' .venv/bin/python -m scripts.create_ap
 
 Alembic has 11 migrations in one line, head `e8b2d4f7a1c3`. On an empty, isolated database the following each exited 0, with no drift: `upgrade head`, `check`, `downgrade base`, `upgrade head` again, and `seed_roles` (log: `qa-reports/release/migrations.log`).
 
+On 22 Dec 2026 a 12th migration was added, `f4a7c2e9b1d5`, which tracks enquiry emails and adds four columns to `enquiries`. On a new, empty database, `upgrade head`, `check`, `downgrade -1`, `upgrade head` and `check` each exited 0. It was then applied to the development database. A server that already runs the earlier release needs `alembic upgrade head` (section 9, step 4). `create_app_user` does not need to run again, because no table was added.
+
 ## 3. Content and media
 
 Choose **one** of these, with the club:
@@ -114,7 +123,13 @@ Fill in every `<…>`:
 - `REVALIDATE_SECRET`: the same new value in both files. Generate it with `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`. Never reuse the development value.
 - `DB_USER=adclub_app` and its password.
 - `CMS_ENABLED=true` (blocker B4).
-- SMTP. Leave `SMTP_HOST` empty until the club gives a mail server; nothing is sent then, and staff check **Enquiries**. With it set, `ENQUIRY_NOTIFY_EMAILS` receive an alert, without personal details, for each new enquiry or job.
+- SMTP. Leave `SMTP_HOST` empty until the club gives a mail server; nothing is sent then, and staff check **Enquiries**. With it set, each new enquiry or job is emailed with its details to `ENQUIRY_NOTIFY_EMAILS`, or to the form's own list (`ENQUIRY_NOTIFY_EMAILS_CONTACT`, `_PGDA`, `_JOB`) when that is filled in. Answering the email answers the sender. Use `SMTP_SSL=true` for port 465.
+  - The enquiry is always saved first. Each enquiry shows under **Enquiries** whether its email was sent, failed (with the mail server's reason) or was off.
+  - Failed emails are tried again every 15 minutes by the PM2 job `adclub-notify-retry`, 5 attempts at most, and never sent twice. `python -m scripts.retry_notifications --list` shows what is waiting.
+  - These emails carry personal details (name, email, phone, message) to the recipients' mailboxes. Two rules are enforced:
+    - **Club addresses only.** `ENQUIRY_NOTIFY_ALLOWED_DOMAINS` lists the club's mail domains, and every recipient must be at one of them. Otherwise the API does not start, and says which address is wrong.
+    - **TLS only.** `SMTP_STARTTLS=true` (port 587) or `SMTP_SSL=true` (port 465) is required, and the certificate must verify. A server without TLS gets nothing.
+  - The failure reason shown to staff is a fixed sentence, such as "The mail server refused the sign-in (code 535)". It never repeats the mail server's own text, host names or addresses.
 
 The API refuses to start in production with `DEBUG=true` or insecure cookies. API documentation pages are off.
 
@@ -127,23 +142,45 @@ cd /srv/adclub/current/backend
 
 The script asks for the name, an email address the club controls, and the password (12 to 128 characters, never echoed). This closes blocker B1. The Super Admin then adds every other person under **Users & Roles**.
 
-## 6. Build and start
+## 6. Build and start with PM2
+
+PM2 runs as the `adclub` user, whose home is `/srv/adclub`, so PM2 keeps its state in `/srv/adclub/.pm2`. Run every `pm2` command as that user, as shown. Only that user can read `/etc/adclub/*.env`.
+
+`deploy/pm2/ecosystem.config.js` defines two processes:
+
+| Process | Runs | Listens on |
+|---|---|---|
+| `adclub-api` | `.venv/bin/python -m uvicorn app.main:app --workers 2 --timeout-keep-alive 75 --proxy-headers --forwarded-allow-ips 127.0.0.1` | 127.0.0.1:8000 |
+| `adclub-web` | `next start` | 127.0.0.1:3000 |
+| `adclub-notify-retry` | `python -m scripts.retry_notifications` every 15 minutes, then exits | nothing |
+
+It reads `/etc/adclub/api.env` and `web.env` each time it is loaded, without shell expansion, and refuses to start while a template placeholder such as `<site-domain>` is still in either file. The file itself holds no secret.
 
 ```text
-# API
-sudo cp deploy/systemd/adclub-api.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now adclub-api
+P='sudo -u adclub -H'
+ECO=/srv/adclub/current/backend/deploy/pm2/ecosystem.config.js
+
+# API first
+$P pm2 start $ECO --only adclub-api
 curl -fsS http://127.0.0.1:8000/api/v1/health/database
 
 # Website: build while the API runs, from an empty cache, with the production environment
-cd /srv/adclub/current/frontend
-npm ci
-rm -rf .next
-set -a; . /etc/adclub/web.env; set +a
-npm run build
-sudo cp ../backend/deploy/systemd/adclub-web.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now adclub-web
+$P bash -c 'cd /srv/adclub/current/frontend && npm ci && rm -rf .next && set -a && . /etc/adclub/web.env && set +a && npm run build'
+$P pm2 start $ECO --only adclub-web
+$P pm2 start $ECO --only adclub-notify-retry    # shows "stopped" between its runs
+
+# Start both again after a reboot
+$P pm2 save
+sudo env PATH=$PATH pm2 startup systemd -u adclub --hp /srv/adclub    # creates pm2-adclub.service
+sudo chmod 700 /srv/adclub/.pm2       # PM2 keeps the processes' environment in its saved list
+
+# Keep the logs from filling the disk
+$P pm2 install pm2-logrotate
+$P pm2 set pm2-logrotate:max_size 20M
+$P pm2 set pm2-logrotate:retain 14
 ```
+
+Everyday commands: `$P pm2 status`, `$P pm2 logs adclub-api`, `$P pm2 restart adclub-api adclub-web`. After changing an env file, run `$P pm2 startOrReload $ECO --update-env`; a plain restart keeps the old values. Logs are in `/srv/adclub/.pm2/logs/`.
 
 The **empty cache** matters. A `.next/cache` left from a build against another database leaves event pages answering 404 and images missing (blocker B10).
 
@@ -163,9 +200,16 @@ These must stay in this order, or reused connections fail now and then with "con
 ```text
 sudo cp deploy/nginx/adclubmadras.conf /etc/nginx/sites-available/
 sudo sed -i 's/<site-domain>/adclubmadras.com/g' /etc/nginx/sites-available/adclubmadras.conf   # the confirmed domain
+sudo mkdir -p /var/www/letsencrypt
+# The HTTPS blocks need the certificate before nginx accepts the file: issue it first, with
+# nginx stopped for a few seconds.
+sudo certbot certonly --standalone -d <site-domain> -d www.<site-domain> \
+  --pre-hook "systemctl stop nginx" --post-hook "systemctl start nginx"
 sudo ln -s /etc/nginx/sites-available/adclubmadras.conf /etc/nginx/sites-enabled/
-sudo certbot certonly --webroot -w /var/www/letsencrypt -d <site-domain> -d www.<site-domain>
 sudo nginx -t && sudo systemctl reload nginx
+# Renew through nginx from now on, without stopping it:
+sudo certbot certonly --webroot -w /var/www/letsencrypt -d <site-domain> -d www.<site-domain> --force-renewal
+sudo certbot renew --dry-run
 ```
 
 The file:
@@ -180,7 +224,7 @@ The file:
 
 The Content-Security-Policy is sent by the website itself (`next.config.ts`). A browser test opens every public page and the main admin screens and fails on any CSP violation.
 
-The nginx file could not be run on the development machine. `nginx -t` on the server is its first check.
+**Tested on 22 Dec 2026** in Docker, with nginx 1.24 (the Ubuntu 24.04 version) and 1.27, in front of a production build. The file first failed on 1.24 with `unknown directive "http2"`. It now puts `http2` on the `listen` line, which passes on both. On 1.25 and newer, `nginx -t` warns that this form is deprecated; the warning is harmless. Through the file, `scripts/smoke_test.py` passed every check, and a forged `X-Forwarded-For` was replaced by the real address. Details: `docs/STAGING_DEPLOYMENT.md`, section 6. Docker served only as a stand-in nginx on the development machine for that test. It is not part of development, staging or production, and checks from now on run natively on the VPS (`docs/STAGING_DEPLOYMENT.md`, section 11).
 
 ## 8. Checks after deployment
 
@@ -191,6 +235,8 @@ curl -sI https://<site-domain>/ | grep -i -E 'strict-transport|content-security|
 curl -s https://<site-domain>/sitemap.xml | head -5       # addresses use https://<site-domain>
 ```
 
+From any other machine, `python -m scripts.smoke_test https://<site-domain>` runs about 40 read-only checks of pages, headers, routing and closed endpoints (`docs/STAGING_DEPLOYMENT.md`, section 9).
+
 Then, in a browser:
 
 1. Log in as the Super Admin.
@@ -199,9 +245,11 @@ Then, in a browser:
 4. Send a test message from the Contact page and find it under **Enquiries**.
 5. Try a wrong password once, and confirm the API log shows the visitor's real address, not `127.0.0.1`:
    ```text
-   journalctl -u adclub-api | grep "Login failed" | tail -1
+   grep "Login failed" /srv/adclub/.pm2/logs/adclub-api-*.log | tail -1
    ```
 6. Run `systemctl list-timers adclub-backup.timer` and confirm the next backup is scheduled.
+7. Run `sudo -u adclub -H pm2 status`: `adclub-api` and `adclub-web` are `online`, and `adclub-notify-retry` is listed. Reboot once, and confirm they come back by themselves.
+8. With SMTP set: send one message from each form (Contact, PGDA, Careers). Each recipient list gets its email. Under **Enquiries**, each shows "Email alert: Sent".
 
 The full client test list is `handover/CLIENT-UAT-CHECKLIST.md`.
 
@@ -212,7 +260,7 @@ The full client test list is `handover/CLIENT-UAT-CHECKLIST.md`.
 3. Build the website in the new folder from an empty cache, as in section 6, while the **current** API runs.
 4. If the release has migrations: `alembic upgrade head` with the admin account, then `create_app_user` again.
 5. Switch: `ln -sfn /srv/adclub/releases/<new-tag> /srv/adclub/current`.
-6. Restart: `sudo systemctl restart adclub-api adclub-web`.
+6. Restart: `sudo -u adclub -H pm2 startOrReload /srv/adclub/current/backend/deploy/pm2/ecosystem.config.js --update-env`, then `sudo -u adclub -H pm2 save`.
 7. Run the checks in section 8.
 
 ## 10. Rolling back
@@ -221,7 +269,8 @@ The full client test list is `handover/CLIENT-UAT-CHECKLIST.md`.
 
 ```text
 ln -sfn /srv/adclub/releases/<previous-tag> /srv/adclub/current
-sudo systemctl restart adclub-api adclub-web
+sudo -u adclub -H pm2 startOrReload /srv/adclub/current/backend/deploy/pm2/ecosystem.config.js --update-env
+sudo -u adclub -H pm2 save
 ```
 
 **The release ran a migration:**
@@ -234,6 +283,7 @@ Keep the last three release folders, so that a rollback never needs a new build.
 ## 11. Monitoring
 
 - Check `/api/v1/health/database` from the server or the monitoring host (add it to the `allow` lines in nginx) every minute.
-- Read the logs with `journalctl -u adclub-api`, `journalctl -u adclub-web` and `/var/log/nginx/adclub.error.log`.
+- Read the logs with `sudo -u adclub -H pm2 logs`, in `/srv/adclub/.pm2/logs/`, and in `/var/log/nginx/adclub.error.log`.
+- `pm2 status` shows the restart count. A count that keeps rising means a process crashes on start: read its error log.
 - Watch disk space under `/srv/adclub` (media and backups).
 - Renew the TLS certificate with the certbot timer. Test it with `sudo certbot renew --dry-run`.
