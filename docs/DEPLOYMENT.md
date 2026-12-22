@@ -57,7 +57,7 @@ Three MySQL accounts, each with only what it needs:
 | Account | Used by | Rights |
 |---|---|---|
 | `adclub_admin` (or root) | migrations, seeds, imports, restores | all on `adclub_madras` |
-| `adclub_app` | the running API | made by `scripts/create_app_user.py`: no table changes, roles read-only, audit log `SELECT` and `INSERT` only |
+| `adclub_app` | the running API | made by `scripts/create_app_user.py`: no table changes, roles read-only, audit log `SELECT` and `INSERT` only, plus `LOCK TABLES` (needed for the lock that keeps account changes in order; it changes no data) |
 | `adclub_backup` | the backup timer | `SELECT, SHOW VIEW, TRIGGER, LOCK TABLES, PROCESS` |
 
 ```sql
@@ -79,7 +79,7 @@ APP_DB_PASSWORD='<password of adclub_app>' .venv/bin/python -m scripts.create_ap
 
 `create_app_user` can first print its SQL with `--print`. Run it again after any migration that adds a table: a new table needs its grant.
 
-**Tested on 21 Dec 2026:** `e2e_app`, made by the same script, ran the whole browser suite. Changing or deleting audit entries, changing roles, altering tables and dropping tables were each refused by MySQL.
+**Tested on 21 Dec 2026:** `e2e_app`, made by the same script, ran the whole browser suite. Changing or deleting audit entries, changing roles, altering tables and dropping tables were each refused by MySQL. The first such run found that adding an account failed under this account: the API locks the Super Admin role row, and MySQL allows that only with `LOCK TABLES` as well. The script now grants it.
 
 ### Migration history
 

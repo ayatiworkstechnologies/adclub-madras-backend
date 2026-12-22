@@ -1,8 +1,8 @@
 # Module 1 Status
 
-Audited 16 Dec 2026. Updated 18 Dec 2026 after the CMS was activated and verified in development, and 21 Dec 2026 after the admin screens were refined after the security, performance and SEO audit, and after WebP support was added, and after the final automated regression run. Target 28 Dec 2026.
+Audited 16 Dec 2026. Updated 18 Dec 2026 after the CMS was activated and verified in development, and 21 Dec 2026 after the admin screens were refined after the security, performance and SEO audit, and after WebP support was added, after the final automated regression run, and after the Module 1 release preparation. Target 28 Dec 2026.
 
-**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA, the three programme pages, the site settings (header, menu, footer, contact details, social links, default SEO) and the three policies are in the CMS, and Contact enquiries, PGDA enquiries and submitted jobs reach one admin inbox. Submitted jobs can be turned into listings, accounts are managed under Users & Roles, and every change can be read under Audit Logs. **The CMS is active in development**: every public page shows published database content. Production is not set up yet.
+**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA, the three programme pages, the site settings (header, menu, footer, contact details, social links, default SEO) and the three policies are in the CMS, and Contact enquiries, PGDA enquiries and submitted jobs reach one admin inbox. Submitted jobs can be turned into listings, accounts are managed under Users & Roles, and every change can be read under Audit Logs. **The CMS is active in development**: every public page shows published database content. **Development of Module 1 is complete** (section 13). Production is prepared but not set up, so the site is not ready to launch.
 
 **Confirmed scope**
 - Current release: Module 1 only (public website, admin CMS, media, publishing, public enquiries, admin-managed job listings), due 28 Dec 2026.
@@ -298,7 +298,7 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 ### Media and operations
 
 - `public/` is 691 MB and is committed to Git. 235 images exceed 600 KB; the largest is 15.7 MB. Generate web-sized derivatives during import. Keep originals until that is verified.
-- The development database uses the MySQL `root` user. Create a limited user for production.
+- The development database uses the MySQL `root` user. Production uses the limited `adclub_app` account from `scripts/create_app_user.py` (section 13).
 - The frontend working tree has uncommitted deletions under `.claude/skills`. Resolve them before starting feature branches.
 
 ### Security and validation checklist
@@ -315,8 +315,8 @@ Resolved in Phase 1: forgeable admin cookie, empty role tables, mismatched API U
 - [x] Passwords: 12 to 128 characters; resets and changes end sessions
 - [x] Audit log cannot be changed or deleted through the application
 - [x] Production refuses `DEBUG=true` and insecure cookies; API docs are off
-- [x] Security headers on pages and API answers (HSTS and CSP still to add at the proxy)
-- [ ] Database backups
+- [x] Security headers on pages and API answers; CSP from the website in production (tested); HSTS in `deploy/nginx`
+- [x] Database and media backups with an isolated restore check (`scripts/backup.py`); daily timer in `deploy/backup`
 
 ### Decisions needed from the owner
 
@@ -578,7 +578,7 @@ The field is Site Settings → Search and sharing → Sharing image. It accepts 
 
 As in section 10: B1 to B5 (B2, the reverse proxy, most of all for security), `SITE_URL` before the production build, a default share image from the club, and HTTPS with HSTS at the proxy.
 
-## 12. Latest change: final automated regression (21 Dec 2026)
+## 12. Earlier change: final automated regression (21 Dec 2026)
 
 A Playwright browser suite now runs the whole of Module 1 against an isolated copy, with the CMS on. Nothing was committed or deployed. The development database and media were only read. The developer's servers on ports 3000 and 8000 were left alone.
 
@@ -645,3 +645,102 @@ Both changes are attributes only; the design is unchanged.
 - `src/components/sections/contact/ContactSection.tsx`.
 
 **Backend:** `scripts/e2e_environment.py` (new).
+
+## 13. Latest change: Module 1 release preparation (21 Dec 2026)
+
+**Development of Module 1 is complete. The site is not ready to launch.** Production does not exist yet, and the blockers below need the club or the server. None of them needs a code change. Nothing was deployed. During this work the developer committed and pushed "testing 21-12" in both repositories (backend `60db192`, frontend `c2756e8`); the D4 fix and the documents written after it are uncommitted.
+
+**Handover:** `handover/` in the workspace holds:
+- the completion report;
+- the CMS user guide for staff;
+- the client UAT checklist;
+- the pending client requirements;
+- the release review with recommended commits.
+
+The deployment guide and the backup guide are in `adclub-madras-backend/docs/`: `DEPLOYMENT.md` and `BACKUP_AND_RECOVERY.md`. Readiness is in `qa-reports/PRODUCTION-READINESS.md`, and the test evidence in `qa-reports/FINAL-REGRESSION-REPORT.md` section 8.
+
+### Final corrections
+
+- **Upcoming or Recent Events.** The ticket design is unchanged. The homepage heading is the section's **Heading** while an event is on or upcoming, and its new **Heading for recent events** (default "Recent *Events.*") when the tickets show the latest past events. Content saved before the field existed gets the default. `featuredEvents()` returns `{ events, recent }`, and `withEvents()` swaps the heading.
+- **One `h1` per page.** Event and album pages had two (the banner and the title). `PageBanner` takes `pageHeading={false}` there: the headline becomes a `<p>` with the same classes, plus a screen-reader copy. The title is the only `h1`. Banners were compared before and after at 1440 and 375 px, and were pixel-identical. Every public page is now tested for exactly one visible `h1`.
+- **Content Security Policy** (production only, `next.config.ts`): `default-src 'self'`, no `unsafe-eval`, `frame-src` for the Google map, `frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`. `'unsafe-inline'` remains for scripts and styles, which Next.js needs without nonces. The tests found that Zod probes `new Function` in the forms. `src/lib/validators/zod.ts` sets `jitless`, so the Contact, PGDA and Careers forms break no rule.
+
+### Production preparation (`adclub-madras-backend/deploy/`)
+
+- `env/backend.env.example` and `env/frontend.env.example` hold placeholders only; no credential was invented.
+- `systemd/adclub-api.service` runs uvicorn on 127.0.0.1:8000 with `--workers 2 --timeout-keep-alive 75 --proxy-headers --forwarded-allow-ips 127.0.0.1`. `systemd/adclub-web.service` runs `next start` on 127.0.0.1:3000.
+- `nginx/adclubmadras.conf`:
+  - HTTP→HTTPS and www→bare domain redirects; TLS 1.2/1.3; HSTS for two years, without preload.
+  - **`X-Forwarded-For` is overwritten** with `$remote_addr`.
+  - `/api/v1/` goes straight to uvicorn (upstream keep-alive 60 s, below 75 s); `/api/revalidate` is blocked from outside.
+  - Immutable cache for `/_next/static/`; health checks are local only; 25 MB body limit; 120 s proxy timeouts.
+  - **Not executed locally** (no nginx): run `nginx -t` on the server.
+- `scripts/create_app_user.py` makes the limited account:
+  - SELECT/INSERT/UPDATE/DELETE on content tables;
+  - SELECT only on roles, permissions, role_permissions and alembic_version;
+  - SELECT and INSERT only on audit_logs;
+  - `LOCK TABLES` on the database, because account changes lock the Super Admin role row with `SELECT … FOR UPDATE`, which MySQL allows only with UPDATE, DELETE or LOCK TABLES.
+
+  Run it again after a migration adds a table.
+- `scripts/backup.py`:
+  - `create` writes `database.sql.gz` (consistent mysqldump; credentials in a temporary 0600 option file), `media.tar.gz` and `manifest.json` (row counts, file sizes and SHA-256).
+  - `verify` restores into `<DB_NAME>_restore_check` and a scratch folder, compares them with the manifest, and always removes both.
+  - `backup/adclub-backup.timer` runs it daily at 02:00 and keeps 14 days.
+- **Health checks:** `/api/v1/health` and `/api/v1/health/database`.
+- **Super Admin:** `scripts/create_super_admin.py` on the server.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| Backend tests | 488 passed (one new: the recent-events heading) |
+| TypeScript, ESLint | 0 errors; the same 5 warnings |
+| Playwright public, 6 projects | 255 passed, 93 skipped by design, 0 failed |
+| Playwright admin, API as the limited DB account | 54 passed, 0 failed |
+| Production build, empty cache, CMS on | 192 pages (test environment, and real `.env.local` against the test API) |
+| Backup and isolated restore | 116 s and 137 s; 15 tables, 11,973 rows, 6,187 files matched |
+| Alembic on an empty isolated DB | upgrade, check, downgrade base, upgrade, seed_roles: all exit 0 |
+| Forwarded address | Trusted from the local proxy only; a header sent straight to Next.js is passed on, so Next.js must stay on 127.0.0.1 behind nginx |
+| Dependencies | `pip check` clean; `npm audit --omit=dev` 0; one low (`minimatch`) in dev tools |
+
+**Defects fixed:**
+- **D3:** the CSP blocked the forms' Zod probe.
+- **D4:** adding an account failed under the limited DB account.
+
+**Test fixes:**
+- The album test counted the gallery page that Next.js keeps hidden after a client-side navigation. It now counts visible headings.
+
+### Git review (details in `handover/RELEASE-REVIEW.md`)
+
+- **Ignored files:**
+  - Secrets, `.env*` (except the examples), uploads, backups, dumps, coverage and Playwright sessions and reports are ignored.
+  - The backend `.gitignore` gained `.env.*`, `backups/`, `*.sql`, `*.sql.gz`, `*.cnf`, `.coverage` and `htmlcov/`.
+  - No secret is tracked.
+- **Large files:**
+  - The frontend tracks 719 MB under `public/`; `.git` is 672 MB. The largest files are MADDYS 2021 JPEGs of up to 15 MB.
+  - Leave this for a later cleanup; do not rewrite history in this release.
+- **Tooling:** `.agents/skills` and `.claude/skills` (1,647 files) are developer tooling.
+- **Migrations:** one line, head `e8b2d4f7a1c3`.
+- **Commits:** the developer's "testing 21-12" commit was reviewed: no secrets, dumps or sessions in it. It also includes `e2e/vis.mjs`, a temporary helper now deleted in the working tree. Recommended: one backend commit (D4 fix and docs) and one frontend commit (README, helper removal), then tag `v1.0.0` after sign-off, **after approval**.
+
+### Remaining production blockers
+
+| # | Blocker | Owner |
+|---|---|---|
+| 1 | Domain (`SITE_URL`, `FRONTEND_ORIGIN`, nginx `server_name`) and a server | Club |
+| 2 | Production Super Admin address and staff list (B1) | Club |
+| 3 | Server setup by `DEPLOYMENT.md`: secrets, `adclub_app`, media folder, content move (restore of a development backup recommended), TLS certificate, `nginx -t`, clean build, backup timer and off-server copies | Developer, after 1 and 2 |
+| 4 | SMTP and alert recipients. Optional for launch; staff check Enquiries until then | Club |
+| 5 | Approvals: Recent Events, its introduction text, gallery period (B5), PGDA copy, About heading, colour contrast, share image, social URLs, Maddy's 2025 PDF | Club |
+| 6 | Client UAT and sign-off | Club |
+| 7 | Release commits, tag and deployment | Developer, after approval |
+
+**Changed files:**
+- **Backend:**
+  - `app/modules/content/homepage.py`, `fields.py` (hint), `scripts/homepage_content.py`, `tests/test_homepage.py`.
+  - New: `scripts/create_app_user.py`, `scripts/backup.py`, `deploy/`, `docs/DEPLOYMENT.md`, `docs/BACKUP_AND_RECOVERY.md`.
+  - `scripts/e2e_environment.py` (limited account and its checks), `.gitignore`.
+- **Frontend:**
+  - `PageBanner.tsx`, the event and album pages, `events.service.ts`, `homepage.service.ts`, `lib/cms/homepage.ts`, `types/homepage.ts`, `data/homepage.ts`.
+  - `next.config.ts`; `src/lib/validators/` (new `zod.ts`).
+  - `e2e/`: new `public/csp.spec.ts` and `admin/csp.spec.ts`; `support/public.ts`, `public/details.spec.ts`, `public/upcoming-events.spec.ts`, `admin/cms.spec.ts`, `admin/media.spec.ts` and `run.mjs`.

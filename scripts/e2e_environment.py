@@ -105,6 +105,9 @@ def create_app_user(target: str, password: str) -> None:
     limited = create_engine(settings.DATABASE_URL.set(database=target, username=APP_USER, password=password))
     with limited.connect() as connection:
         connection.execute(text("SELECT COUNT(*) FROM audit_logs"))
+        # What the API does when accounts change: lock the Super Admin role row.
+        connection.execute(text("SELECT id FROM roles WHERE code = 'super_admin' FOR UPDATE"))
+        connection.rollback()
         for refused in ("UPDATE audit_logs SET action = action", "DELETE FROM audit_logs", "UPDATE roles SET name = name",
                         "ALTER TABLE users ADD COLUMN e2e_probe INT", "DROP TABLE enquiries"):
             try:

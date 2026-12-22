@@ -4,7 +4,8 @@ The account may read and change content, but cannot alter tables, change roles o
 history:
 
 - audit_logs: SELECT and INSERT only, so the audit log cannot be changed or deleted;
-- roles, permissions, role_permissions, alembic_version: SELECT only;
+- roles, permissions, role_permissions, alembic_version: SELECT only (and LOCK TABLES on the
+  database, which a locking read of roles needs; it changes no data);
 - every other table: SELECT, INSERT, UPDATE, DELETE.
 
 Migrations (`alembic upgrade head`) and the seed and import scripts run with a separate
@@ -48,6 +49,11 @@ def plan(database: str, user: str, host: str, tables: list[str]) -> list[str]:
         # Start from nothing, so that a re-run also takes away rights given by hand
         f"REVOKE ALL PRIVILEGES, GRANT OPTION FROM {account}",
         *grants(database, tables, account),
+        # Changes to accounts wait for each other by locking the Super Admin role row
+        # (SELECT ... FOR UPDATE, users/service.py). MySQL allows a locking read only with
+        # UPDATE, DELETE or LOCK TABLES as well; LOCK TABLES changes no data, so roles stay
+        # read-only.
+        f"GRANT LOCK TABLES ON `{database}`.* TO {account}",
     ]
 
 
