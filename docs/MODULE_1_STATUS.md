@@ -1164,7 +1164,7 @@ committed or deployed.
 - The user confirms the three emails arrived and the logo shows in their inbox, including in Outlook and on a phone.
 - The six test enquiries (#1 to #3 and #7 to #9) can be deleted or marked as spam in the CMS.
 
-## 22. Latest change: form and email integration finalised (22 Dec 2026)
+## 22. Earlier change: form and email integration finalised (22 Dec 2026)
 
 **Inbox verification:** the user confirmed that the three "HTML TEST" emails from §21 arrived in the approved inbox. No further emails were sent.
 
@@ -1194,3 +1194,34 @@ committed or deployed.
 - Approval to push the prepared commits.
 - Production mail settings from the club (D1–D3).
 - Deployment.
+
+## 23. Latest change: website fixes from the owner's review (22 Dec 2026)
+
+**1. PGDA buttons turned solid black on hover.**
+- Affected: "Reserve Your Seat", the phone number, "Submit Enquiry", and the header's "Home" button.
+- The hover filled them with ink, the same colour as their offset edge, so they read as one black block.
+- They now stay yellow on hover and press toward their edge. Keyboard focus looks the same.
+- Files: `pgdam/pgda-ui.tsx` (`OffsetButton`, yellow tone) and `pgdam/PgdaHeader.tsx`.
+
+**2. About page: "GROWN STRONGER." missing until the page was reloaded.**
+- Reproduced by arriving at About from another page of the site. Both words stayed below their masks.
+- Cause: GSAP kept a `y` offset from an earlier run of the reveal. The words rose to `yPercent: 0`, but that offset still hid them.
+- Fix: the reveal starts from `y: 0` as well, as the headline's rise in the same file already did (`useJourneyAnimation.ts`).
+- Checked at 1440 px: in view after a direct load, after navigating from the homepage, Events, PGDA and Contact (each from the top and scrolled), and after going back to About.
+
+**3. Homepage: "Recent Events" is now "Upcoming Events".**
+- The owner asked for the homepage to say "Upcoming Events" even when the tickets show past events.
+- The default of the CMS field "Heading for recent events" is now `Upcoming *Events.*` (`app/modules/content/homepage.py`). The stored content has no value of its own for it, so no CMS content was changed. Editors can still set another heading for past events.
+- The frontend's fallback copy (`src/data/homepage.ts`) matches.
+- Tests updated to the new requirement:
+  - `tests/test_homepage.py`: the default;
+  - `e2e/admin/cms.spec.ts`: the heading after the test event is removed;
+  - `e2e/public/upcoming-events.spec.ts`: no longer requires the two headings to differ.
+
+**Checks:**
+- `tests/test_homepage.py`: 31 passed.
+- TypeScript: no errors. ESLint on the changed files: 0 errors; one existing warning in `PgdamDesign.tsx`.
+- Browser checks on the development site, at 1440 px, as above.
+- The two changed Playwright specs have not been run: they need the e2e environment.
+
+**Not committed.**
