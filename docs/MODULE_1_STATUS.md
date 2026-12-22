@@ -1,8 +1,8 @@
 # Module 1 Status
 
-Audited 16 Dec 2026. Updated 18 Dec 2026 after the CMS was activated and verified in development, and 21 Dec 2026 after the admin screens were refined after the security, performance and SEO audit, and after WebP support was added, after the final automated regression run, and after the Module 1 release preparation. Target 28 Dec 2026.
+Audited 16 Dec 2026. Updated 18 Dec 2026 after the CMS was activated and verified in development, and 21 Dec 2026 after the admin screens were refined after the security, performance and SEO audit, and after WebP support was added, after the final automated regression run, after the Module 1 release preparation, and 22 Dec 2026 after the staging deployment preparation, the move to a native PM2 deployment, the enquiry email work, its final validation and the SMTP set-up. Target 28 Dec 2026.
 
-**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA, the three programme pages, the site settings (header, menu, footer, contact details, social links, default SEO) and the three policies are in the CMS, and Contact enquiries, PGDA enquiries and submitted jobs reach one admin inbox. Submitted jobs can be turned into listings, accounts are managed under Users & Roles, and every change can be read under Audit Logs. **The CMS is active in development**: every public page shows published database content. **Development of Module 1 is complete** (section 13). Production is prepared but not set up, so the site is not ready to launch.
+**Summary:** Authentication, roles, the admin shell, the media library and the publishing core work end to end. The public UI is mostly complete. The homepage, About Us, the events calendar with its 103 events, the gallery with its 50 albums and 1,834 photographs, the membership page, careers with its job listings, the 58 press articles, the Headline newsletters, PGDA, the three programme pages, the site settings (header, menu, footer, contact details, social links, default SEO) and the three policies are in the CMS, and Contact enquiries, PGDA enquiries and submitted jobs reach one admin inbox. Submitted jobs can be turned into listings, accounts are managed under Users & Roles, and every change can be read under Audit Logs. **The CMS is active in development**: every public page shows published database content. **Development of Module 1 is complete** (section 13). Production is prepared but not set up, so the site is not ready to launch. Staging is prepared and waits for server details (section 14).
 
 **Confirmed scope**
 - Current release: Module 1 only (public website, admin CMS, media, publishing, public enquiries, admin-managed job listings), due 28 Dec 2026.
@@ -20,7 +20,7 @@ Audited 16 Dec 2026. Updated 18 Dec 2026 after the CMS was activated and verifie
 | FastAPI app, CORS, settings | Done | `app/main.py`, `app/core/config.py` |
 | Routes | Done | Health, `/auth/*`, `/admin/roles`, `/admin/permissions`, `/admin/users/*`, `/admin/audit-logs`, `/admin/dashboard/summary`, `/admin/media/*`, `/admin/content/*`, `/admin/enquiries`, public `/media/*`, `/content/{slug}`, `POST /enquiries/pgda` `POST /enquiries/contact` and `POST /enquiries/job` |
 | MySQL connection | Done | MySQL 8.0.46, connects successfully |
-| Alembic | Done | At head `e8b2d4f7a1c3`; `alembic check` finds no drift (21 Dec 2026) |
+| Alembic | Done | At head `f4a7c2e9b1d5` (enquiry email tracking, 22 Dec 2026); `alembic check` finds no drift on a new database |
 | User, role, permission models | Done | 4 admin roles and 14 permissions seeded |
 | Password hashing | Done | Argon2, `app/core/security.py` |
 | Login, sessions, permission checks | Done | `app/modules/auth/` |
@@ -646,7 +646,7 @@ Both changes are attributes only; the design is unchanged.
 
 **Backend:** `scripts/e2e_environment.py` (new).
 
-## 13. Latest change: Module 1 release preparation (21 Dec 2026)
+## 13. Earlier change: Module 1 release preparation (21 Dec 2026)
 
 **Development of Module 1 is complete. The site is not ready to launch.** Production does not exist yet, and the blockers below need the club or the server. None of them needs a code change. Nothing was deployed. During this work the developer committed and pushed "testing 21-12" in both repositories (backend `60db192`, frontend `c2756e8`); the D4 fix and the documents written after it are uncommitted.
 
@@ -744,3 +744,453 @@ The deployment guide and the backup guide are in `adclub-madras-backend/docs/`: 
   - `PageBanner.tsx`, the event and album pages, `events.service.ts`, `homepage.service.ts`, `lib/cms/homepage.ts`, `types/homepage.ts`, `data/homepage.ts`.
   - `next.config.ts`; `src/lib/validators/` (new `zod.ts`).
   - `e2e/`: new `public/csp.spec.ts` and `admin/csp.spec.ts`; `support/public.ts`, `public/details.spec.ts`, `public/upcoming-events.spec.ts`, `admin/cms.spec.ts`, `admin/media.spec.ts` and `run.mjs`.
+
+## 14. Earlier change: staging deployment preparation (22 Dec 2026)
+
+**Not deployed.** The deployment waits for the server details listed in `docs/STAGING_DEPLOYMENT.md`, section 10. No credentials were invented. No feature or design changed.
+
+- **Release:** backend `7d79278` and frontend `1423aab` ("final"), both clean and the same as origin/main.
+- **New files:**
+  - `docs/STAGING_DEPLOYMENT.md`: the plan for items 1 to 10, including content transfer, Super Admin, page refreshes, smoke tests, rollback, and what is needed from the club and host.
+  - `deploy/nginx/adclubmadras-staging.conf`: the production file plus a staging password, noindex and a short HSTS.
+  - `scripts/smoke_test.py`: about 40 read-only checks from outside the server.
+- **Defect found and fixed (D5):** both nginx files failed `nginx -t` on nginx 1.24, the Ubuntu 24.04 version, with `unknown directive "http2"`. They now set `http2` on the `listen` line.
+- **Guide fix:** `DEPLOYMENT.md` section 7 ran `nginx -t` before the certificate existed. It now issues the certificate first, then moves renewal to the webroot.
+- **Tested in Docker** with nginx 1.24 and 1.27, in front of a production build and the API with `APP_ENV=production`:
+  - `nginx -t` passed for both files on both versions.
+  - The smoke test passed every check through both files.
+  - A forged `X-Forwarded-For` was replaced by the real address.
+  - Admin login, the dashboard and logout worked behind the staging password, with a `Secure` cookie.
+  - The page-refresh hook answered 200 with the right secret and 401 with a wrong one.
+- **Uncommitted:**
+  - Changed: `deploy/nginx/adclubmadras.conf` and `docs/DEPLOYMENT.md`.
+  - New: the three files above.
+
+## 15. Earlier change: native VPS deployment with PM2 (22 Dec 2026)
+
+**Not deployed, tagged, committed or pushed.** The application code and UI are unchanged.
+
+The deployment is native on Ubuntu 24.04, with no Docker or Docker Compose anywhere. The API
+runs in a Python virtual environment under uvicorn, the website runs under Node.js, PM2 runs
+both, and MySQL, nginx with certbot, and `/srv/adclub/media` complete the stack.
+
+- **Docker:** no deployment file or step needed Docker. It had only supplied nginx binaries for the local nginx test on 22 Dec (section 14). The guides now say so, and that test's results are kept.
+- **New `deploy/pm2/ecosystem.config.js`** defines `adclub-api` (`.venv/bin/python -m uvicorn`, 2 workers, keep-alive 75 s, proxy headers trusted from 127.0.0.1 only) and `adclub-web` (`next start`). Both bind to 127.0.0.1.
+  - It reads `/etc/adclub/api.env` and `web.env` literally, and refuses to start while a `<…>` placeholder is left.
+  - Optional `ADCLUB_*` overrides allow a staging copy on the same server.
+- **Removed:** `deploy/systemd/adclub-api.service` and `adclub-web.service`. The backup stays a systemd timer.
+- **Guides updated:**
+  - `DEPLOYMENT.md`: the stack, packages, section 6 rewritten for PM2 (start order, `pm2 save`/`startup`, `.pm2` mode 700, log rotation), checks, update, rollback and monitoring.
+  - `BACKUP_AND_RECOVERY.md`: restore steps use `pm2 stop`/`start`.
+  - `STAGING_DEPLOYMENT.md`: sections 1, 3, 6 and 9, plus a new section 11 with 19 checks that need the VPS.
+  - `qa-reports/PRODUCTION-READINESS.md`: B2 and B9.
+- **Unchanged:** secure cookies, the CSRF Origin check, the CSP, the trusted-proxy rule, migrations, backup and restore.
+- **Tested locally with PM2 6, without nginx:**
+  - Both processes ran `online`, bound to 127.0.0.1 only, and came back `online` after `startOrReload --update-env`.
+  - The env reader kept comma lists whole and refused a leftover placeholder.
+  - The API ran in production mode: `/docs` answered 404.
+  - A login from a foreign `Origin` was refused with 403. With the site's `Origin` it returned 200, with a `Secure; HttpOnly; SameSite=Lax` cookie.
+  - A forwarded address sent from 127.0.0.1 was logged as the real one.
+  - The CSP header was present, and a media file was served from `MEDIA_ROOT`.
+  - The refresh hook answered 200 with the right secret and 401 with a wrong one, and the API's own refresh call was confirmed by the website.
+- **Windows-only adjustment:** the local run used `python.exe` in a scratch copy of the PM2 file. Ubuntu runs the file unchanged.
+- **Uncommitted:**
+  - New: `deploy/pm2/` and the three section 14 files.
+  - Deleted: `deploy/systemd/`.
+  - Changed: `deploy/nginx/adclubmadras.conf`, `docs/DEPLOYMENT.md`, `docs/BACKUP_AND_RECOVERY.md` and this file.
+
+## 16. Earlier change: form submissions and email to staff (22 Dec 2026)
+
+**State:** all three forms save to MySQL and show under Admin → Enquiries, as before. Each
+new enquiry is now emailed with its details to the recipients of its form. Delivery is tracked
+on the enquiry and retried. Real delivery waits for the club's mail server (D1 and D2):
+none was invented. Nothing was committed or deployed.
+
+**Already working, checked and kept:**
+- The Contact, PGDA and Careers (Post a Job) forms post to `/api/v1/enquiries/contact`, `/pgda` and `/job`.
+- Validation, the hidden trap field, the 2-second minimum and the limits (20 per address per hour, 3 per person per day) are unchanged.
+- Repeated identical submissions are stored once.
+- Spam is kept but marked as spam.
+- The success and error messages on the forms are unchanged.
+- The Careers approval workflow is unchanged. A submitted job is published only after a draft listing is made from it and approved.
+
+**Changed (backend):**
+- `notify.py`:
+  - The email now carries the details: name or company, email, phone, PGDA profile or job title, the message or job details, the time received in IST, and a link to the admin. Reply-To is the sender.
+  - Recipients: `ENQUIRY_NOTIFY_EMAILS_CONTACT`, `_PGDA` and `_JOB`. A form whose own list is empty uses `ENQUIRY_NOTIFY_EMAILS`.
+  - `SMTP_SSL=true` supports port 465.
+  - Line breaks are stripped from the headers.
+- **Tracking:** new columns `notify_status` (pending, sending, sent, failed, off), `notify_attempts`, `notify_error` and `notify_attempted_at`, added by migration `f4a7c2e9b1d5`. The enquiry is committed before the email is tried, and the email runs after the answer to the visitor.
+- **Never twice:** an attempt first claims the row (pending or failed to sending) in one UPDATE. A second attempt at the same moment finds nothing to send.
+- **Retries:** new `scripts/retry_notifications.py`, run every 15 minutes by PM2 (`adclub-notify-retry`), 5 attempts at most. An attempt cut short is retried after 15 minutes. `--list` shows what is due.
+- **Admin:** the enquiry list returns the three status fields. The enquiry window shows an "Email alert" line: Sent, Not sent with the mail server's reason, or email is not set up.
+- **Enquiry search (D6):** digits are matched against phone numbers only when the search holds no letters. Before this, searching an email address also matched any phone number that contained its digits. This made the browser test "robots are kept but marked as spam" fail now and then. Covered by a unit test.
+- **Defect found and fixed during testing (D7):** run on its own, the retry script could not save the outcome after sending, because not every table was loaded. The email would have been sent a second time 15 minutes later. It now loads every table, and a test runs it in a separate process.
+- **Privacy:** these emails put personal details into the recipients' mailboxes, as requested. The earlier test that asserted "no personal details" was replaced by tests of the new content. `DEPLOYMENT.md` advises club addresses and TLS only.
+
+**Changed (frontend):** only the admin enquiry window, with one new "Email alert" line in the existing list style. The `EnquiryItem` type gained the three fields. The public forms are unchanged.
+
+**Tests:**
+- **Backend:** 26 files, 5 shards. 501 passed and 1 failed. The failure is `test_homepage.py::test_upcoming_events_has_a_heading_for_recent_events`, caused by an uncommitted change made outside this task: in `app/modules/content/homepage.py`, the recent-events heading default was changed to "Upcoming *Events.*" and its label to "Heading for upcoming events". It is left as found, for the developer to confirm.
+- **New `tests/test_enquiry_emails.py`:** 15 tests. They cover the details in the email, the recipients per form, that the job approval still waits, a recorded failure retried once, the attempt limit, interrupted and in-progress attempts, duplicate submissions, email turned off, spam, SSL, header injection, the admin fields, the retry command, and the retry running in its own process.
+- **Migration:** on a new database, upgrade, check, downgrade, upgrade and check each exited 0. Applied to the development and e2e databases.
+- **Browser, end to end:**
+  - The setup:
+    - the API ran under the limited `e2e_app` account;
+    - a real SMTP exchange went to a local capture server (127.0.0.1:2526, with login);
+    - each form had its own recipient list.
+  - `e2e/admin/enquiries.spec.ts` with setup: 10 passed. It fills the Contact, PGDA and Careers forms in the browser, finds each enquiry in the admin, and runs the job approval and rejection.
+  - Captured emails:
+    - Contact went to office@, PGDA to pgda@, and both jobs to careers@, each once, with the details and Reply-To.
+    - The four spam enquiries were not emailed.
+  - Outage:
+    - With the mail server stopped, the enquiry was saved with `failed` and the server's reason.
+    - Once the server was back, the retry sent it once (`sent`). A second retry sent nothing.
+    - The admin window showed "Email alert: Sent …".
+- **Frontend:** `tsc` and ESLint report 0 errors.
+- **Not yet tested:** delivery to a real mailbox through the club's mail server. It needs D1 and D2 (`STAGING_DEPLOYMENT.md`, section 11, checks 20 and 21).
+
+**Uncommitted:**
+- **Backend:**
+  - `app/core/config.py`, `app/modules/enquiries/{model,notify,service,router,schemas}.py`;
+  - new migration `f4a7c2e9b1d5`;
+  - new `scripts/retry_notifications.py`;
+  - `deploy/pm2/ecosystem.config.js`, `deploy/env/backend.env.example`, `.env.example`;
+  - tests (`test_enquiry_emails.py` new; `test_contact_enquiries.py`, `test_enquiries.py`);
+  - docs.
+- **Frontend:** `EnquiryDetails.tsx`, `types/admin.ts`, a comment in `e2e/run.mjs`, and the earlier PGDA focus-ring fix in `EnquiryForm.tsx`.
+
+## 17. Earlier change: final enquiry and SMTP validation (22 Dec 2026)
+
+**Result:** development is complete for the forms and email. Every automated check passes.
+Real delivery to a club mailbox waits for the club's mail server, recipients and mail domains
+(D1 to D3). No credentials were invented, and no email went to a real recipient. Nothing was
+committed or deployed.
+
+**1–2. Failing homepage test (investigated, behaviour restored):**
+- **Cause:** `test_upcoming_events_has_a_heading_for_recent_events` failed because of an uncommitted edit to `app/modules/content/homepage.py` made outside these tasks on 22 Dec at 11:51. It changed the default of the "recent events" heading to "Upcoming *Events.*" and its label to "Heading for upcoming events".
+- **Impact on the site:** the published homepage section has no saved recent heading, so the default is shown. While only past events are shown, the homepage would have read "Upcoming Events" over past events. That is against the approved rule: "Upcoming Events" when an event is coming up or on, "Recent Events" for past events.
+- **Fix:** the file was restored to the committed version. The test was not changed. The homepage again reads "Recent Events." over past events, and the browser check passed.
+- **Backup of the edit:** `C:/Users/Lap1623/AppData/Local/Temp/claude/s/141978100085/scratchpad/homepage-uncommitted.patch`. To show different wording, editors change "Heading for recent events" in the CMS. No code change is needed.
+
+**4. Migration `f4a7c2e9b1d5`:**
+- On a new database: `upgrade head`, `check` ("No new upgrade operations detected"), `downgrade base`, `upgrade head` and `check` each exited 0.
+- The columns are `notify_status` VARCHAR(10) NULL, `notify_attempts` SMALLINT NOT NULL DEFAULT 0, `notify_error` VARCHAR(255) NOT NULL DEFAULT '' and `notify_attempted_at` DATETIME NULL, with index `ix_enquiries_notify_status`.
+- The development database is at head `f4a7c2e9b1d5`, the only head.
+- The limited account (`e2e_app`) read and wrote the new columns during the browser run.
+
+**5. SMTP settings and retry job:**
+- The settings are `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_STARTTLS` and `SMTP_SSL`, plus the recipient lists `ENQUIRY_NOTIFY_EMAILS[_CONTACT|_PGDA|_JOB]` and the new `ENQUIRY_NOTIFY_ALLOWED_DOMAINS`.
+- They are documented in `.env.example`, `deploy/env/backend.env.example` and `DEPLOYMENT.md`.
+- PM2 `adclub-notify-retry` runs `python -m scripts.retry_notifications` with `cron_restart */15 * * * *` and `autorestart false`, from `backend/` with `api.env`. Its definition was loaded from `ecosystem.config.js` and checked.
+
+**6. Duplicates and recovery (tests):**
+- Four workers sending the same enquiry at once delivered exactly one email.
+- A crash mid-send, after the enquiry was claimed and before the result was saved:
+  - The enquiry stays blocked while the attempt may still be running.
+  - After 15 minutes it is marked "The attempt was interrupted", and the next retry sends it once.
+- Identical submissions are stored once and emailed once.
+- Retries stop after 5 attempts.
+
+**7. Errors expose nothing sensitive (fixed):**
+- The failure reason stored and shown to staff is now a fixed sentence per error kind, for example "The mail server refused the sign-in (code 535). Check SMTP_USERNAME and SMTP_PASSWORD." Before, it repeated the mail server's own text, which can name accounts, hosts or addresses.
+- The log carries the same sentence, plus the enquiry number.
+- Tests confirm that no password, account, host, IP address, recipient or sender detail appears in the stored reason or the log.
+- Start-up errors in the settings now hide all values (`hide_input_in_errors`). Before, a pydantic error could print part of the raw settings, which could include a password. This is covered by a test.
+
+**8. Club addresses and TLS only (new rules):**
+- **Approved domains:** with a mail server and any recipient set, `ENQUIRY_NOTIFY_ALLOWED_DOMAINS` is required, and every recipient must be a plain address at one of those domains. Otherwise the API refuses to start and names the address.
+- **TLS:** STARTTLS or SSL must be on, and the certificate and host name are now verified. Python's `smtplib` does not verify them by default. A server that does not offer STARTTLS gets nothing.
+- **Local relay:** only a relay on 127.0.0.1 may skip TLS, and never in production.
+- **Checked again at send time:** a setting changed while the API runs cannot get round the rules. The email is recorded as off.
+- **Tests:** 9 settings tests, plus a live start-up check with a `gmail.com` recipient and with TLS off, which was refused both times.
+
+**9. Regression:**
+
+| Check | Result |
+|---|---|
+| Backend pytest, 26 files in 5 shards | **523 passed, 0 failed** (74 + 184 + 113 + 61 + 91) |
+| `tests/test_enquiry_emails.py` | 36 tests, all passed |
+| TypeScript `tsc --noEmit` | 0 errors |
+| ESLint | 0 errors, 5 warnings (the same as before) |
+| Production build from an empty `.next` | exit 0, 192 pages |
+
+**10. The three forms in the browser:**
+- **Setup:** a clean production build. The API ran under the limited `e2e_app` account, with SMTP to a local capture server, approved domain `example.org`, and a list per form.
+  - Contact went to `office@`, PGDA to `pgda@`, and Careers to `careers@example.org`.
+- `e2e/admin/enquiries.spec.ts` with setup: **10 passed**. It covers:
+  - the Contact, PGDA and Careers forms, filled in the browser, with their success messages;
+  - each enquiry in Admin → Enquiries under its form;
+  - spam handling;
+  - the job draft, approval and rejection.
+- **Emails captured:** 5, each once, to the right list, with the details and Reply-To. Contact ×2 went to office@, PGDA to pgda@, and Careers ×2 to careers@. The 4 spam submissions were not emailed. Every row reads `sent`, attempt 1.
+- **Homepage and public pages (desktop Chromium):** **29 passed**, from the upcoming-events, CSP and page specs.
+
+**Pending configuration (club):**
+- **D1:** SMTP host, port, user, password and from-address.
+- **D2:** the recipients for each form.
+- **D3:** the club's mail domains, and confirmation that the server supports TLS.
+- **Then:** one real test per form, with approval to send to those addresses (`STAGING_DEPLOYMENT.md`, section 11, checks 20 and 21). Check SPF and DKIM for the from-domain with the mail provider.
+
+**Uncommitted (in addition to section 16):**
+- `app/core/config.py` (domain and TLS rules, hidden input in errors) and `app/modules/enquiries/notify.py` (verified TLS, fixed error sentences, check at send time);
+- `tests/test_enquiry_emails.py`;
+- `.env.example`, `deploy/env/backend.env.example` and `docs/DEPLOYMENT.md`;
+- `qa-reports/PRODUCTION-READINESS.md` (B11) and `handover/PENDING-CLIENT-REQUIREMENTS.md` (new D3).
+- `app/modules/content/homepage.py` is back at its committed version.
+
+## 18. Earlier change: SMTP set-up in development (22 Dec 2026)
+
+**State:**
+- The development backend runs again with the mail server configured.
+- No test email has been sent: the recipient lists are deliberately empty until approved test addresses are given.
+- No database record or application code was changed, and nothing was committed.
+
+**What happened:**
+- The backend `.env` had been saved at 14:20 with only the mail settings, so the API could not load its database settings.
+- When an edit to `notify.py` reloaded the API, it stopped. The site on port 3000 stopped answering with it.
+
+**How it was rebuilt** (no value printed):
+- **Development settings:** restored from VS Code's local history copy of 27 Nov. The database account was checked against `adclub_madras_db` first.
+- **Added:** `FRONTEND_INTERNAL_URL=http://127.0.0.1:3000`, and `REVALIDATE_SECRET` copied from the frontend's `.env.local`. They match.
+- **Kept:** the mail block, unchanged.
+- **Backup:** the previous file is kept outside both repositories, in the session scratchpad. `.env` is still ignored by Git (`.gitignore:5`).
+- **Check:** all 25 keys are read by `config.py`, the settings load, and the mail rules find no problem.
+
+**Mail settings (development):**
+- Server: `mail.ayatiworks.com:465`, `SMTP_SSL=true`, `SMTP_STARTTLS=false`.
+- Approved domain: `ayatiworks.com`.
+- Sender shown as **Ad Club Madras**, from the new `SMTP_FROM_NAME` setting (default "Ad Club Madras"), whatever name the account carries.
+- A connection test, which sent nothing: TLS 1.3, the certificate for mail.ayatiworks.com verified (valid until 4 Mar 2027), and the sign-in accepted.
+
+**Checks after the restart:**
+- **API:** restarted by its own reloader in the developer's terminal. `/health` and `/health/database` both answered "healthy".
+- **Alembic:** current and head are both `f4a7c2e9b1d5`.
+- **Site on port 3000** (`CMS_ENABLED=true`, API at 127.0.0.1:8000):
+  - `/`, `/about`, `/events`, `/gallery`, `/contact`, `/careers`, `/pgda/2026-2027` and `/login` answered 200.
+  - `/admin/dashboard` redirected to sign-in without a session (307).
+  - The homepage reads "Recent Events.".
+- **Published content:** the API serves 9 published homepage sections, and the database holds 375 published sections.
+- **Admin:** one active user, who is a Super Admin. `/auth/me` answers 401 without a session.
+  - Signing in was not tried: it needs that person's password, and a failed attempt would write a login record.
+- **Page refresh:** the hook answered 200 with the shared secret and 401 with a wrong one.
+
+**Test fix:**
+- With a mail server in `.env`, 9 email tests picked up the developer's settings: SSL on, and a real host.
+- A new automatic fixture in `tests/conftest.py` now resets every mail setting to its built-in default for each test, so no test can reach a real mail server.
+- Full backend suite: **524 passed, 0 failed** (74 + 185 + 113 + 61 + 91).
+
+**Pending:**
+- The approved test recipient addresses, which must be `@ayatiworks.com`.
+- Then one real test per form: Contact, PGDA and Careers.
+
+## 19. Earlier change: live SMTP test of all three forms (22 Dec 2026)
+
+**Set-up:**
+- Mail server: `mail.ayatiworks.com`, port 465, SSL.
+  - Certificate checked: TLS 1.3, valid for that host until 4 Mar 2027.
+  - Sign-in accepted. The check sent no mail.
+- Recipients: every form sends to one approved `@ayatiworks.com` address.
+  - The allowed domain is `ayatiworks.com`.
+  - The sender is shown as "Ad Club Madras".
+- The development API restarted at 14:38 and loaded these settings. The `.env` file was saved at 14:37.
+
+**Test:** at 14:40 IST, one labelled enquiry was sent from each form on the local site.
+- The forms were filled in a real browser.
+- Senders used `@example.com` addresses. They appear only as Reply-To, and no mail goes to them.
+
+| # | Form | Saved as | Email | Attempts | Error |
+|---|------|----------|-------|----------|-------|
+| 1 | Contact | new | sent | 1 | none |
+| 2 | PGDA | new | sent | 1 | none |
+| 3 | Careers | new, logo stored | sent | 1 | none |
+
+**Email content:** each message was rebuilt from its saved enquiry and checked.
+- **From:** "Ad Club Madras".
+- **To:** only the approved address, one recipient.
+- **Reply-To:** the person who filled in the form. For Careers, this is the posting email under the company name.
+- **Subjects:**
+  - "New Contact form message: SMTP TEST - Contact"
+  - "New PGDA course enquiry: SMTP TEST - PGDA"
+  - "New Job submission: SMTP Test (please ignore)"
+- **Bodies** carry every submitted detail and the time received (IST). Each ends with a link to the admin area.
+  - Contact includes the company and the message.
+  - PGDA includes the profile.
+  - Careers includes the job title, type, location, application email and description, and says the logo is in the admin area.
+
+**Duplicates:**
+- Each enquiry was attempted once.
+- The retry job reports "No enquiry emails are due".
+- Each send is claimed in the database before it goes out, so the retry job cannot send it a second time.
+
+**Fix found by this test:**
+- The opening line of the PGDA email read "A new pgda course enquiry".
+- It now keeps the acronym: "A new PGDA course enquiry".
+- Two test assertions were added.
+- The enquiry tests pass: 106 passed.
+
+**Admin CMS:**
+- Without sign-in, the admin enquiries list answers 401.
+- The three enquiries are in the database the admin area reads.
+- The admin view itself still needs the Super Admin to sign in and look.
+
+**Pending:**
+- The user confirms that the three emails arrived in the approved inbox.
+- The user checks the three enquiries, and the "Email alert: Sent" row, at `/admin/enquiries`.
+- The three test enquiries are development data. They can be deleted or marked as spam in the admin area afterwards.
+
+## 20. Earlier change: branded HTML email templates (22 Dec 2026)
+
+**What changed:**
+- Each staff alert is now `multipart/alternative`.
+  - The plain-text part stays the fallback. It gains a "Status: Pending approval" line for Careers.
+  - The branded HTML part comes second, so clients that can show it do.
+- Unchanged: subject, From, To and Reply-To; TLS; claim-then-send; retries; delivery tracking; database schema; CMS; public forms.
+
+**Files:**
+- `app/modules/enquiries/email_templates/`:
+  - `base.html`: header with logo, content area, footer;
+  - `contact.html`, `pgda.html`, `job.html`: one per form.
+- `app/modules/enquiries/email_html.py`: fills the templates and escapes every submitted value.
+- `app/modules/enquiries/notify.py`:
+  - `content_of(enquiry)` reads the stored values;
+  - `compose()` adds the HTML part.
+- Frontend `public/brand/adclub-logo-email.png`: a PNG of the existing logo, in its own black, rendered from `adclub-logo.svg` at 3×. Email clients do not show SVG.
+
+**Design:**
+- The website's own colours, changed at the user's request from the olive and cream in the brief:
+  - yellow header (#FEC902) with the black logo, as in the site header;
+  - cream page (#FBEDCE);
+  - green footer (#0F6546) with the club name in yellow;
+  - green links;
+  - ivory (#FFFAE5) summary and notice boxes;
+  - a yellow "Pending approval" badge.
+- White content area, at most 600 px wide.
+- Arial/Helvetica only; no web fonts.
+- Each email shows:
+  - a summary box with the reference number (the enquiry's id), the time received in IST, and for Careers a "Pending approval" badge;
+  - a table of the submitted fields;
+  - the message or job description, with its line breaks kept;
+  - for Careers, a pending-approval note.
+- No CMS button or link, removed at the user's request.
+  - The email carries every submitted detail, and Reply answers the sender.
+  - The CMS has no page for a single enquiry, so a link could only open the list.
+  - The Careers note still says that approval happens in the CMS.
+- Email addresses and phone numbers are links. Nothing else a visitor typed is.
+
+**Compatibility:**
+- Tables only, every one `role="presentation"`.
+- Inline styles. The only `<style>` block is the phone layout, which stacks label over value below 620 px.
+- Outlook gets its own conditional blocks: a fixed 600 px table and the Arial font.
+- No scripts, web fonts, linked stylesheets, flex or grid.
+- The logo URL and the site link on it are absolute, built from `FRONTEND_ORIGIN`. In production that is `https://www.adclubmadras.com`.
+- The uploaded company logo is never linked: it is private, so the email only says it is in the CMS.
+
+**Checked:**
+- HTML and `.eml` were rendered for the three real test enquiries (#1 to #3) and for one made-up job full of special characters: `<script>`, `<img onerror>`, quotes, `&`, Tamil, ₹, emoji.
+- All were viewed at 800 px and 375 px. Every special character showed as text and nothing ran.
+- The email tests (`tests/test_enquiry_emails.py`) went from 37 to 45. They check:
+  - the multipart order and the plain-text fallback;
+  - each form's fields, and "Pending approval" on Careers only;
+  - escaping;
+  - that the logo file is not exposed;
+  - absolute URLs, and no CMS link;
+  - the email-client rules above.
+- The existing content checks read the plain-text part, with the same assertions.
+- Full backend suite: **532 passed, 0 failed** (74 + 193 + 113 + 61 + 91).
+- Not checked: Outlook and the Gmail app themselves. No test email has been sent with the new templates.
+
+**Note:** enquiries #4 (PGDA, 15:42 IST) and #5 (Contact, 15:54 IST) came from the site while this was being built.
+- Each alert went to the approved address once.
+- #4 used the old plain-text format. #5 used an earlier draft of the HTML design, with olive colours and a CMS button.
+
+**Pending:**
+- Approval to send three test emails with the new templates, one per form, to the approved address.
+- Then a check in Outlook, Gmail and a phone.
+
+## 21. Earlier change: logo embedded in the email, and a live test (22 Dec 2026)
+
+**Logo by Content-ID:**
+- The black PNG of the club logo is now sent inside each email: `app/modules/enquiries/email_templates/adclub-logo.png`, 408×180, shown at 170 px.
+- The HTML shows it with `src="cid:adclub-logo@adclubmadras.com"`.
+- The email's structure:
+  - `multipart/alternative`
+    - `text/plain`
+    - `multipart/related`
+      - `text/html`
+      - `image/png` (inline)
+- The email now loads nothing from a website: no logo URL and no localhost. The logo no longer links to the site either.
+- The PNG added to the frontend's `public/brand/` in §20 was removed again, so the frontend has no change for the emails.
+- Unchanged: the yellow, cream and green design; no CMS link; all submitted fields; the plain-text fallback; subject, Reply-To, recipients, TLS, retries and tracking.
+
+**Tests:**
+- The email tests check:
+  - the new structure;
+  - the logo's Content-ID, that it is inline, and that its bytes match the file;
+  - that the only image source in all three forms is the `cid:` logo, with no `http` image and no localhost.
+- Full backend suite: **532 passed, 0 failed** (74 + 193 + 113 + 61 + 91).
+
+**Live test, 22 Dec 2026, 17:23–17:24 IST:**
+- One "HTML TEST" enquiry was sent from each form on the local site, in a real browser.
+- The first PGDA attempt typed into the page before it had finished loading, and sent nothing. The re-run waited for the page and went through.
+- No form was changed.
+
+| # | Form | Saved as | Email | Attempts | Error |
+|---|------|----------|-------|----------|-------|
+| 7 | Contact | new | sent | 1 | none |
+| 8 | PGDA | new | sent | 1 | none |
+| 9 | Careers | new, logo stored | sent | 1 | none |
+
+**Checks on the three emails** (rebuilt from the saved enquiries):
+- **To:** only the approved `@ayatiworks.com` address. **From:** "Ad Club Madras".
+- **Reply-To:** the sender's `@example.com` address.
+- **Subjects:**
+  - "New Contact form message: HTML TEST - Contact"
+  - "New PGDA course enquiry: HTML TEST - PGDA"
+  - "New Job submission: HTML Test (please ignore)"
+- **Logo:** in every email, 13,697 bytes, and it loads in the preview.
+- **No external links or images** in any email.
+- **Field alignment:** at 800 px, every label starts at 140 px and every value at 306 px. At 375 px, label and value stack at 32 px.
+- **Layout:** 600 px wide on desktop, full width on a phone, with no sideways scrolling at either size.
+- **Careers** shows "Pending approval".
+- **Plain-text fallback:** has every field.
+- **Duplicates:** the retry job reports "No enquiry emails are due".
+
+**Genuine enquiries:**
+- #4, #5 and #6 came from the site during this work.
+- They are untouched: still new, each sent once.
+
+**Pending:**
+- The user confirms the three emails arrived and the logo shows in their inbox, including in Outlook and on a phone.
+- The six test enquiries (#1 to #3 and #7 to #9) can be deleted or marked as spam in the CMS.
+
+## 22. Latest change: form and email integration finalised (22 Dec 2026)
+
+**Inbox verification:** the user confirmed that the three "HTML TEST" emails from §21 arrived in the approved inbox. No further emails were sent.
+
+**Test data removed:**
+- Deleted: test enquiries #1, #2, #3, #7, #8 and #9, and their two private test logos (media 2066 and 2067, with their web and thumbnail files).
+- How: through the application's own delete functions. The audit log has an `enquiry.deleted` or `media.deleted` entry for each, with no user, as for the import script.
+- Backup: rows and files were saved outside Git first.
+- Kept: genuine enquiries #4 (PGDA), #5 (Contact) and #6 (Contact). Each is still new, with its alert sent once.
+
+**Secrets:**
+- `.env` and `.env.local` are ignored, and no `.env` file is tracked in either repository.
+- These values from `.env` are found in no tracked file, uncommitted file or commit in either repository: the database password, the revalidation secret, the SMTP username and password, and the sender and recipient addresses.
+- Only the mail server's host name appears, in this document. It is not a credential.
+
+**Final regression** (every exit code 0):
+- Backend: **532 passed**, 0 failed.
+- Alembic: one head, `f4a7c2e9b1d5`, no drift.
+- TypeScript: no errors.
+- ESLint: 0 errors, the same 5 warnings.
+- Production build: 192 pages.
+
+**Reports updated:**
+- `qa-reports/FINAL-REGRESSION-REPORT.md` §9.
+- `qa-reports/PRODUCTION-READINESS.md`: B11 and the checklist.
+
+**Pending:**
+- Approval to push the prepared commits.
+- Production mail settings from the club (D1–D3).
+- Deployment.
