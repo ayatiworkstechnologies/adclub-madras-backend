@@ -97,7 +97,7 @@ def test_nothing_can_change_the_log(client, db, entries):
 
 def test_every_recorded_action_has_words():
     code = "".join(p.read_text(encoding="utf8") for p in Path("app").rglob("*.py") if p.name != "reader.py")
-    written = set(re.findall(r'"((?:media|enquiry|job|user)\.[a-z_]+)"', code))
+    written = set(re.findall(r'"((?:media|enquiry|job|user|meta)\.[a-z_]+)"', code))
     written = {a for a in written if a.split(".")[1] not in ("view", "upload", "delete", "manage")}
     written |= {f"content.{a}" for a in re.findall(r'_log(?:_order)?\(db, identity, "([a-z_]+)"', code)}
     assert written == set(reader.ACTIONS)

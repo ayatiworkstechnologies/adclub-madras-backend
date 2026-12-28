@@ -94,7 +94,7 @@ Restore only when the live data is lost or damaged. A restore replaces everythin
 
 1. **Put the site into maintenance.** Stop the website and the API so that nothing writes during the restore:
    ```text
-   sudo systemctl stop adclub-web adclub-api
+   sudo -u adclub -H pm2 stop adclub-web adclub-api
    ```
 2. **Keep the damaged state.** Take a backup of it first, in case something in it is needed later:
    ```text
@@ -119,10 +119,10 @@ Restore only when the live data is lost or damaged. A restore replaces everythin
    ```
 7. **Start the API, then rebuild the website** from an empty cache, so that pages built from the old data are not served:
    ```text
-   sudo systemctl start adclub-api
+   sudo -u adclub -H pm2 start adclub-api
    curl -fsS http://127.0.0.1:8000/api/v1/health/database
-   cd /srv/adclub/current/frontend && rm -rf .next/cache && npm run build
-   sudo systemctl start adclub-web
+   sudo -u adclub -H bash -c 'cd /srv/adclub/current/frontend && rm -rf .next/cache && set -a && . /etc/adclub/web.env && set +a && npm run build'
+   sudo -u adclub -H pm2 start adclub-web
    ```
 8. **Check the site:** the homepage, one event, one album, an admin login and the Media Library.
 9. Once the site is confirmed, remove `/srv/adclub/media.before-restore`.
@@ -135,5 +135,6 @@ Restore only when the live data is lost or damaged. A restore replaces everythin
 ## 4. What is not in the backup
 
 - **Environment files** (`/etc/adclub/*.env`): keep a copy in the club's password manager, never in Git.
+- **`CREDENTIALS_KEY`** (in `api.env`) deserves its own note. The database backup holds the Meta access token and app secret only encrypted with it. Restoring a backup on a server with the same key brings the Meta connection back; with another key, or none, Integration Settings says the saved details "can no longer be read", and an Admin enters them again (nothing else is lost). So: keep the key in the password manager, separately from the backups, and never change it on a running server unless the Meta details will be entered again. Losing the key never exposes the token: the backup alone cannot be decrypted.
 - **TLS certificates:** renewed by Let's Encrypt; they can be issued again.
 - **The application code:** in Git; each release is a tagged commit.

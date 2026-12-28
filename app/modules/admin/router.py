@@ -6,8 +6,10 @@ from app.modules.audit.router import router as audit_router
 from app.modules.auth.dependencies import DbSession, require_permission
 from app.modules.content.router import router as content_router
 from app.modules.dashboard.router import router as dashboard_router
+from app.modules.enquiries.leads_router import router as pgda_router
 from app.modules.enquiries.router import router as enquiries_router
 from app.modules.media.router import router as media_router
+from app.modules.meta_ads.router import router as meta_router
 from app.modules.roles.model import Permission, Role, RolePermission
 from app.modules.roles.permissions import PermissionCode
 from app.modules.users.router import router as users_router
@@ -25,6 +27,8 @@ router.include_router(dashboard_router)
 router.include_router(media_router)
 router.include_router(content_router)
 router.include_router(enquiries_router)
+router.include_router(pgda_router)
+router.include_router(meta_router)
 router.include_router(users_router)
 router.include_router(audit_router)
 

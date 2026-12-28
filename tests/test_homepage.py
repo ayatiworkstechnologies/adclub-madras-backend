@@ -151,8 +151,9 @@ def test_lists_have_a_minimum_when_publishing():
 def test_upcoming_events_has_a_heading_for_recent_events():
     section = PAGES["homepage"].section("upcoming-events")
     saved_earlier = {key: value for key, value in HOMEPAGE["upcoming-events"].items() if key != "recent_heading"}
-    # Content saved before the field existed is still valid, and gets the default
-    assert section.validate(saved_earlier, publishing=True)["recent_heading"] == "Recent *Events.*"
+    # Content saved before the field existed is still valid, and gets the default. The owner
+    # asked on 22 Dec 2026 for the homepage to say "Upcoming Events" with past events too.
+    assert section.validate(saved_earlier, publishing=True)["recent_heading"] == "Upcoming *Events.*"
     assert section.validate({**saved_earlier, "recent_heading": "Past *Events.*"})["recent_heading"] == "Past *Events.*"
     with pytest.raises(ContentInvalid):
         section.validate({**saved_earlier, "recent_heading": ""}, publishing=True)

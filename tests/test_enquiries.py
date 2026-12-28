@@ -153,6 +153,8 @@ def test_list(client, db, signed_in):
     assert names(page_size=2, page=2) == ["Asha"]
     assert names(search="bala@") == ["Bala"]
     assert names(search="98400 12342") == ["Chitra"]
+    # The digits of an email address do not match phone numbers.
+    assert names(search="bala2@example.com") == []
     assert names(search="%") == []
     assert names(status="contacted") == []
     assert client.get(ADMIN).json()["new"] == 3

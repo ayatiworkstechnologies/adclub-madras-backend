@@ -9,6 +9,8 @@
     "header": {
       "contact_label": "Contact",
       "contact_link": "/contact",
+      "member_label": "Member Login",
+      "member_link": "/login",
       "menu_label": "Menu",
       "close_label": "Close",
       "links": [
@@ -172,8 +174,8 @@
       "gst": "33AAAAA5944J1ZV"
     },
     "social": {
-      "linkedin": "",
-      "instagram": ""
+      "linkedin": "https://in.linkedin.com/company/advertising-club-madras",
+      "instagram": "https://www.instagram.com/advertising_club_madras/"
     },
     "gallery-period": {
       "hide_older": false,

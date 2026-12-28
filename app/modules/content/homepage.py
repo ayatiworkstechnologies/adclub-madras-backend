@@ -127,7 +127,7 @@ class UpcomingEvents(SectionContent):
             required=True,
             hint="Shown when no event is coming up, and the tickets show the latest past events.",
         ),
-    ] = "Recent *Events.*"
+    ] = "Upcoming *Events.*"  # the owner's decision of 22 Dec 2026: the homepage always says "Upcoming"
     description: Annotated[str, Text("Introduction", max=130, multiline=True, required=True)] = ""
     button_label: Annotated[str, Text("Button label", max=24, required=True)] = ""
     button_link: Annotated[str, Link("Button link", required=True)] = ""

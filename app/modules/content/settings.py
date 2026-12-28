@@ -87,6 +87,9 @@ class Header(SectionContent):
 
     contact_label: Annotated[str, Text("Top bar button", max=16, required=True)] = ""
     contact_link: Annotated[str, Link("Top bar button link", required=True)] = ""
+    # Shown before the top bar button; in the menu on phones. Content saved before it existed gets these.
+    member_label: Annotated[str, Text("Member login button", max=16, hint="Optional. Beside the top bar button. Empty hides it.")] = "Member Login"
+    member_link: Annotated[str, Link("Member login button link", hint="Where it leads, usually /login.")] = "/login"
     menu_label: Annotated[str, Text("Menu button", max=10, required=True)] = ""
     close_label: Annotated[str, Text("Menu button while open", max=10, required=True)] = ""
     links: Annotated[
@@ -105,6 +108,11 @@ class Header(SectionContent):
             problems += _links(group.links, ("groups", i, "links"))
         if (problem := link_problem(self.contact_link)):
             problems.append((("contact_link",), problem))
+        if self.member_label and not self.member_link:
+            problems.append((("member_link",), "Add a link, or empty the button's label to hide it"))
+        # The sign-in page is the one private page a public link may lead to, and only from here.
+        elif self.member_link and urlsplit(self.member_link).path.rstrip("/") != "/login" and (problem := link_problem(self.member_link)):
+            problems.append((("member_link",), problem))
         if publishing and not any(link.visible for link in self.links):
             problems.append((("links",), "Show at least one link"))
         return problems

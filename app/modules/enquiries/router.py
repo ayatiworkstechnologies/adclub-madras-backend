@@ -8,7 +8,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, R
 
 from app.modules.auth.dependencies import CurrentUser, DbSession, require_permission
 from app.modules.enquiries import jobs, notify, service
-from app.modules.enquiries.model import Enquiry, EnquirySource, EnquiryStatus
+from app.modules.enquiries.model import Enquiry, EnquirySource, EnquiryStatus, NotifyStatus
 from app.modules.enquiries.schemas import EnquiryItem, EnquiryPage, EnquiryReceived, EnquiryUpdate, ContactEnquiry, JobDraft, JobSubmission, PgdaEnquiry
 from app.modules.media.files import RejectedFile
 from app.modules.roles.permissions import PermissionCode
@@ -37,8 +37,10 @@ def _received(submit, payload, request: Request, tasks: BackgroundTasks, db) -> 
             status.HTTP_429_TOO_MANY_REQUESTS,
             detail="We have received several enquiries from you already. Please call us instead.",
         )
-    if row is not None and row.status == EnquiryStatus.NEW:
-        tasks.add_task(notify.new_enquiry, row.id, row.source)
+    # After the answer, so the sender never waits for the mail server. A repeat (row is None)
+    # sends nothing.
+    if row is not None and row.notify_status == NotifyStatus.PENDING:
+        tasks.add_task(notify.send, row.id)
     return EnquiryReceived()
 
 

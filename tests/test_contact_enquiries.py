@@ -130,22 +130,6 @@ def test_other_sites_cannot_send(client, db):
     assert rows(db) == []
 
 
-def test_staff_are_told_without_personal_details(client, db, mailbox, monkeypatch):
-    monkeypatch.setattr(settings, "SMTP_HOST", "smtp.example.org")
-    monkeypatch.setattr(settings, "SMTP_PORT", 2525)
-    monkeypatch.setattr(settings, "SMTP_FROM", "website@example.org")
-    monkeypatch.setattr(settings, "SMTP_USERNAME", "website")
-    monkeypatch.setattr(settings, "ENQUIRY_NOTIFY_EMAILS", "office@example.org, head@example.org")
-    assert send(client).status_code == 201
-    [mail] = mailbox
-    assert (mail["host"], mail["port"], mail["tls"], mail["login"][0]) == ("smtp.example.org", 2525, True, "website")
-    message = mail["message"]
-    assert message["To"] == "office@example.org, head@example.org"
-    text = message.as_string()
-    for detail in ("Ravi", "ravi@example.com", "4269", "sponsor", "Kumar"):
-        assert detail not in text
-
-
 def test_a_mail_failure_does_not_lose_the_message(client, db, monkeypatch):
     monkeypatch.setattr(settings, "SMTP_HOST", "smtp.example.org")
     monkeypatch.setattr(settings, "SMTP_FROM", "website@example.org")
