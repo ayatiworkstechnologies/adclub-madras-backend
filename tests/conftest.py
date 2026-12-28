@@ -83,6 +83,16 @@ def no_mail_from_env(monkeypatch):
         monkeypatch.setattr(settings, name, Settings.model_fields[name].default)
 
 
+@pytest.fixture(autouse=True)
+def no_meta_from_env(monkeypatch):
+    """Every test starts with Meta Ads not set up, so none can reach Meta. Tests of the
+    integration set their own values and a stand-in for Meta."""
+    from app.core.config import Settings
+
+    for name in ("META_API_VERSION", "META_APP_ID", "META_APP_SECRET", "META_ACCESS_TOKEN", "META_AD_ACCOUNT_ID", "META_SYNC_DAYS", "META_GRAPH_URL"):
+        monkeypatch.setattr(settings, name, Settings.model_fields[name].default)
+
+
 @pytest.fixture
 def media_root(tmp_path, monkeypatch) -> Path:
     """An empty media folder for one test."""

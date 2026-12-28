@@ -10,9 +10,25 @@ Every value in angle brackets (`<site-domain>`, passwords, SMTP details) must co
 |---|---|
 | `deploy/env/backend.env.example` | `/etc/adclub/api.env` |
 | `deploy/env/frontend.env.example` | `/etc/adclub/web.env` |
-| `deploy/pm2/ecosystem.config.js` | used in place: PM2 runs `adclub-api` and `adclub-web` from it |
+| `deploy/pm2/ecosystem.config.js` | used in place: PM2 runs `adclub-api`, `adclub-web`, `adclub-notify-retry` and `adclub-meta-sync` from it |
 | `deploy/backup/adclub-backup.service`, `.timer` | `/etc/systemd/system/` (the daily backup) |
 | `deploy/nginx/adclubmadras.conf` | `/etc/nginx/sites-available/adclubmadras.conf` |
+
+### First deployment, in order
+
+Each step points to the section with the exact commands. Do not start a step before the one above it has passed.
+
+1. **Server:** install the packages, create the `adclub` user and the folders (section 1). Check out the release into `/srv/adclub/releases/<release-tag>/` and point `current` at it.
+2. **Database:** create `adclub_madras` and the admin account, then `alembic upgrade head` and `seed_roles` (section 2).
+3. **Content and media:** restore the development backup (option A) or run the imports (option B) into the database and `/srv/adclub/media` (section 3). After a restore, run `alembic upgrade head` again.
+4. **Limited account:** `create_app_user` (section 2). Run it after step 3, so it covers every table.
+5. **Environment files:** fill `api.env` and `web.env`, including `CREDENTIALS_KEY`; copy that key to the club's password manager (section 4).
+6. **Super Admin:** `create_super_admin` (section 5).
+7. **PM2:** start the API, check `/health/database`, build the website from an empty cache, then start the website, the email retry job and the Meta sync job; `pm2 save` and `pm2 startup` (section 6).
+8. **nginx and HTTPS:** certificate, `nginx -t`, reload (section 7).
+9. **Backups:** install the backup timer, take the first backup and `verify` it (docs/BACKUP_AND_RECOVERY.md, section 1).
+10. **Checks:** section 8, then the client's UAT (`handover/CLIENT-UAT-CHECKLIST.md`).
+11. **Meta Ads (when the club gives access):** an admin enters the details in **Integration Settings › Meta details**, then compares one week with Ads Manager.
 
 ## 1. What production looks like
 
@@ -94,6 +110,10 @@ Alembic has 11 migrations in one line, head `e8b2d4f7a1c3`. On an empty, isolate
 
 On 22 Dec 2026 a 12th migration was added, `f4a7c2e9b1d5`, which tracks enquiry emails and adds four columns to `enquiries`. On a new, empty database, `upgrade head`, `check`, `downgrade -1`, `upgrade head` and `check` each exited 0. It was then applied to the development database. A server that already runs the earlier release needs `alembic upgrade head` (section 9, step 4). `create_app_user` does not need to run again, because no table was added.
 
+On 23 Dec 2026 two more were added. `b3c8e1f6a2d4` (PGDA campaigns and leads) adds the table `enquiry_notes`. `c7d2a9f4e1b8` (Meta Ads reporting) adds three columns to `enquiries` and eight `meta_*` tables. On the test databases, `upgrade head`, `check`, `downgrade -1`, `upgrade head` and `check` each exited 0; both were then applied to the development database. A server on the earlier release needs `alembic upgrade head`, **then `create_app_user` again**, so the limited account gets rights on the new tables.
+
+On 24 Dec 2026 `d1e5b7a3c9f2` added the table `meta_credentials` (the Meta details entered in the CMS, token and secret encrypted). On a test database, `downgrade -1`, `upgrade head` and `check` each exited 0; it was then applied to the development database. A server on the earlier release needs `alembic upgrade head`, then `create_app_user` again, and `CREDENTIALS_KEY` in `api.env`.
+
 ## 3. Content and media
 
 Choose **one** of these, with the club:
@@ -131,6 +151,12 @@ Fill in every `<…>`:
     - **TLS only.** `SMTP_STARTTLS=true` (port 587) or `SMTP_SSL=true` (port 465) is required, and the certificate must verify. A server without TLS gets nothing.
   - The failure reason shown to staff is a fixed sentence, such as "The mail server refused the sign-in (code 535)". It never repeats the mail server's own text, host names or addresses.
 
+- Meta Ads (CMS > Digital Marketing). Until it is connected, the CMS shows "Not connected" and nothing calls Meta. What to ask for: `docs/META_ADS_INTEGRATION_PLAN.md` §3.
+  - **`CREDENTIALS_KEY`**: set it once, at least 32 random characters (`python3 -c "import secrets; print(secrets.token_urlsafe(48))"`). Keep a copy with the backup recovery notes. Changing or losing it makes the Meta details saved in the CMS unreadable; they must then be entered again.
+  - **Usual way:** an admin enters the ad account ID, the system user's token (`ads_read` only, for a system user given the ad account with "View performance"), and optionally the app ID and secret in **Integration Settings › Meta details**. The CMS checks them with Meta before saving, refuses a token that can change ads, stores the token and app secret encrypted (Fernet, key derived from `CREDENTIALS_KEY`), shows only the token's last 4 characters, and records the change in the audit log without the values. The values are sent once from the admin's browser over HTTPS; they never come back to a browser and are never logged or exported.
+  - **Or** set `META_AD_ACCOUNT_ID`, `META_ACCESS_TOKEN`, `META_APP_ID` and `META_APP_SECRET` in `/etc/adclub/api.env`. These win over the CMS, which then shows them read-only.
+  - Then press **Sync now**, or run `.venv/bin/python -m scripts.meta_sync --check`, and load history with `--since YYYY-MM-DD` (30 days at a time). Both read the details from either place.
+
 The API refuses to start in production with `DEBUG=true` or insecure cookies. API documentation pages are off.
 
 ## 5. Super Admin
@@ -146,13 +172,14 @@ The script asks for the name, an email address the club controls, and the passwo
 
 PM2 runs as the `adclub` user, whose home is `/srv/adclub`, so PM2 keeps its state in `/srv/adclub/.pm2`. Run every `pm2` command as that user, as shown. Only that user can read `/etc/adclub/*.env`.
 
-`deploy/pm2/ecosystem.config.js` defines two processes:
+`deploy/pm2/ecosystem.config.js` defines these processes:
 
 | Process | Runs | Listens on |
 |---|---|---|
 | `adclub-api` | `.venv/bin/python -m uvicorn app.main:app --workers 2 --timeout-keep-alive 75 --proxy-headers --forwarded-allow-ips 127.0.0.1` | 127.0.0.1:8000 |
-| `adclub-web` | `next start` | 127.0.0.1:3000 |
+| `adclub-web` | `next start --keepAliveTimeout 75000` | 127.0.0.1:3000 |
 | `adclub-notify-retry` | `python -m scripts.retry_notifications` every 15 minutes, then exits | nothing |
+| `adclub-meta-sync` | `python -m scripts.meta_sync` every 3 hours (minute 15), then exits; does nothing until Meta is connected (details in Integration Settings, or the `META_*` values) | nothing |
 
 It reads `/etc/adclub/api.env` and `web.env` each time it is loaded, without shell expansion, and refuses to start while a template placeholder such as `<site-domain>` is still in either file. The file itself holds no secret.
 
@@ -168,6 +195,7 @@ curl -fsS http://127.0.0.1:8000/api/v1/health/database
 $P bash -c 'cd /srv/adclub/current/frontend && npm ci && rm -rf .next && set -a && . /etc/adclub/web.env && set +a && npm run build'
 $P pm2 start $ECO --only adclub-web
 $P pm2 start $ECO --only adclub-notify-retry    # shows "stopped" between its runs
+$P pm2 start $ECO --only adclub-meta-sync       # likewise
 
 # Start both again after a reboot
 $P pm2 save
@@ -192,6 +220,7 @@ These must stay in this order, or reused connections fail now and then with "con
 |---|---|---|
 | nginx → apps | upstream `keepalive_timeout` | 60 s |
 | uvicorn | `--timeout-keep-alive` | 75 s |
+| Next.js | `next start --keepAliveTimeout` | 75 s (its default, 5 s, is shorter than nginx's 60 s) |
 | nginx | `proxy_read_timeout`, `proxy_send_timeout` | 120 s (large uploads) |
 | nginx | `client_max_body_size` | 25 MB (one file of at most 20 MB per request) |
 
@@ -248,7 +277,7 @@ Then, in a browser:
    grep "Login failed" /srv/adclub/.pm2/logs/adclub-api-*.log | tail -1
    ```
 6. Run `systemctl list-timers adclub-backup.timer` and confirm the next backup is scheduled.
-7. Run `sudo -u adclub -H pm2 status`: `adclub-api` and `adclub-web` are `online`, and `adclub-notify-retry` is listed. Reboot once, and confirm they come back by themselves.
+7. Run `sudo -u adclub -H pm2 status`: `adclub-api` and `adclub-web` are `online`, and `adclub-notify-retry` and `adclub-meta-sync` are listed. Reboot once, and confirm they come back by themselves.
 8. With SMTP set: send one message from each form (Contact, PGDA, Careers). Each recipient list gets its email. Under **Enquiries**, each shows "Email alert: Sent".
 
 The full client test list is `handover/CLIENT-UAT-CHECKLIST.md`.

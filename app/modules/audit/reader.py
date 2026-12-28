@@ -34,6 +34,15 @@ ACTIONS = {
     "job.rejected": "Rejected a submitted job",
     "enquiry.updated": "Updated an enquiry",
     "enquiry.deleted": "Deleted an enquiry",
+    "enquiry.lead_updated": "Updated a PGDA lead",
+    "enquiry.note_added": "Added a note to a PGDA lead",
+    "enquiry.leads_exported": "Exported PGDA leads",
+    "meta.sync_requested": "Asked for a Meta Ads sync",
+    "meta.report_exported": "Exported a Meta Ads report",
+    "meta.campaign_linked": "Linked a website campaign to a Meta campaign",
+    "meta.campaign_unlinked": "Removed a website campaign's Meta link",
+    "meta.credentials_saved": "Saved the Meta details (token not recorded)",
+    "meta.credentials_removed": "Disconnected Meta Ads (removed the saved Meta details)",
     "media.uploaded": "Uploaded a file",
     "media.updated": "Edited a file's details",
     "media.made_public": "Made a file public",
@@ -49,7 +58,7 @@ ACTIONS = {
     "user.sessions_ended": "Logged an account out",
 }
 # By the kind of thing an entry is about. Content is shown under the name of its page.
-MODULES = {"enquiry": "Enquiries", "media": "Media Library", "user": "Users & Roles"}
+MODULES = {"enquiry": "Enquiries", "media": "Media Library", "user": "Users & Roles", "meta": "Digital Marketing"}
 CONTENT = "content_section"
 PAGE_PREFIX = "page:"
 
@@ -160,6 +169,11 @@ def _describe(db: Session, rows) -> list[AuditItem]:
             moved = stored.get("status")
             moved = f", {moved[0]} to {moved[1]}" if isinstance(moved, list) else ""
             return module, f"Enquiry {entry.entity_id}{moved}"
+        if entry.entity_type == "meta":
+            if "utm_campaign" in stored:
+                return module, f"{stored['utm_campaign']} to campaign {stored.get('campaign', '')}"
+            span = f"{stored.get('from', '')} to {stored.get('to', '')}" if stored.get("from") else ""
+            return module, ", ".join(str(p) for p in (stored.get("format", "").upper(), span) if p)
         return module, ""
 
     items = []

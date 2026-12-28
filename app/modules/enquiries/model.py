@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Index, SmallInteger, String, Text, text
+from sqlalchemy import BigInteger, Date, DateTime, ForeignKey, Index, SmallInteger, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -21,6 +21,35 @@ class EnquiryStatus(StrEnum):
     CONTACTED = "contacted"
     CLOSED = "closed"
     SPAM = "spam"
+
+
+class LeadStatus(StrEnum):
+    """Where a PGDA enquiry stands on the way to enrolment. Only PGDA enquiries have one."""
+
+    NEW = "new"
+    CONTACTED = "contacted"
+    FOLLOW_UP = "follow_up"
+    APPLIED = "applied"
+    ENROLLED = "enrolled"
+    NOT_INTERESTED = "not_interested"
+
+
+LEAD_STATUS_LABELS: dict[LeadStatus, str] = {
+    LeadStatus.NEW: "New",
+    LeadStatus.CONTACTED: "Contacted",
+    LeadStatus.FOLLOW_UP: "Follow-up",
+    LeadStatus.APPLIED: "Applied",
+    LeadStatus.ENROLLED: "Enrolled",
+    LeadStatus.NOT_INTERESTED: "Not interested",
+}
+
+# The campaign an enquiry came from, as the link's UTM parameters said. Empty: none was known.
+UTM_FIELDS = ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term")
+UTM_MAX = 100
+# The Meta campaign, ad set and ad an enquiry came from, as the ad's link said (Meta fills in
+# {{campaign.id}}, {{adset.id}} and {{ad.id}}). Digits only; empty when not known.
+META_ID_FIELDS = ("meta_campaign_id", "meta_adset_id", "meta_ad_id")
+META_ID_MAX = 25
 
 
 class NotifyStatus(StrEnum):
@@ -45,6 +74,7 @@ class Enquiry(Base):
         Index("ix_enquiries_email_created_at", "email", "created_at"),
         Index("ix_enquiries_mobile_created_at", "mobile", "created_at"),
         Index("ix_enquiries_source_created_at", "source", "created_at"),
+        Index("ix_enquiries_source_lead_status", "source", "lead_status"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -97,3 +127,41 @@ class Enquiry(Base):
     # The mail server's answer to the last failed attempt; no personal details
     notify_error: Mapped[str] = mapped_column(String(255), nullable=False, default="", server_default=text("''"))
     notify_attempted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # PGDA: the campaign the visitor came from (UTM parameters, kept by the website until the
+    # form was sent). Empty when none was known: shown as Direct / Unattributed.
+    utm_source: Mapped[str] = mapped_column(String(UTM_MAX), nullable=False, default="", server_default=text("''"))
+    utm_medium: Mapped[str] = mapped_column(String(UTM_MAX), nullable=False, default="", server_default=text("''"))
+    utm_campaign: Mapped[str] = mapped_column(String(UTM_MAX), nullable=False, default="", server_default=text("''"))
+    utm_content: Mapped[str] = mapped_column(String(UTM_MAX), nullable=False, default="", server_default=text("''"))
+    utm_term: Mapped[str] = mapped_column(String(UTM_MAX), nullable=False, default="", server_default=text("''"))
+    meta_campaign_id: Mapped[str] = mapped_column(String(META_ID_MAX), index=True, nullable=False, default="", server_default=text("''"))
+    meta_adset_id: Mapped[str] = mapped_column(String(META_ID_MAX), nullable=False, default="", server_default=text("''"))
+    meta_ad_id: Mapped[str] = mapped_column(String(META_ID_MAX), nullable=False, default="", server_default=text("''"))
+
+    # PGDA lead management. None for other forms.
+    lead_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    assigned_to: Mapped[int | None] = mapped_column(
+        BigInteger,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
+    follow_up_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+
+
+class EnquiryNote(Base):
+    """A dated follow-up note on a PGDA lead, by a member of staff. Never sent to the sender;
+    deleted with the enquiry."""
+
+    __tablename__ = "enquiry_notes"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    enquiry_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("enquiries.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    author_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)

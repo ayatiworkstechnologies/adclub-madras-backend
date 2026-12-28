@@ -1,4 +1,5 @@
 import re
+from datetime import date
 from enum import StrEnum
 from typing import Annotated, Literal
 
@@ -6,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from pydantic_core import PydanticCustomError
 
 from app.common.schemas import UtcDatetime
-from app.modules.enquiries.model import EnquirySource, EnquiryStatus
+from app.modules.enquiries.model import META_ID_MAX, UTM_MAX, EnquirySource, EnquiryStatus, LeadStatus
 
 
 _CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f  \ud800-\udfff]")
@@ -31,6 +32,36 @@ class PgdaEnquiry(BaseModel):
     # Signs of a robot: a field people cannot see, and how long the form was open.
     website: str = Field(default="", max_length=500)
     seconds: float = Field(default=0, ge=0, le=10_000_000)
+
+    # The campaign the visitor came from: the UTM parameters of the link they arrived by, kept
+    # by the website until the form is sent. Never a reason to refuse an enquiry: anything odd
+    # is cleaned or cut short instead.
+    utm_source: str = ""
+    utm_medium: str = ""
+    utm_campaign: str = ""
+    utm_content: str = ""
+    utm_term: str = ""
+
+    @field_validator("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", mode="before")
+    @classmethod
+    def a_campaign_value(cls, value: object) -> str:
+        if not isinstance(value, str):
+            return ""
+        return _line(value.replace("<", " ").replace(">", " "))[:UTM_MAX].strip()
+
+    # The Meta campaign, ad set and ad, filled in by Meta in the ad's link. Only IDs are kept:
+    # digits, nothing that could identify the visitor. Anything else is dropped, not refused.
+    meta_campaign_id: str = ""
+    meta_adset_id: str = ""
+    meta_ad_id: str = ""
+
+    @field_validator("meta_campaign_id", "meta_adset_id", "meta_ad_id", mode="before")
+    @classmethod
+    def a_meta_id(cls, value: object) -> str:
+        if not isinstance(value, str):
+            return ""
+        value = value.strip()
+        return value if value.isascii() and value.isdecimal() and len(value) <= META_ID_MAX else ""
 
     @field_validator("name")
     @classmethod
@@ -263,3 +294,128 @@ class EnquiryUpdate(BaseModel):
     def tidy(cls, value: str) -> str:
         value = value.replace("\r\n", "\n").replace("\r", "\n")
         return "\n".join(_CONTROL.sub(" ", line).rstrip() for line in value.split("\n")).strip()
+
+
+# --- PGDA leads and campaign reports ----------------------------------------------------------
+
+class Campaign(BaseModel):
+    """The UTM parameters an enquiry arrived with. All empty: Direct / Unattributed."""
+
+    source: str
+    medium: str
+    campaign: str
+    content: str
+    term: str
+
+
+class LeadNote(BaseModel):
+
+    id: int
+    body: str
+    author: str | None
+    created_at: UtcDatetime
+
+
+class StaffMember(BaseModel):
+
+    id: int
+    full_name: str
+
+
+class LeadItem(BaseModel):
+
+    id: int
+    status: EnquiryStatus
+    lead_status: LeadStatus
+    name: str
+    email: str
+    mobile: str
+    profile: str
+    campaign: Campaign
+    assigned_to: StaffMember | None
+    follow_up_on: date | None
+    notes: int
+    created_at: UtcDatetime
+    handled_at: UtcDatetime | None
+    handled_by: str | None
+    notify_status: str | None
+
+
+class LeadDetail(LeadItem):
+
+    # The single team note kept with every enquiry, from the Enquiries screen
+    note: str
+    history: list[LeadNote]
+
+
+class LeadPage(BaseModel):
+
+    items: list[LeadItem]
+    total: int
+    page: int
+    page_size: int
+
+
+class LeadUpdate(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    # Only what is sent changes. `assigned_to` and `follow_up_on` may be null to clear them.
+    lead_status: LeadStatus = LeadStatus.NEW
+    assigned_to: int | None = None
+    follow_up_on: date | None = None
+
+
+class NewLeadNote(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    body: Annotated[str, Field(min_length=1, max_length=2000)]
+
+    @field_validator("body")
+    @classmethod
+    def some_words(cls, value: str) -> str:
+        value = value.replace("\r\n", "\n").replace("\r", "\n").strip()
+        if not value:
+            raise PydanticCustomError("body", "Write the note first")
+        return value
+
+
+class FilterChoices(BaseModel):
+    """Values to filter by, from the leads themselves. Empty means Direct / Unattributed."""
+
+    sources: list[str]
+    campaigns: list[str]
+
+
+class Count(BaseModel):
+
+    key: str
+    label: str
+    leads: int
+    enrolled: int
+
+
+class TrendPoint(BaseModel):
+
+    start: date
+    leads: int
+    enrolled: int
+
+
+class CampaignReport(BaseModel):
+    """PGDA leads in the chosen period (dates in India time, both ends included). Spam is left out."""
+
+    date_from: date | None
+    date_to: date | None
+    total: int
+    enrolled: int
+    # Enrolled leads as a share of all leads, 0 to 1
+    # None: no leads in the period, so nothing to divide by
+    conversion: float | None
+    by_status: list[Count]
+    by_source: list[Count]
+    by_campaign: list[Count]
+    daily: list[TrendPoint]
+    weekly: list[TrendPoint]
+    monthly: list[TrendPoint]

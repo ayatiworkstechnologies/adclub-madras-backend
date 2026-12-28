@@ -54,13 +54,20 @@ NEEDS = {
     "media.upload": ("POST /media", "PATCH /media/{asset_id}"),
     "media.delete": ("DELETE /media/{asset_id}",),
     "jobs.manage": ("POST /enquiries/{enquiry_id}/job", "POST /enquiries/{enquiry_id}/job/reject"),
-    "enquiries.view": ("GET /enquiries",),
-    "enquiries.manage": ("PATCH /enquiries/{enquiry_id}", "DELETE /enquiries/{enquiry_id}"),
+    "enquiries.view": (
+        "GET /enquiries", "GET /pgda/leads", "GET /pgda/leads/{enquiry_id}", "GET /pgda/staff", "GET /pgda/filters", "GET /pgda/reports",
+        "GET /pgda/reports/export", "GET /meta/status", "GET /meta/report", "GET /meta/report/export", "GET /meta/campaigns/{campaign_id}",
+    ),
+    "enquiries.manage": (
+        "PATCH /enquiries/{enquiry_id}", "DELETE /enquiries/{enquiry_id}", "GET /pgda/leads/export", "PATCH /pgda/leads/{enquiry_id}",
+        "POST /pgda/leads/{enquiry_id}/notes",
+    ),
     "users.view": ("GET /users", "GET /roles", "GET /permissions"),
     "users.manage": (
         "POST /users", "PATCH /users/{user_id}", "POST /users/{user_id}/password-link", "POST /users/{user_id}/end-sessions",
     ),
     "audit.view": ("GET /audit-logs", "GET /audit-logs/filters"),
+    "settings.manage": ("GET /meta/settings", "POST /meta/sync", "POST /meta/links", "DELETE /meta/links/{link_id}", "GET /meta/credentials", "PUT /meta/credentials", "DELETE /meta/credentials"),
 }
 
 
@@ -74,7 +81,7 @@ def test_every_endpoint_follows_the_permission_matrix(client, make_user, login, 
     login()
     for operation, permission in expected.items():
         method, path = operation.split(" ")
-        path = path.format(slug="homepage", name="none", key="none", number=1, asset_id=0, variant="web", enquiry_id=0, user_id=0)
+        path = path.format(slug="homepage", name="none", key="none", number=1, asset_id=0, variant="web", enquiry_id=0, user_id=0, campaign_id=0, link_id=0)
         answer = client.request(method, f"/api/v1/admin{path}")
         assert (answer.status_code == 403) is (permission not in granted), (role, operation, answer.status_code)
 

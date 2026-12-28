@@ -79,6 +79,53 @@ class Settings(BaseSettings):
     MEDIA_MAX_IMAGE_SIDE: int = Field(default=10_000, gt=0)
     MEDIA_MAX_IMAGE_MEGAPIXELS: int = Field(default=40, gt=0)
 
+    # Meta Ads reporting (read-only). All empty: the details entered by an admin in the CMS
+    # (Integration Settings) are used; with neither, the CMS shows "Not connected" and nothing is
+    # called. The token is a system user's, with ads_read only. Here or in the CMS, the token and
+    # the app secret are never logged or sent back to the browser.
+    META_API_VERSION: str = Field(default="v27.0", pattern=r"^v\d{2,3}\.\d$")
+    META_APP_ID: str = Field(default="", pattern=r"^\d{0,25}$")
+    META_APP_SECRET: SecretStr = SecretStr("")
+    META_ACCESS_TOKEN: SecretStr = SecretStr("")
+    # The ad account's number, with or without "act_"
+    META_AD_ACCOUNT_ID: str = ""
+    # Each scheduled sync reads this many days again: Meta keeps adjusting recent results.
+    META_SYNC_DAYS: int = Field(default=28, ge=1, le=90)
+    # Only tests change this, to reach a local stand-in for Meta.
+    META_GRAPH_URL: str = "https://graph.facebook.com"
+    # Encrypts the Meta token and app secret entered in the CMS. At least 32 random characters,
+    # made once per server (e.g. `python -c "import secrets; print(secrets.token_urlsafe(48))"`).
+    # Empty: the CMS cannot store them. Changing it makes stored ones unreadable: enter them again.
+    CREDENTIALS_KEY: SecretStr = SecretStr("")
+
+    @field_validator("CREDENTIALS_KEY")
+    @classmethod
+    def long_enough(cls, value: SecretStr) -> SecretStr:
+        if value.get_secret_value() and len(value.get_secret_value()) < 32:
+            raise ValueError("CREDENTIALS_KEY must have at least 32 characters")
+        return value
+
+    @field_validator("META_AD_ACCOUNT_ID", mode="before")
+    @classmethod
+    def account_number(cls, value: object) -> str:
+        value = str(value or "").strip().removeprefix("act_")
+        if value and not (value.isascii() and value.isdecimal() and len(value) <= 25):
+            raise ValueError("META_AD_ACCOUNT_ID must be the ad account's number, e.g. act_1234567890")
+        return value
+
+    @field_validator("META_GRAPH_URL")
+    @classmethod
+    def graph_url(cls, value: str) -> str:
+        value = value.rstrip("/")
+        local = value.startswith(("http://127.0.0.1:", "http://localhost:"))
+        if not (value.startswith("https://") or local):
+            raise ValueError("META_GRAPH_URL must use https")
+        return value
+
+    @property
+    def meta_configured(self) -> bool:
+        return bool(self.META_ACCESS_TOKEN.get_secret_value() and self.META_AD_ACCOUNT_ID)
+
     @field_validator("FRONTEND_INTERNAL_URL", "REVALIDATE_SECRET", mode="before")
     @classmethod
     def empty_means_unset(cls, value):
@@ -122,6 +169,8 @@ class Settings(BaseSettings):
                 raise ValueError("DEBUG must be false in production")
             if not self.cookie_secure:
                 raise ValueError("SESSION_COOKIE_SECURE must be true in production")
+            if self.META_GRAPH_URL != "https://graph.facebook.com":
+                raise ValueError("META_GRAPH_URL may only be changed outside production")
         return self
 
     @property

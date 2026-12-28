@@ -159,6 +159,22 @@ def test_menu_links_are_checked(client, imported, signed_in):
     assert "legal_links.0.link" in problems(save(client, "settings", "footer", legal_links=[{"label": "x", "link": "/nope"}]))
 
 
+def test_member_login_button(client, imported, signed_in):
+    """The owner asked for a Member Login button (23 Dec 2026). Content saved before it existed
+    shows it, leading to the sign-in page; an empty label hides it."""
+    signed_in("admin")
+    data = detail(client, "settings", "header")["data"]
+    assert (data["member_label"], data["member_link"]) == ("Member Login", "/login")
+    assert "member_link" in problems(save(client, "settings", "header", member_link=""))
+    assert "member_link" in problems(save(client, "settings", "header", member_link="/admin"))
+    assert "member_link" in problems(save(client, "settings", "header", member_link="javascript:alert(1)"))
+    assert save(client, "settings", "header", member_label="", member_link="").status_code == 200
+    assert save(client, "settings", "header", member_label="Members", member_link="https://example.org/login").status_code == 200
+    assert save(client, "settings", "header", member_label="Member Login", member_link="/login").status_code == 200
+    # Only this button may lead to /login: menus and the footer still may not.
+    assert link_problem("/login") is not None
+
+
 def test_contact_and_social_rules(client, imported, signed_in):
     signed_in("admin")
     assert "email" in problems(save(client, "settings", "contact", email="nobody"))

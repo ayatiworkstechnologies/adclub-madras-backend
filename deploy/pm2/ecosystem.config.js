@@ -101,11 +101,28 @@ module.exports = {
       env: readEnv(path.join(ENV_DIR, 'api.env')),
     },
     {
+      // Every 3 hours: copies the Meta Ads results (scripts/meta_sync.py), read-only towards
+      // Meta. Exits at once while META_ACCESS_TOKEN or META_AD_ACCOUNT_ID is empty.
+      name: `${NAME}-meta-sync`,
+      cwd: path.join(ROOT, 'backend'),
+      script: path.join(ROOT, 'backend', VENV_BIN, 'python'),
+      interpreter: 'none',
+      args: ['-m', 'scripts.meta_sync'],
+      exec_mode: 'fork',
+      instances: 1,
+      autorestart: false,
+      cron_restart: '15 */3 * * *',
+      time: true,
+      env: readEnv(path.join(ENV_DIR, 'api.env')),
+    },
+    {
       ...common,
       name: `${NAME}-web`,
       cwd: path.join(ROOT, 'frontend'),
       script: path.join(ROOT, 'frontend', 'node_modules', 'next', 'dist', 'bin', 'next'),
-      args: ['start', '--hostname', '127.0.0.1', '--port', WEB_PORT],
+      // --keepAliveTimeout must stay above nginx's upstream keepalive_timeout (60s); Next.js's
+      // own default is 5s, which lets nginx reuse a connection the website has just closed.
+      args: ['start', '--hostname', '127.0.0.1', '--port', WEB_PORT, '--keepAliveTimeout', '75000'],
       env: readEnv(path.join(ENV_DIR, 'web.env')),
     },
   ],
